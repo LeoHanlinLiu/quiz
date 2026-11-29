@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成绩看板 · 学为贵</title>
+<style>
+  :root{--ink:#16181d;--ink2:#4b525c;--ink3:#878e99;--line:#e7e9ee;--line2:#eef0f4;--bg:#f3f4f7;--card:#fff;--accent:#1f4fd8;--ok:#0f7b45;--no:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:30px 0 6px}
+  .brand{font-size:13px;color:var(--ink3)}
+  h1{font-size:26px;margin:8px 0 0;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--ink2);font-size:13.5px;margin-top:6px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 14px}
+  button{border:0;border-radius:9px;height:38px;padding:0 16px;font-size:14px;font-weight:500;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit}
+  button.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  input,select{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:inherit;color:var(--ink);background:#fff;outline:none}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,79,216,.1)}
+  #q{width:180px}
+  .stat{margin-left:auto;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:left;font-size:12px;font-weight:500;color:var(--ink3);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fbfcfe}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  tbody tr.row{cursor:pointer}
+  tbody tr.row:hover{background:#fafbfe}
+  .name{font-weight:600}
+  .score{font-variant-numeric:tabular-nums;font-weight:600}
+  .nowrap{white-space:nowrap}
+  .gate{position:fixed;inset:0;z-index:300;background:#f3f4f7;display:flex;align-items:center;justify-content:center}
+  .gate-box{background:#fff;border:1px solid #dfe4ec;border-radius:16px;padding:26px 26px 22px;width:320px;
+    box-shadow:0 20px 50px rgba(20,30,50,.12);text-align:center}
+  .gate-box h2{margin:0 0 6px;font-size:19px}
+  .gate-box p{margin:0 0 14px;color:#7a8290;font-size:13px}
+  .gate-box input{width:100%;height:42px;border:1px solid #dfe4ec;border-radius:10px;padding:0 12px;font-size:15px;outline:none}
+  .gate-box input:focus{border-color:#1f4fd8;box-shadow:0 0 0 3px rgba(31,79,216,.12)}
+  .gate-box button{margin-top:10px;width:100%;height:42px;border:0;border-radius:10px;background:#1f4fd8;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  .gate-err{margin-top:8px;color:#c0392b;font-size:12.5px;min-height:16px}
+  .parts{display:flex;flex-wrap:wrap;gap:4px}
+  .pchip{display:inline-block;font-size:11.5px;line-height:18px;padding:0 7px;border-radius:6px;
+    background:#f2f4f8;color:#4b525c;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pchip.hi{background:#e9f7ef;color:#0f7b45}
+  .pchip.mid{background:#fff7e6;color:#8a5a12}
+  .pchip.lo{background:#fdecea;color:#b23a2c}
+  .pchip.na{background:#f2f4f8;color:#8a9099}
+  .del{border:1px solid #f0d5d1;background:#fff;color:#b23a2c;font-size:12px;height:26px;
+    padding:0 9px;border-radius:6px;cursor:pointer;white-space:nowrap;line-height:24px}
+  .del:hover{background:#fdf0ee;border-color:#e6b8b2}
+  .del.dl{color:#1f4fd8;border-color:#d7e0f5;margin-right:4px;font-size:13px;padding:0 8px}
+  .del.dl:hover{background:#f0f5ff;border-color:#b9cbef}
+  .del.ed{color:#0f7b45;border-color:#bfe3cf;margin-right:4px}
+  .del.ed:hover{background:#edf9f2;border-color:#8fd0ae}
+  .ed-mask{position:fixed;inset:0;z-index:260;background:rgba(15,23,42,.52);display:none;align-items:center;justify-content:center;padding:16px}
+  .ed-mask.show{display:flex}
+  .ed-box{background:#fff;border:1px solid #dfe4ec;border-radius:16px;width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.24);overflow:hidden}
+  .ed-head{padding:16px 22px;border-bottom:1px solid #e7e9ee;display:flex;align-items:center;justify-content:space-between}
+  .ed-head h3{margin:0;font-size:17px}
+  .ed-close{border:0;background:none;font-size:22px;cursor:pointer;color:#6b7280;height:auto;padding:0 4px}
+  .ed-body{padding:16px 22px;overflow-y:auto;flex:1}
+  .ed-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+  .ed-grid label{display:block;font-size:12px;color:#6b7280;margin-bottom:4px}
+  .ed-grid input{width:100%;height:34px;padding:0 9px;font-size:13.5px}
+  .ed-sec{border:1px solid #e5eaf2;border-radius:11px;padding:12px 14px;margin:12px 0;background:#fcfcfe}
+  .ed-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef0f4;font-weight:650}
+  .ed-sec-h input{height:30px;width:72px;padding:0 8px;font-size:13px}
+  .ed-sec-h .ed-meta{font-size:12px;color:#6b7280;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+  .ed-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed #eef0f4;font-size:13px;flex-wrap:wrap}
+  .ed-row:first-of-type{border-top:0}
+  .ed-qno{min-width:28px;color:#6b7280;font-weight:700;font-variant-numeric:tabular-nums}
+  .ed-inp{height:30px;padding:0 8px;font-size:13px;flex:1;min-width:120px}
+  .ed-tog{height:28px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:700;border:1px solid #e5c9c5;background:#fdecea;color:#b23a2c;cursor:pointer}
+  .ed-tog.ok{border-color:#b7e1c8;background:#e9f7ef;color:#0f7b45}
+  .ed-key{font-size:12px;color:#6b7280;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ed-area{width:100%;min-height:110px;border:1px solid #dfe4ec;border-radius:8px;padding:8px 10px;font:13.5px/1.65 inherit;resize:vertical}
+  .ed-foot{padding:12px 22px;border-top:1px solid #e7e9ee;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fafbfe}
+  @media (max-width:720px){.ed-grid{grid-template-columns:1fr 1fr}}
+  .opcell{padding:9px 6px !important;text-align:center;white-space:nowrap}
+  .pickcell{padding:9px 4px 9px 12px !important}
+  input[type=checkbox]{width:15px;height:15px;accent-color:#1f4fd8;cursor:pointer;vertical-align:middle;margin:0}
+  .danger{color:#b23a2c;border-color:#f0d5d1}
+  .danger:not(:disabled):hover{background:#fdf0ee}
+  .danger:disabled{opacity:.45;cursor:default}
+  .score.hi{color:var(--ok)}
+  .score.lo{color:var(--no)}
+  .muted{color:var(--ink3)}
+  .caret{color:var(--ink3);font-size:12px;transition:transform .15s;display:inline-block}
+  tr.row.open .caret{transform:rotate(90deg)}
+  .detail{padding:4px 14px 18px;background:#fcfcfe;border-bottom:1px solid var(--line)}
+  .sec{margin-top:14px}
+  .sec-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .sec-h .pt{margin-left:auto;color:var(--ink3);font-weight:400;font-size:12.5px}
+  .it{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line2);font-size:13px}
+  .it:first-of-type{border-top:0}
+  .no{flex:0 0 26px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .f{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .lab{color:var(--ink3);font-size:12px;min-width:34px}
+  .ok{color:var(--ok)}
+  .bad{color:var(--no)}
+  .ans{color:var(--ok);font-size:12px}
+  .k{color:var(--ink3);font-size:12px}
+  .tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:#eef1f6;color:#6b7280;margin-left:6px}
+  .empty{padding:40px;text-align:center;color:var(--ink3);font-size:13.5px}
+  .err{padding:16px 18px;background:#fdecea;border:1px solid #f4d6d2;color:#8a2318;border-radius:12px;font-size:13px;margin:14px 0;white-space:pre-wrap}
+  @media (max-width:720px){#q{width:120px}.stat{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <h2>成绩看板</h2>
+    <p>请输入老师口令</p>
+    <input id="gate-pass" type="password" placeholder="口令" autocomplete="off">
+    <button id="gate-btn">进入</button>
+    <div class="gate-err" id="gate-err"></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">学为贵 · 周中小测</div>
+    <h1>成绩看板</h1>
+    <div class="sub" id="sub">正在读取成绩…</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="bar">
+    <button id="btn-refresh">刷新</button>
+    <button class="ghost" id="btn-csv">导出 Excel（CSV）</button>
+    <button class="ghost" id="btn-md">下载分析包（AI 版）</button>
+    <button class="ghost danger" id="btn-del-sel" disabled>删除选中</button>
+    <input id="q" placeholder="搜索姓名">
+    <select id="fcls"><option value="">全部教室</option></select>
+    <select id="fquiz"><option value="">全部场次</option></select>
+    <span class="stat" id="stat"></span>
+  </div>
+
+  <div id="err"></div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px;padding-right:0"><input type="checkbox" id="pick-all" title="全选"></th>
+          <th style="width:126px">提交时间</th><th>姓名</th><th style="width:132px">试卷</th><th style="width:62px">教室</th>
+          <th>分板块正确率</th><th style="width:64px">用时</th><th style="width:46px">答卷</th><th style="width:154px">操作</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">还没有学生提交。</div>
+  </div>
+  <p class="muted" style="font-size:12px;margin:14px 0 40px">数据来自 Supabase，学生一提交就出现在这里。点任意一行查看还原答卷，点「编辑」可修改分数与试卷。</p>
+</div>
+
+<div class="ed-mask" id="ed-mask">
+  <div class="ed-box">
+    <div class="ed-head">
+      <h3>编辑学生分数与试卷</h3>
+      <button type="button" class="ed-close" id="ed-close">×</button>
+    </div>
+    <div class="ed-body">
+      <div class="ed-grid">
+        <div><label>姓名</label><input id="ed-name"></div>
+        <div><label>教室号</label><input id="ed-cls"></div>
+        <div style="grid-column:span 2"><label>所属试卷名</label><input id="ed-title"></div>
+        <div style="display:flex;gap:6px">
+          <div style="flex:1"><label>总分</label><input id="ed-score" type="number"></div>
+          <div style="flex:1"><label>满分</label><input id="ed-max" type="number"></div>
+        </div>
+      </div>
+      <div id="ed-sections"></div>
+    </div>
+    <div class="ed-foot">
+      <button type="button" class="ghost" id="ed-recalc">按下方明细重算总分</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="ghost" id="ed-cancel">取消</button>
+        <button type="button" id="ed-save">保存修改</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var CFG = {
+  // 走国内的腾讯云中转，不用 VPN
+  relay: "https://xwg-quiz-d2ghdcuoj8f5256c0-1530548615.ap-shanghai.app.tcloudbase.com/submit",
+  pass: "xwg-view-9k4t7p",
+  // 备用：万一中转暂时不可用，直接读 Supabase（需要本机能连境外）
+  direct: "https://ulqqkenxnbzoxaqrdtgg.supabase.co",
+  key: "sb_publishable_m3whnOXaHbvvL7ODe4scmA_KK5EhTa7"
+};
+
+function fetchRows() {
+  return fetch(CFG.relay, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "list", pass: CFG.pass })
+  }).then(function (r) {
+    if (!r.ok) throw new Error("relay " + r.status);
+    return r.json();
+  }).catch(function () {
+    // 中转不行就走原来的直连
+    return fetch(CFG.direct.replace(/\/+$/, "") + "/rest/v1/rpc/admin_submissions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": CFG.key,
+        "Authorization": "Bearer " + CFG.key
+      },
+      body: JSON.stringify({ pass: CFG.pass })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t); });
+      return r.json();
+    });
+  });
+}
+
+var ALL = [];
+var OPEN = {};
+var SELECTED = {};
+var LAST_MAX_ID = 0;
+var LAST_UPDATED = "";
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function fmtTime(t) {
+  if (!t) return "—";
+  var d = new Date(t);
+  if (isNaN(d)) return String(t);
+  function p(n) { return n < 10 ? "0" + n : "" + n; }
+  return (d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function fmtDur(ms) {
+  if (!ms) return "—";
+  var m = Math.round(ms / 60000);
+  return m < 1 ? "<1 分" : m + " 分";
+}
+function pct(score, max) {
+  if (!max) return "";
+  var p = Math.round((score / max) * 100);
+  return p + "%";
+}
+
+function load() {
+  $("err").innerHTML = "";
+  $("sub").textContent = "正在读取成绩…";
+  $("btn-refresh").disabled = true;
+  fetchRows().then(function (rows) {
+    ALL = Array.isArray(rows) ? rows : [];
+    var alive = {};
+    ALL.forEach(function (r) { alive[String(r.id)] = 1; });
+    Object.keys(SELECTED).forEach(function (k) { if (!alive[k]) delete SELECTED[k]; });
+    var maxId = 0;
+    ALL.forEach(function (r) { if (Number(r.id) > maxId) maxId = Number(r.id); });
+    var fresh = LAST_MAX_ID && maxId > LAST_MAX_ID ? ALL.filter(function (r) { return Number(r.id) > LAST_MAX_ID; }).length : 0;
+    LAST_MAX_ID = maxId;
+    buildFilters();
+    render();
+    var t = new Date();
+    LAST_UPDATED = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2) + ":" + ("0" + t.getSeconds()).slice(-2);
+    $("sub").innerHTML = "已连接，共 " + ALL.length + " 份提交 · 最后更新 " + LAST_UPDATED +
+      (fresh ? ' <b style="color:#0f7b45">（新增 ' + fresh + " 份）</b>" : "");
+  }).catch(function (e) {
+    $("sub").textContent = "读取失败";
+    $("err").innerHTML = '<div class="err">连不上数据库：' + esc(e.message) +
+      "\n可能原因：1) 云函数还没更新成新版代码；2) 中转地址不通；3) 密码被改过。</div>";
+  }).then(function () {
+    $("btn-refresh").disabled = false;
+  });
+}
+
+function buildFilters() {
+  var clss = {}, quizzes = {};
+  ALL.forEach(function (r) {
+    if (r.cls) clss[r.cls] = 1;
+    var q = r.title || r.quiz || "未命名";
+    quizzes[q] = 1;
+  });
+  function fill(sel, map, allLabel) {
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">' + allLabel + "</option>" + Object.keys(map).sort().map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(k) + "</option>";
+    }).join("");
+    sel.value = cur;
+  }
+  fill($("fcls"), clss, "全部教室");
+  fill($("fquiz"), quizzes, "全部场次");
+}
+
+function filtered() {
+  var q = $("q").value.trim().toLowerCase();
+  var c = $("fcls").value;
+  var t = $("fquiz").value;
+  return ALL.filter(function (r) {
+    if (q && String(r.name || "").toLowerCase().indexOf(q) < 0) return false;
+    if (c && r.cls !== c) return false;
+    if (t && (r.title || r.quiz || "未命名") !== t) return false;
+    return true;
+  });
+}
+
+function render() {
+  var rows = filtered();
+  var tb = $("rows");
+  $("empty").style.display = rows.length ? "none" : "block";
+
+  if (rows.length) {
+    var agg = {}, order = [];
+    rows.forEach(function (r) {
+      ((r.detail && r.detail.sections) || []).forEach(function (sec) {
+        if (!sec.max) return;
+        var name = String(sec.title || "").split(" · ")[0].replace("测试", "");
+        if (!agg[name]) { agg[name] = { s: 0, n: 0, max: sec.max }; order.push(name); }
+        agg[name].s += sec.score; agg[name].n += 1;
+      });
+    });
+    var bits = order.map(function (k) {
+      var a = agg[k];
+      return k + " " + (a.s / a.n).toFixed(1) + "/" + a.max;
+    });
+    $("stat").textContent = rows.length + " 份" + (bits.length ? " · 平均 " + bits.join(" · ") : "");
+  } else {
+    $("stat").textContent = "";
+  }
+
+  tb.innerHTML = rows.map(function (r, i) {
+    var id = r.id || ("r" + i);
+    var max = r.max_score || 60;
+    var s = Number(r.score) || 0;
+    var cls = s / max >= 0.8 ? "hi" : (s / max < 0.5 ? "lo" : "");
+    var open = !!OPEN[id];
+    var row = '<tr class="row' + (open ? " open" : "") + '" data-id="' + esc(id) + '">' +
+      '<td class="pickcell"><input type="checkbox" class="pick" data-id="' + esc(id) + '"' + (SELECTED[String(id)] ? " checked" : "") + "></td>" +
+      "<td class=muted>" + fmtTime(r.submitted_at) + "</td>" +
+      '<td class="name">' + esc(r.name) + "</td>" +
+      '<td class="muted" style="font-size:12.5px">' + esc(r.title || r.quiz || "") + "</td>" +
+      "<td>" + esc(r.cls || "") + "</td>" +
+      '<td class="parts">' + partsHTML(r) + "</td>" +
+      "<td class=muted>" + fmtDur(r.duration_ms) + "</td>" +
+      '<td><span class="caret">▶</span></td>' +
+      '<td class="opcell"><button class="del ed" data-edit="' + esc(id) + '">编辑</button>' +
+      '<button class="del dl" data-md="' + esc(id) + '">⬇</button>' +
+      '<button class="del" data-del="' + esc(id) + '" data-name="' + esc(r.name || "") + '">删除</button></td></tr>';
+    if (open) row += '<tr><td colspan="9" style="padding:0"><div class="detail">' + detailHTML(r) + "</div></td></tr>";
+    return row;
+  }).join("");
+
+  var all = document.querySelectorAll(".pick");
+  var sel = document.querySelectorAll(".pick:checked");
+  var pa = $("pick-all");
+  if (pa) pa.checked = all.length > 0 && all.length === sel.length;
+  syncDelBtn();
+}
+
+function shortName(t) {
+  return String(t || "").split(" · ")[0].replace("测试", "").trim() || "部分";
+}
+
+function mdItem(sec, it) {
+  var no = it.no, mine = it.mine || {}, key = it.key || {}, ok = it.ok || {};
+  var t = String(mine.text || "").trim();
+  if (sec.type === "ielts_writing") {
+    return (it.title || ("Task " + no)) + "（" + (it.words || 0) + " 词）\n\n" + (t || "（未作答）") + "\n";
+  }
+  if (sec.type === "ielts_listening" || sec.type === "ielts_reading") {
+    if (it.kind === "choice") {
+      var ch0 = String(mine.choice || "").trim();
+      return ok.choice ? (no + ": " + ch0 + " ✓") : (no + ": " + (ch0 || "—") + " ✗→" + (key.choice || "?"));
+    }
+    return ok.spell ? (no + ": " + t + " ✓") : (no + ": " + (t || "—") + " ✗→" + (key.word || "?"));
+  }
+  if (sec.type === "notes" || sec.type === "dictation") {
+    return ok.spell ? (no + ": " + t + " ✓")
+                    : (no + ": " + (t || "—") + " ✗→" + (String(key.word || "").split(" / ")[0] || "?"));
+  }
+  if (sec.type === "mixed") {
+    if (it.kind === "fill" || (key.word && !key.choice)) {
+      return ok.spell ? (no + ": " + t + " ✓")
+                      : (no + ": " + (t || "—") + " ✗→" + (String(key.word || "").split(" / ")[0] || "?"));
+    }
+    var mc = String(mine.choice || "").replace(/\.\s*$/, "").trim();
+    return ok.choice ? (no + ": " + mc + " ✓")
+                     : (no + ": " + (mc || "—") + " ✗→" + (key.choice || "?"));
+  }
+  if (sec.type === "tfng" || sec.type === "mcq") {
+    var ch = String(mine.choice || "").replace(/\.\s*$/, "").trim();
+    return ok.choice ? (no + ": " + ch + " ✓")
+                     : (no + ": " + (ch || "—") + " ✗→" + (key.choice || "?"));
+  }
+  if (sec.type === "translate") {
+    return t ? (no + ": " + t) : "";
+  }
+  // 单词类：词性 / 中文 / 同替
+  var parts = [];
+  if (key.pos) parts.push("词:" + (mine.pos || "—") + (ok.pos ? "✓" : "✗→" + key.pos));
+  if (key.meaning) parts.push("义:" + (String(mine.meaning || "").trim() || "—") + (ok.meaning ? "✓" : "✗→" + key.meaning));
+  if (key.choice) parts.push("替:" + (String(mine.choice || "").trim() || "—") + (ok.choice ? "✓" : "✗→" + key.choice));
+  var head = it.word ? (no + " " + it.word) : String(no);
+  return head + " | " + parts.join(" ");
+}
+
+function mdForRow(r) {
+  var out = [];
+  out.push("## " + (r.name || "") + " | 教室" + (r.cls || "-") + " | " + (r.title || r.quiz || "") +
+    " | " + (r.score == null ? "-" : r.score) + "/" + (r.max_score || "-") + " | " + fmtDur(r.duration_ms) + " | " + fmtTime(r.submitted_at));
+  ((r.detail && r.detail.sections) || []).forEach(function (sec) {
+    out.push("### " + shortName(sec.title) + " " + (sec.max ? sec.score + "/" + sec.max : "不计分"));
+    (sec.items || []).forEach(function (it) {
+      var line = mdItem(sec, it);
+      if (line) out.push("- " + line);
+    });
+  });
+  return out.join("\n");
+}
+
+function mdPaper(rows) {
+  var r = rows[0] || {};
+  var paper = r.paper || [];
+  var detail = (r.detail && r.detail.sections) || [];
+  var out = ["## 试卷原文：" + (r.title || r.quiz || "") + "（满分 " + (r.max_score || "-") + "）"];
+
+  var order = paper.length ? paper : detail;
+  order.forEach(function (ps) {
+    var ds = detail.filter(function (x) { return x.id === ps.id; })[0] || {};
+    var items = ds.items || [];
+    var per = items.length && items[0].max ? items[0].max : 1;
+    out.push("");
+    out.push("### " + (ps.no ? ps.no + "、" : "") + shortName(ps.title) + "（共 " + items.length + " 题，每题 " + per + " 分）");
+    if (ps.instruction) out.push("> " + ps.instruction);
+    if (ps.passage) {
+      out.push("");
+      out.push("**" + (ps.passage.title || "文章") + "**");
+      out.push("");
+      (ps.passage.paragraphs || []).forEach(function (p) { out.push(p); });
+    }
+    if (ps.heading) { out.push(""); out.push("**" + ps.heading + "**"); }
+
+    if (ps.type === "ielts_writing") {
+      items.forEach(function (it) {
+        out.push("");
+        out.push("#### " + (it.title || ("Task " + it.no)));
+        if (it.prompt) out.push("> " + String(it.prompt).replace(/\n/g, " "));
+      });
+      return;
+    }
+    if (ps.type === "ielts_listening" || ps.type === "ielts_reading") {
+      out.push("");
+      out.push("| 题号 | 正确答案 |");
+      out.push("|---|---|");
+      items.forEach(function (it) {
+        var key = it.key || {};
+        out.push("| " + it.no + " | " + String(key.choice || key.word || "?").replace(/\|/g, "／") + " |");
+      });
+      return;
+    }
+    if (ps.type === "mixed" || ps.type === "tfng" || ps.type === "mcq") {
+      if ((ps.parts || []).length) {
+        ps.parts.forEach(function (part) {
+          if (part.instruction) { out.push(""); out.push("> " + part.instruction); }
+          if ((part.options || []).length) {
+            out.push("");
+            out.push("选项：" + part.options.map(function (o, i) { return "ABCD"[i] + ". " + o; }).join(" / "));
+          }
+        });
+      }
+      out.push("");
+      out.push("| 题号 | 题干 | 正确答案 |");
+      out.push("|---|---|---|");
+      items.forEach(function (it) {
+        var stem = it.statement || it.text || "—";
+        var key = it.key || {};
+        var ans = key.choice || key.word || "?";
+        out.push("| " + it.no + " | " + String(stem).replace(/\|/g, "／") + " | " + String(ans).replace(/\|/g, "／") + " |");
+      });
+      return;
+    }
+
+    if (ps.type === "notes" || ps.type === "dictation") {
+      // 笔记填空：把每个空还原成「所在行 + 正确答案」
+      out.push("");
+      out.push("| 题号 | 题干（空前后的原文） | 正确答案 |");
+      out.push("|---|---|---|");
+      (ps.rows || []).forEach(function (row) {
+        var body = row.text || "";
+        var nums = (body.match(/\{(\d+)\}/g) || []).map(function (x) { return x.replace(/[{}]/g, ""); });
+        nums.forEach(function (n) {
+          var it = items.filter(function (x) { return String(x.no) === String(n); })[0] || {};
+          var ctx = (row.label ? row.label + " " : "") + body.replace("{" + n + "}", "____");
+          out.push("| " + n + " | " + ctx + " | " + ((it.key || {}).word || "?") + " |");
+        });
+      });
+      if (!(ps.rows || []).length) {
+        items.forEach(function (it) {
+          out.push("| " + it.no + " | — | " + ((it.key || {}).word || "?") + " |");
+        });
+      }
+      return;
+    }
+
+    // 单词类 / 翻译类
+    out.push("");
+    out.push("| 题号 | 题干 | 选项 | 正确答案 |");
+    out.push("|---|---|---|---|");
+    items.forEach(function (it) {
+      var stem = it.word || it.zh || (it.label || "听音题");
+      var opts = (it.opts || []).map(function (o, i) { return "ABCD"[i] + ". " + o; }).join(" / ");
+      var key = it.key || {};
+      var ans = [key.pos, key.meaning, key.choice].filter(Boolean).join(" ");
+      if (!ans && key.ref) ans = key.ref;
+      out.push("| " + it.no + " | " + String(stem).replace(/\|/g, "／") + " | " + (opts || "—") + " | " + String(ans || "—").replace(/\|/g, "／") + " |");
+    });
+  });
+  return out.join("\n");
+}
+
+function mdDoc(rows) {
+  var groups = {}, order = [];
+  rows.forEach(function (r) {
+    var k = r.title || r.quiz || "未命名";
+    if (!groups[k]) { groups[k] = []; order.push(k); }
+    groups[k].push(r);
+  });
+
+  var out = ["# 学为贵周测 · 答卷分析包", "",
+    "> 记号：✓ 正确、✗ 错误、→ 正确答案、— 未作答、[n] 第 n 空。",
+    "> 结构：先给整份试卷（含文章、题干、正确答案），再按学生列作答。", ""];
+
+  out.push("| 姓名 | 教室 | 得分 | 用时 |");
+  out.push("|---|---|---|---|");
+  rows.forEach(function (r) {
+    out.push("| " + (r.name || "") + " | " + (r.cls || "-") + " | " + (r.score == null ? "-" : r.score) + "/" + (r.max_score || "-") + " | " + fmtDur(r.duration_ms) + " |");
+  });
+  out.push("");
+
+  order.forEach(function (k) {
+    var g = groups[k];
+    out.push(mdPaper(g));
+    out.push("");
+    out.push("## 学生作答（" + k + "）");
+    g.forEach(function (r) {
+      out.push("");
+      out.push(mdForRow(r));
+    });
+    out.push("");
+  });
+  return out.join("\n");
+}
+
+function download(name, text) {
+  var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+}
+
+function partsHTML(r) {
+  var secs = (r.detail && r.detail.sections) || [];
+  if (!secs.length) return '<span class="muted">—</span>';
+  return secs.map(function (sec) {
+    var name = String(sec.title || "").split(" · ")[0].replace("测试", "");
+    var max = sec.max || 0;
+    if (sec.type === "ielts_writing") {
+      var ws = (sec.items || []).map(function (it) { return (it.words || 0) + "w"; }).join("+");
+      var wb = sec.band ? (" B" + sec.band + " · ") : " ";
+      return '<span class="pchip ' + (sec.band ? "hi" : "na") + '">Writing' + esc(wb + (ws || "0w")) + "</span>";
+    }
+    if (!max) return '<span class="pchip na">' + esc(name) + " 不计分</span>";
+    var p = sec.score / max;
+    var cls = p >= 0.8 ? "hi" : (p < 0.5 ? "lo" : "mid");
+    var band = sec.band ? (" B" + sec.band) : "";
+    return '<span class="pchip ' + cls + '">' + esc(name) + " " + sec.score + "/" + max + esc(band) + "</span>";
+  }).join("");
+}
+
+function detailHTML(r) {
+  var d = r.detail;
+  var head = '<div style="font-size:12.5px;color:#878e99;margin-bottom:4px">' +
+    "提交时间 " + fmtTime(r.submitted_at) + " · 用时 " + fmtDur(r.duration_ms) + audioText(r.audio) + "</div>";
+  if (!d || !d.sections) {
+    return head + '<div class="muted" style="font-size:13px">这条记录没有明细（是接入测试或旧版本提交）。</div>';
+  }
+  var out = [head];
+  d.sections.forEach(function (sec) {
+    var pt = sec.max ? sec.score + " / " + sec.max : "不计分";
+    out.push('<div class="sec"><div class="sec-h">' + esc(sec.no + "、" + sec.title) + '<span class="pt">' + pt + "</span></div>");
+    sec.items.forEach(function (it) {
+      out.push('<div class="it"><span class="no">' + it.no + "</span><div style='flex:1;min-width:0'>");
+      if (sec.type === "pos_word") {
+        out.push('<div style="font-weight:600;margin-bottom:2px">' + esc(it.word) + "</div>");
+        out.push(f('词性', it.mine.pos, it.ok.pos, it.key.pos));
+        out.push(f('中文', it.mine.meaning, it.ok.meaning, it.key.meaning));
+        out.push(f('同替', it.mine.choice, it.ok.choice, it.key.choice));
+      } else if (sec.type === "listen_word") {
+        out.push(f('中文', it.mine.meaning, it.ok.meaning, it.key.meaning));
+        out.push(f('同替', it.mine.choice, it.ok.choice, it.key.choice));
+      } else if (sec.type === "ielts_writing") {
+        out.push('<div style="font-weight:600;margin-bottom:4px">' + esc(it.title || ("Task " + it.no)) + '（' + (it.words || 0) + ' 词）</div>');
+        out.push('<div style="white-space:pre-wrap;background:#fbfcfe;border:1px solid #eef0f4;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.75">' + esc(it.mine.text || "（未作答）") + "</div>");
+      } else if (sec.type === "ielts_listening" || sec.type === "ielts_reading") {
+        if (it.kind === "choice") out.push(f('作答', it.mine.choice, it.ok.choice, it.key.choice));
+        else out.push(f('填空', it.mine.text, it.ok.spell, it.key.word));
+      } else if (sec.type === "dictation" || sec.type === "notes") {
+        out.push(f('拼写', it.mine.text, it.ok.spell, it.key.word));
+      } else if (sec.type === "tfng" || sec.type === "mcq" || sec.type === "mixed") {
+        var stem = it.statement || it.text || "";
+        if (stem) out.push('<div style="margin-bottom:2px" class="k">' + esc(stem) + "</div>");
+        if (sec.type === "mixed" && (it.kind === "fill" || (it.key && it.key.word && !it.key.choice))) {
+          out.push(f('填空', it.mine.text, it.ok.spell, it.key.word));
+        } else {
+          out.push(f('作答', String(it.mine.choice || "").replace(/\.\s*$/, ""), it.ok.choice, it.key.choice));
+        }
+      } else {
+        out.push('<div style="margin-bottom:2px" class="k">题目：' + esc(it.zh) + "</div>");
+        out.push('<div style="margin-bottom:2px"><span class="lab">你的</span>' + sc(esc(it.mine.text || "（没写）"), null) + "</div>");
+        out.push('<div><span class="lab">参考</span><span class="ans">' + esc(it.key.ref) + "</span></div>");
+      }
+      out.push("</div></div>");
+    });
+    out.push("</div>");
+  });
+  return out.join("");
+}
+
+function sc(v, ok) {
+  if (ok === null) return '<span>' + v + "</span>";
+  return '<span class="' + (ok ? "ok" : "bad") + '">' + v + "</span>";
+}
+function f(label, mine, ok, key) {
+  var m = String(mine || "").trim();
+  var html = '<div class="f"><span class="lab">' + label + "</span>";
+  if (!m) html += '<span class="k">（没作答）</span>';
+  else html += sc(esc(m), ok);
+  if (!ok && key) html += '<span class="ans">正确：' + esc(key) + "</span>";
+  return html + "</div>";
+}
+function audioText(a) {
+  if (!a) return "";
+  var bits = [];
+  if (a.s179 === "done") bits.push("179 音频已播");
+  if (a.dictation === "done") bits.push("语料库音频已播");
+  return bits.length ? " · " + bits.join(" · ") : "";
+}
+
+function exportCSV() {
+  var rows = filtered();
+  if (!rows.length) { alert("没有可导出的记录"); return; }
+  var head = ["提交时间", "姓名", "教室", "得分", "满分", "用时(分钟)"];
+  var sample = rows.filter(function (r) { return r.detail && r.detail.sections; })[0];
+  if (sample) {
+    sample.detail.sections.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        var p = sec.no + "-" + it.no;
+        if (sec.type === "pos_word") head.push(p + " 词性", p + " 中文", p + " 同替");
+        else if (sec.type === "listen_word") head.push(p + " 中文", p + " 同替");
+        else if (sec.type === "ielts_listening") head.push("L-" + it.no);
+        else if (sec.type === "ielts_reading") head.push("R-" + it.no);
+        else if (sec.type === "ielts_writing") head.push("W-Task" + it.no + " 词数", "W-Task" + it.no + " 正文");
+        else if (sec.type === "dictation") head.push(p + " 拼写");
+        else if (sec.type === "notes") head.push(p + " 填空");
+        else if (sec.type === "tfng") head.push(p + " 判断");
+        else if (sec.type === "mcq") head.push(p + " 选择");
+        else if (sec.type === "mixed") head.push(p + (it.kind === "fill" ? " 填空" : (it.kind === "match" ? " 匹配" : " 判断")));
+        else head.push(p + " 翻译");
+      });
+    });
+  }
+  var out = [head];
+  rows.forEach(function (r) {
+    var line = [r.submitted_at || "", r.name || "", r.cls || "", r.score, r.max_score, Math.round((r.duration_ms || 0) / 60000)];
+    if (r.detail && r.detail.sections) {
+      r.detail.sections.forEach(function (sec) {
+        sec.items.forEach(function (it) {
+          if (sec.type === "pos_word") line.push(it.mine.pos, it.mine.meaning, it.mine.choice);
+          else if (sec.type === "listen_word") line.push(it.mine.meaning, it.mine.choice);
+          else if (sec.type === "ielts_listening" || sec.type === "ielts_reading") line.push(it.kind === "choice" ? it.mine.choice : it.mine.text);
+          else if (sec.type === "ielts_writing") line.push(it.words || 0, it.mine.text || "");
+          else if (sec.type === "dictation" || sec.type === "notes") line.push(it.mine.text);
+          else if (sec.type === "tfng" || sec.type === "mcq") line.push(String(it.mine.choice || "").replace(/\.\s*$/, ""));
+          else if (sec.type === "mixed") {
+            if (it.kind === "fill" || (it.key && it.key.word && !it.key.choice)) line.push(it.mine.text);
+            else line.push(String(it.mine.choice || "").replace(/\.\s*$/, ""));
+          }
+          else line.push(it.mine.text);
+        });
+      });
+    }
+    out.push(line);
+  });
+  var csv = out.map(function (r) {
+    return r.map(function (c) {
+      var s = String(c == null ? "" : c);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(",");
+  }).join("\r\n");
+  var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "成绩明细_" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.click();
+}
+
+function syncDelBtn() {
+  var n = Object.keys(SELECTED).filter(function (k) { return SELECTED[k]; }).length;
+  var b = $("btn-del-sel");
+  b.disabled = n === 0;
+  b.textContent = n ? "删除选中（" + n + "）" : "删除选中";
+}
+
+function deleteIds(ids) {
+  return ids.reduce(function (chain, id) {
+    return chain.then(function () { return deleteOne(id); });
+  }, Promise.resolve());
+}
+
+function deleteOne(id) {
+  var body = { action: "delete", pass: CFG.pass, id: id };
+  return fetch(CFG.relay, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    if (r.ok) return true;
+    throw new Error("relay " + r.status);
+  }).catch(function () {
+    return fetch(CFG.direct.replace(/\/+$/, "") + "/rest/v1/rpc/admin_delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": CFG.key, "Authorization": "Bearer " + CFG.key },
+      body: JSON.stringify({ p_pass: CFG.pass, p_id: Number(id) })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error("direct " + r.status + " " + t); });
+      return true;
+    });
+  });
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function markedText(text, secDetail, paperSec) {
+  return String(text || "").replace(/\{(\d+)\}/g, function (m, n) {
+    var it = null;
+    (secDetail.items || []).forEach(function (x) { if (String(x.no) === String(n)) it = x; });
+    if (!it) return "{" + n + "}";
+    var mine = String((it.mine || {}).text || "").trim();
+    var ok = !!(it.ok || {}).spell;
+    var key = String((it.key || {}).word || "");
+    return '<span class="rev ' + (ok ? "ok" : "no") + '">' + (mine ? esc(mine) : "（没写）") +
+      (ok ? " ✓" : " ✗" + '<i class="rev-key">正确：' + esc(key) + "</i>") + "</span>";
+  });
+}
+
+function sectionReview(paperSec, secDetail) {
+  var out = [];
+  if (paperSec.instruction) out.push('<div class="instr">' + esc(paperSec.instruction) + "</div>");
+  if (paperSec.passage) {
+    out.push('<div class="passage"><h4>' + esc(paperSec.passage.title) + "</h4>");
+    (paperSec.passage.paragraphs || []).forEach(function (p) { out.push("<p>" + esc(p) + "</p>"); });
+    out.push("</div>");
+  }
+  if (paperSec.type === "notes") {
+    if (paperSec.heading) out.push('<div class="notes-title">' + esc(paperSec.heading) + "</div>");
+    out.push('<div class="notes-table">');
+    (paperSec.rows || []).forEach(function (row) {
+      if (row.kind === "group") { out.push('<div class="n-group">' + esc(row.text) + "</div>"); return; }
+      if (row.kind === "bullet") { out.push('<div class="n-bullet">' + markedText(row.text, secDetail, paperSec) + "</div>"); return; }
+      out.push('<div class="n-row' + (row.example ? " example" : "") + '"><div class="n-label">' +
+        esc(row.label || "") + '</div><div class="n-text">' + markedText(row.text, secDetail, paperSec) + "</div></div>");
+    });
+    out.push("</div>");
+    return out.join("");
+  }
+  if (paperSec.type === "ielts_writing") {
+    if (secDetail.band) out.push('<div class="instr">写作评分：<b>Band ' + esc(secDetail.band) + '</b></div>');
+    (secDetail.items || []).forEach(function (it) {
+      out.push('<div style="margin:12px 0"><div style="font-weight:700;margin-bottom:4px">' + esc(it.title || ("Task " + it.no)) +
+        ' <span style="font-weight:500;color:#5c6472">（' + (it.words || 0) + ' 词 / 建议 ≥' + (it.minWords || 150) + ' 词）</span></div>');
+      if (it.prompt) out.push('<div class="instr">' + esc(it.prompt) + '</div>');
+      out.push('<div style="white-space:pre-wrap;background:#fbfcfe;border:1px solid #dfe4ec;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.8">' +
+        esc((it.mine || {}).text || "（未作答）") + '</div>');
+      if (it.comment) out.push('<div class="instr" style="margin-top:6px;color:#0f7b45">老师评语：' + esc(it.comment) + '</div>');
+      out.push('</div>');
+    });
+    return out.join("");
+  }
+  if (paperSec.type === "ielts_listening" || paperSec.type === "ielts_reading") {
+    var bandTxt = secDetail.band ? (" · 估算 Band " + secDetail.band) : "";
+    out.push('<div class="instr">原始分：<b>' + (secDetail.score || 0) + ' / ' + (secDetail.max || 40) + '</b>' + esc(bandTxt) + '</div>');
+    out.push('<table class="ans">');
+    (secDetail.items || []).forEach(function (it) {
+      var mine = it.mine || {}, key = it.key || {}, ok = it.ok || {};
+      var isCh = it.kind === "choice";
+      var mv = isCh ? mine.choice : mine.text;
+      var kv = isCh ? key.choice : key.word;
+      var isOk = isCh ? !!ok.choice : !!ok.spell;
+      out.push("<tr><td class='qn'>" + esc(it.no) + "</td><td><span class='" + (isOk ? "ok" : "no") + "'>" + esc(mv || "—") + "</span>" +
+        (isOk ? " ✓" : " ✗ <i class='rev-key'>正确：" + esc(kv) + "</i>") + "</td></tr>");
+    });
+    out.push("</table>");
+    return out.join("");
+  }
+  if (paperSec.type === "mixed" || paperSec.type === "tfng" || paperSec.type === "mcq") {
+    if ((paperSec.parts || []).length) {
+      paperSec.parts.forEach(function (part) {
+        if (part.instruction) out.push('<div class="instr">' + esc(part.instruction) + "</div>");
+        if ((part.options || []).length) {
+          out.push('<div class="instr">' + part.options.map(function (o, i) { return "<b>" + "ABCD"[i] + ".</b> " + esc(o); }).join("　") + "</div>");
+        }
+      });
+    }
+    out.push('<table class="ans">');
+    (secDetail.items || []).forEach(function (it) {
+      var mine = it.mine || {}, key = it.key || {}, ok = it.ok || {};
+      var stem = it.statement || it.text || "";
+      var isFill = (paperSec.type === "mixed") && (it.kind === "fill" || (key.word && !key.choice));
+      var ansPart;
+      if (isFill) {
+        ansPart = "<span class='" + (ok.spell ? "ok" : "no") + "'>" + esc(mine.text || "—") + "</span>" +
+          (ok.spell ? " ✓" : " ✗ <i class='rev-key'>正确：" + esc(key.word) + "</i>");
+      } else {
+        var ch = String(mine.choice || "").replace(/\.\s*$/, "");
+        ansPart = "<span class='" + (ok.choice ? "ok" : "no") + "'>" + esc(ch || "—") + "</span>" +
+          (ok.choice ? " ✓" : " ✗ <i class='rev-key'>正确：" + esc(key.choice) + "</i>");
+      }
+      out.push("<tr><td class='qn'>" + esc(it.no) + "</td><td>" + (stem ? "<div style='color:#4b525c;margin-bottom:2px'>" + esc(stem) + "</div>" : "") + ansPart + "</td></tr>");
+    });
+    out.push("</table>");
+    return out.join("");
+  }
+  out.push('<table class="ans">');
+  (secDetail.items || []).forEach(function (it) {
+    var L = ["A", "B", "C", "D"];
+    var mine = it.mine || {}, key = it.key || {}, ok = it.ok || {};
+    var okAll = ok.pos !== false || ok.meaning !== false || ok.choice !== false || ok.spell !== false;
+    var parts = [];
+    if (mine.pos || key.pos) parts.push("<span class='" + (ok.pos ? "ok" : "no") + "'>词性 " + esc(mine.pos || "—") + "</span>" + (ok.pos ? "" : " <i class='rev-key'>正确：" + esc(key.pos) + "</i>"));
+    if (mine.meaning || key.meaning) parts.push("<span class='" + (ok.meaning ? "ok" : "no") + "'>中文 " + esc(mine.meaning || "—") + "</span>" + (ok.meaning ? "" : " <i class='rev-key'>正确：" + esc(key.meaning) + "</i>"));
+    if (mine.choice || key.choice) parts.push("<span class='" + (ok.choice ? "ok" : "no") + "'>同替 " + esc(mine.choice || "—") + "</span>" + (ok.choice ? "" : " <i class='rev-key'>正确：" + esc(key.choice) + "</i>"));
+    if (mine.text || key.word) parts.push("<span class='" + (ok.spell ? "ok" : "no") + "'>" + esc(mine.text || "—") + "</span>" + (ok.spell ? "" : " <i class='rev-key'>正确：" + esc(key.word) + "</i>"));
+    out.push("<tr><td class='qn'>" + esc(it.no) + "</td><td>" + (it.word ? "<b>" + esc(it.word) + "</b> " : "") + parts.join("　") + "</td></tr>");
+  });
+  out.push("</table>");
+  return out.join("");
+}
+
+function paperDoc(r) {
+  var paper = r.paper || [];
+  var detail = (r.detail && r.detail.sections) || [];
+  var body = "";
+  if (!paper.length) {
+    body = '<div class="empty">这份记录没有卷面信息（旧版本提交），只能看下面的答案明细。</div>';
+  }
+  paper.forEach(function (ps) {
+    var ds = detail.filter(function (x) { return x.id === ps.id; })[0] || { items: [] };
+    body += '<section class="sec"><h2>' + esc(ps.no + "、" + ps.title) + '</h2>' + sectionReview(ps, ds) + "</section>";
+  });
+  var safeName = esc(r.name || "");
+  return "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>答卷 · " + safeName + "</title>" +
+    "<style>" +
+    "body{margin:0;background:#f3f4f7;color:#16181d;font:14px/1.7 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}" +
+    ".wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}" +
+    "h1{font-size:22px;margin:0 0 6px;font-weight:650}" +
+    ".meta{color:#5c6472;font-size:13px;margin-bottom:6px}" +
+    ".score{font-size:34px;font-weight:700;margin:10px 0 2px}" +
+    ".score small{font-size:15px;color:#8a9099;font-weight:500}" +
+    ".sec{background:#fff;border:1px solid #dfe4ec;border-radius:14px;padding:18px 20px;margin:16px 0}" +
+    ".sec h2{font-size:16px;margin:0 0 10px;font-weight:650}" +
+    ".instr{font-size:13px;color:#4b525c;margin:0 0 10px}" +
+    ".notes-title{text-align:center;font-size:17px;font-weight:700;margin:14px 0 8px}" +
+    ".notes-table{border:1px solid #dfe4ec;border-radius:10px;overflow:hidden}" +
+    ".n-row{display:grid;grid-template-columns:240px 1fr;gap:12px;padding:9px 14px;border-top:1px solid #eef1f6;font-size:13.5px}" +
+    ".n-row:first-child{border-top:0}.n-row.example{background:#fbfcfe;color:#6b7488}" +
+    ".n-group{font-weight:650;margin:14px 0 4px;font-size:14px}" +
+    ".n-bullet{position:relative;padding-left:18px;font-size:13.5px;line-height:2.1}" +
+    ".n-bullet::before{content:'';position:absolute;left:5px;top:14px;width:4px;height:4px;border-radius:50%;background:#93a6c6}" +
+    ".passage{background:#fbfcfe;border:1px solid #dfe4ec;border-radius:10px;padding:14px 16px;margin:10px 0;max-height:340px;overflow:auto}" +
+    ".passage h4{margin:0 0 8px;font-size:14px}.passage p{margin:0 0 8px;font-size:13px;line-height:1.85;color:#2a2f38}" +
+    ".rev{padding:0 5px;border-radius:5px;font-weight:600}" +
+    ".rev.ok{background:#e9f7ef;color:#0f7b45}.rev.no{background:#fdecea;color:#c0392b;text-decoration:line-through}" +
+    ".rev-key{color:#0f7b45;font-style:normal;font-size:12px;text-decoration:none;margin-left:5px}" +
+    "table.ans{width:100%;border-collapse:collapse;font-size:13.5px}" +
+    "table.ans td{border-top:1px solid #eef1f6;padding:8px 6px;vertical-align:top}" +
+    "td.qn{width:34px;color:#8a9099}" +
+    "span.ok{color:#0f7b45;font-weight:600}span.no{color:#c0392b;text-decoration:line-through}" +
+    ".empty{padding:20px;color:#8a9099}" +
+    "@media print{body{background:#fff}.sec{break-inside:avoid}}" +
+    "</style></head><body><div class='wrap'>" +
+    "<h1>" + safeName + " <span style='font-size:14px;font-weight:500;color:#6b7480'>· 教室 " + esc(r.cls || "—") + "</span></h1>" +
+    "<div class='meta'>" + esc(r.title || r.quiz || "") + " · 提交 " + fmtTime(r.submitted_at) + " · 用时 " + fmtDur(r.duration_ms) + "</div>" +
+    "<div class='score'>" + (r.score == null ? "-" : r.score) + "<small> / " + (r.max_score || "-") + " 分</small></div>" +
+    body + "</div></body></html>";
+}
+
+function openPaper(r) {
+  var w = window.open("", "_blank");
+  if (!w) { alert("浏览器拦截了新窗口，请允许本页弹出窗口。"); return; }
+  w.document.open();
+  w.document.write(paperDoc(r));
+  w.document.close();
+}
+
+function removeRow(id, name) {
+  if (!confirm("删除「" + name + "」这份成绩？删除后无法恢复。")) return;
+  deleteOne(id).then(function () {
+    ALL = ALL.filter(function (x) { return String(x.id) !== String(id); });
+    delete SELECTED[String(id)];
+    buildFilters(); render(); syncDelBtn();
+  }).catch(function (e) {
+    alert("删除失败：" + e.message + "\n多半是还没运行「数据库-删除权限.sql」。");
+  });
+}
+
+$("rows").addEventListener("change", function (e) {
+  var cb = e.target.closest ? e.target.closest(".pick") : null;
+  if (!cb) return;
+  var id = cb.getAttribute("data-id");
+  if (cb.checked) SELECTED[id] = true; else delete SELECTED[id];
+  var all = document.querySelectorAll(".pick");
+  var sel = document.querySelectorAll(".pick:checked");
+  $("pick-all").checked = all.length > 0 && all.length === sel.length;
+  syncDelBtn();
+});
+
+$("pick-all").addEventListener("change", function (e) {
+  var on = e.target.checked;
+  SELECTED = {};
+  document.querySelectorAll(".pick").forEach(function (cb) {
+    cb.checked = on;
+    if (on) SELECTED[cb.getAttribute("data-id")] = true;
+  });
+  syncDelBtn();
+});
+
+$("btn-del-sel").addEventListener("click", function () {
+  var ids = filtered().filter(function (r) { return SELECTED[String(r.id)]; }).map(function (r) { return String(r.id); });
+  if (!ids.length) return;
+  if (!confirm("删除选中的 " + ids.length + " 份成绩？删除后无法恢复。")) return;
+  var btn = this;
+  btn.disabled = true; btn.textContent = "删除中…";
+  deleteIds(ids).then(function () {
+    ALL = ALL.filter(function (x) { return ids.indexOf(String(x.id)) < 0; });
+    ids.forEach(function (id) { delete SELECTED[id]; });
+    $("pick-all").checked = false;
+    buildFilters(); render(); syncDelBtn();
+  }).catch(function (e) {
+    alert("删除失败：" + e.message + "\n多半是还没运行「数据库-删除权限.sql」。");
+    btn.disabled = false; syncDelBtn();
+  });
+});
+
+function updateOne(id, patch) {
+  var body = { action: "update", pass: CFG.pass, id: id, patch: patch };
+  return fetch(CFG.relay, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    if (r.ok) return true;
+    throw new Error("relay " + r.status);
+  }).catch(function () {
+    return fetch(CFG.direct.replace(/\/+$/, "") + "/rest/v1/rpc/admin_update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": CFG.key, "Authorization": "Bearer " + CFG.key },
+      body: JSON.stringify({ p_pass: CFG.pass, p_id: Number(id), p_patch: patch })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error("direct " + r.status + " " + t); });
+      return true;
+    });
+  });
+}
+
+function calcIeltsBand(raw, isReading) {
+  var tbl = isReading
+    ? [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]]
+    : [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (var i = 0; i < tbl.length; i++) if (raw >= tbl[i][0]) return tbl[i][1].toFixed(1);
+  return raw > 0 ? "2.0" : "0.0";
+}
+
+var EDITING = null;
+
+function recalcEditScores() {
+  if (!EDITING || !EDITING.detail || !EDITING.detail.sections) return;
+  var total = 0, maxT = 0;
+  EDITING.detail.sections.forEach(function (sec, si) {
+    if (sec.type === "ielts_writing" || sec.type === "translate") return;
+    var sc = 0, mx = 0;
+    (sec.items || []).forEach(function (it) {
+      if (sec.type === "pos_word" || sec.type === "listen_word") {
+        sc += Number(it.score || 0);
+        mx += Number(it.max || 2);
+      } else {
+        var isCh = (sec.type === "tfng" || sec.type === "mcq") ||
+          ((sec.type === "ielts_listening" || sec.type === "ielts_reading") && it.kind === "choice") ||
+          (sec.type === "mixed" && !(it.kind === "fill" || (it.key && it.key.word && !it.key.choice)));
+        var ok = isCh ? !!(it.ok && it.ok.choice) : !!(it.ok && it.ok.spell);
+        it.score = ok ? 1 : 0;
+        sc += it.score;
+        mx += Number(it.max || 1);
+      }
+    });
+    sec.score = sc;
+    sec.max = mx;
+    if (sec.type === "ielts_listening" || sec.type === "ielts_reading") {
+      sec.band = calcIeltsBand(sc, sec.type === "ielts_reading");
+      var bInp = document.querySelector('[data-ed-band="' + si + '"]');
+      if (bInp) bInp.value = sec.band;
+    }
+    var sInp = document.querySelector('[data-ed-secscore="' + si + '"]');
+    if (sInp) sInp.value = sc;
+    total += sc;
+    maxT += mx;
+  });
+  $("ed-score").value = total;
+  if (maxT) $("ed-max").value = maxT;
+}
+
+function renderEditSections() {
+  var box = $("ed-sections");
+  var secs = (EDITING && EDITING.detail && EDITING.detail.sections) || [];
+  if (!secs.length) {
+    box.innerHTML = '<div class="muted" style="padding:12px 0">此条记录没有逐题明细，可直接修改上方基本信息与总分。</div>';
+    return;
+  }
+  box.innerHTML = secs.map(function (sec, si) {
+    var head = '<div class="ed-sec-h"><span>' + esc((sec.no ? sec.no + "、" : "") + sec.title) + '</span>';
+    if (sec.type !== "ielts_writing" && sec.type !== "translate") {
+      head += '<span class="ed-meta">得分 <input type="number" data-ed-secscore="' + si + '" value="' + (sec.score || 0) + '"> / ' + (sec.max || 0) + '</span>';
+    }
+    if (sec.type === "ielts_listening" || sec.type === "ielts_reading" || sec.type === "ielts_writing") {
+      head += '<span class="ed-meta">Band <input type="text" placeholder="如 6.5" data-ed-band="' + si + '" value="' + esc(sec.band || "") + '"></span>';
+    }
+    head += '</div>';
+
+    var rows = (sec.items || []).map(function (it, ii) {
+      var mine = it.mine || {}, key = it.key || {}, ok = it.ok || {};
+      if (sec.type === "ielts_writing" || sec.type === "translate") {
+        var lbl = sec.type === "ielts_writing" ? (it.title || ("Task " + it.no)) + "（" + (it.words || 0) + " 词）" : ("第 " + it.no + " 句：" + (it.zh || ""));
+        return '<div style="margin:10px 0"><div style="font-size:13px;font-weight:600;margin-bottom:4px">' + esc(lbl) + '</div>' +
+          '<textarea class="ed-area" data-ed-wtext="' + si + ':' + ii + '">' + esc(mine.text || "") + '</textarea>' +
+          (sec.type === "ielts_writing" ? '<div style="margin-top:6px"><input class="ed-inp" style="width:100%" placeholder="老师评语 / 分项说明（选填）" data-ed-wcom="' + si + ':' + ii + '" value="' + esc(it.comment || "") + '"></div>' : "") +
+          '</div>';
+      }
+      if (sec.type === "pos_word" || sec.type === "listen_word") {
+        return '<div class="ed-row"><span class="ed-qno">' + esc(it.no) + '</span>' +
+          (it.word ? '<b>' + esc(it.word) + '</b>' : '') +
+          (sec.type === "pos_word" ? '<input class="ed-inp" style="max-width:72px" placeholder="词性" data-ed-field="pos:' + si + ':' + ii + '" value="' + esc(mine.pos || "") + '">' : '') +
+          '<input class="ed-inp" placeholder="中文" data-ed-field="meaning:' + si + ':' + ii + '" value="' + esc(mine.meaning || "") + '">' +
+          '<input class="ed-inp" style="max-width:110px" placeholder="同替" data-ed-field="choice:' + si + ':' + ii + '" value="' + esc(mine.choice || "") + '">' +
+          '<span class="ed-meta">得分 <input type="number" min="0" max="2" style="width:52px;height:28px" data-ed-iscore="' + si + ':' + ii + '" value="' + (it.score || 0) + '"></span></div>';
+      }
+      var isCh = (sec.type === "tfng" || sec.type === "mcq") ||
+        ((sec.type === "ielts_listening" || sec.type === "ielts_reading") && it.kind === "choice") ||
+        (sec.type === "mixed" && !(it.kind === "fill" || (key.word && !key.choice)));
+      var val = isCh ? String(mine.choice || "").replace(/\.\s*$/, "") : String(mine.text || "");
+      var isOk = isCh ? !!ok.choice : !!ok.spell;
+      var rightKey = isCh ? (key.choice || "") : (key.word || "");
+      return '<div class="ed-row"><span class="ed-qno">' + esc(it.no) + '</span>' +
+        '<input class="ed-inp" data-ed-ans="' + (isCh ? "choice" : "text") + ':' + si + ':' + ii + '" value="' + esc(val) + '">' +
+        '<button type="button" class="ed-tog' + (isOk ? " ok" : "") + '" data-ed-tog="' + (isCh ? "choice" : "spell") + ':' + si + ':' + ii + '">' + (isOk ? "✓ 对" : "✗ 错") + '</button>' +
+        '<span class="ed-key" title="' + esc(rightKey) + '">答案：' + esc(rightKey) + '</span></div>';
+    }).join("");
+    return '<div class="ed-sec">' + head + rows + '</div>';
+  }).join("");
+}
+
+function openEditor(rec) {
+  EDITING = JSON.parse(JSON.stringify(rec));
+  $("ed-name").value = EDITING.name || "";
+  $("ed-cls").value = EDITING.cls || "";
+  $("ed-title").value = EDITING.title || "";
+  $("ed-score").value = EDITING.score == null ? 0 : EDITING.score;
+  $("ed-max").value = EDITING.max_score == null ? 0 : EDITING.max_score;
+  renderEditSections();
+  $("ed-mask").classList.add("show");
+}
+
+function closeEditor() {
+  $("ed-mask").classList.remove("show");
+  EDITING = null;
+}
+
+$("ed-close").addEventListener("click", closeEditor);
+$("ed-cancel").addEventListener("click", closeEditor);
+$("ed-recalc").addEventListener("click", recalcEditScores);
+
+$("ed-sections").addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest("[data-ed-tog]") : null;
+  if (!btn || !EDITING) return;
+  var p = btn.getAttribute("data-ed-tog").split(":");
+  var field = p[0], si = Number(p[1]), ii = Number(p[2]);
+  var it = EDITING.detail.sections[si].items[ii];
+  if (!it.ok) it.ok = {};
+  it.ok[field] = !it.ok[field];
+  var on = !!it.ok[field];
+  btn.classList.toggle("ok", on);
+  btn.textContent = on ? "✓ 对" : "✗ 错";
+  recalcEditScores();
+});
+
+$("ed-sections").addEventListener("input", function (e) {
+  if (!EDITING) return;
+  var t = e.target;
+  if (t.hasAttribute("data-ed-secscore")) {
+    EDITING.detail.sections[Number(t.getAttribute("data-ed-secscore"))].score = Number(t.value) || 0;
+  } else if (t.hasAttribute("data-ed-band")) {
+    var si = Number(t.getAttribute("data-ed-band"));
+    var sec = EDITING.detail.sections[si];
+    sec.band = t.value.trim();
+    if (sec.type === "ielts_listening" || sec.type === "ielts_reading") {
+      sec.title = (sec.type === "ielts_listening" ? "Listening" : "Reading") + (sec.band ? (" · Band " + sec.band) : "");
+    }
+  } else if (t.hasAttribute("data-ed-ans")) {
+    var p = t.getAttribute("data-ed-ans").split(":");
+    var it = EDITING.detail.sections[Number(p[1])].items[Number(p[2])];
+    if (!it.mine) it.mine = {};
+    it.mine[p[0]] = t.value;
+  } else if (t.hasAttribute("data-ed-field")) {
+    var pf = t.getAttribute("data-ed-field").split(":");
+    var itf = EDITING.detail.sections[Number(pf[1])].items[Number(pf[2])];
+    if (!itf.mine) itf.mine = {};
+    itf.mine[pf[0]] = t.value;
+  } else if (t.hasAttribute("data-ed-iscore")) {
+    var ps = t.getAttribute("data-ed-iscore").split(":");
+    EDITING.detail.sections[Number(ps[0])].items[Number(ps[1])].score = Number(t.value) || 0;
+    recalcEditScores();
+  } else if (t.hasAttribute("data-ed-wtext")) {
+    var pw = t.getAttribute("data-ed-wtext").split(":");
+    var itw = EDITING.detail.sections[Number(pw[0])].items[Number(pw[1])];
+    if (!itw.mine) itw.mine = {};
+    itw.mine.text = t.value;
+    itw.words = t.value.trim() ? t.value.trim().split(/\s+/).filter(Boolean).length : 0;
+  } else if (t.hasAttribute("data-ed-wcom")) {
+    var pc = t.getAttribute("data-ed-wcom").split(":");
+    EDITING.detail.sections[Number(pc[0])].items[Number(pc[1])].comment = t.value;
+  }
+});
+
+$("ed-save").addEventListener("click", function () {
+  if (!EDITING) return;
+  var btn = this;
+  btn.disabled = true; btn.textContent = "保存中…";
+  var patch = {
+    name: $("ed-name").value.trim(),
+    cls: $("ed-cls").value.trim(),
+    title: $("ed-title").value.trim(),
+    score: Number($("ed-score").value) || 0,
+    max_score: Number($("ed-max").value) || 0,
+    detail: EDITING.detail
+  };
+  updateOne(EDITING.id, patch).then(function () {
+    ALL = ALL.map(function (x) {
+      return String(x.id) === String(EDITING.id) ? Object.assign({}, x, patch) : x;
+    });
+    closeEditor();
+    buildFilters();
+    render();
+  }).catch(function (e) {
+    alert("保存失败：" + e.message + "\n请先在 Supabase SQL Editor 运行「数据库-编辑权限.sql」，并把「中转-云函数/index.js」更新部署到腾讯云。");
+  }).then(function () {
+    btn.disabled = false; btn.textContent = "保存修改";
+  });
+});
+
+$("rows").addEventListener("click", function (e) {
+  if (e.target.tagName === "INPUT") return;   // 勾选框交给 change 事件
+  var edb = e.target.closest ? e.target.closest("[data-edit]") : null;
+  if (edb) {
+    e.stopPropagation();
+    var eid = edb.getAttribute("data-edit");
+    var erec = ALL.filter(function (x) { return String(x.id) === String(eid); })[0];
+    if (erec) openEditor(erec);
+    return;
+  }
+  var mdb = e.target.closest ? e.target.closest("[data-md]") : null;
+  if (mdb) {
+    e.stopPropagation();
+    var rid = mdb.getAttribute("data-md");
+    var rec = ALL.filter(function (x) { return String(x.id) === String(rid); })[0];
+    if (rec) download((rec.name || "学生") + "_" + (rec.title || "答卷") + ".md", mdDoc([rec]));
+    return;
+  }
+  var del = e.target.closest ? e.target.closest("[data-del]") : null;
+  if (del) { e.stopPropagation(); removeRow(del.getAttribute("data-del"), del.getAttribute("data-name")); return; }
+  var tr = e.target.closest("tr.row");
+  if (!tr) return;
+  var id = tr.getAttribute("data-id");
+  var rec = ALL.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (rec) openPaper(rec);
+});
+$("btn-refresh").addEventListener("click", load);
+$("btn-csv").addEventListener("click", exportCSV);
+$("btn-md").addEventListener("click", function () {
+  var rows = filtered();
+  if (!rows.length) { alert("没有可导出的记录"); return; }
+  download("分析包_" + new Date().toISOString().slice(0, 10) + ".md", mdDoc(rows));
+});
+$("q").addEventListener("input", render);
+$("fcls").addEventListener("change", render);
+$("fquiz").addEventListener("change", render);
+
+var PASS = "xwg2026";
+function unlock() {
+  sessionStorage.setItem("kbpass", PASS);
+  var g = document.getElementById("gate");
+  if (g) g.style.display = "none";
+  load();
+}
+(function () {
+  var g = document.getElementById("gate");
+  if (!g) return;
+  if (sessionStorage.getItem("kbpass") === PASS) {
+    g.style.display = "none";
+    load();
+    return;
+  }
+  var btn = document.getElementById("gate-btn");
+  var inp = document.getElementById("gate-pass");
+  function tryIt() {
+    if (inp.value.trim() === PASS) { unlock(); return; }
+    document.getElementById("gate-err").textContent = "口令不对，请向刘老师确认";
+    inp.value = "";
+    inp.focus();
+  }
+  btn.addEventListener("click", tryIt);
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") tryIt(); });
+  inp.focus();
+})();
+
+setInterval(function () {
+  if ($("ed-mask") && $("ed-mask").classList.contains("show")) return;
+  var el = document.activeElement;
+  if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) return;  // 正在筛选就别打断
+  if (document.hidden) return;   // 页面在后台就不拉数据，省流量
+  load();
+}, 60000);
+</script>
+</body>
+</html>
