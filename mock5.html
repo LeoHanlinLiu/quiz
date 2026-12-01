@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>雅思强化模考 · 学为贵封闭班结课模考</title>
+<style>
+:root{
+  --bg:#f2f4f8;
+  --surface:#ffffff;
+  --surface2:#f8f9fc;
+  --ink:#161b22;
+  --ink2:#4b5563;
+  --ink3:#6b7280;
+  --line:#d8dee8;
+  --line2:#e8edf4;
+  --top:#17212f;
+  --top-ink:#f3f6fb;
+  --accent:#1a56db;
+  --accent-soft:#e8f0fe;
+  --hl:#fff066;
+  --hl-note:#ffd54f;
+  --warn:#c81e1e;
+  --ok:#0e7a43;
+  --fs:15px;
+}
+body.theme-cream{
+  --bg:#f6f0dc;
+  --surface:#fdf8e8;
+  --surface2:#f4ecd4;
+  --ink:#221f18;
+  --ink2:#514b3c;
+  --ink3:#726a58;
+  --line:#ddd3b5;
+  --line2:#e9e1c7;
+  --accent:#174ea6;
+  --accent-soft:#e8e3cc;
+}
+body.theme-dark{
+  --bg:#0f141c;
+  --surface:#161d28;
+  --surface2:#1c2533;
+  --ink:#f1f5f9;
+  --ink2:#cbd5e1;
+  --ink3:#94a3b8;
+  --line:#2f3b4d;
+  --line2:#243041;
+  --top:#0a0e14;
+  --accent:#60a5fa;
+  --accent-soft:#1e3352;
+  --hl:#a16207;
+  --hl-note:#b45309;
+}
+body.font-md{--fs:15px}
+body.font-lg{--fs:18px}
+body.font-xl{--fs:21px}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:var(--fs);line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+
+/* Top bar */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:60;
+  background:var(--top);color:var(--top-ink);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.tb-left,.tb-right{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-brand{font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap}
+.tb-sep{opacity:.35}
+.tb-user{font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.tb-mod{
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:6px;
+  background:rgba(96,165,250,.22);color:#93c5fd;white-space:nowrap;
+}
+.tb-center{display:flex;align-items:center;justify-content:center}
+.tb-clock{
+  display:flex;align-items:center;gap:7px;padding:4px 14px;border-radius:999px;
+  background:rgba(255,255,255,.1);font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;
+}
+.tb-clock.warn{background:#b91c1c;color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.78}}
+.clock-sub{font-size:12px;font-weight:500;opacity:.85}
+.vol-wrap{display:flex;align-items:center;gap:6px;font-size:13px}
+.vol-wrap input{width:76px;accent-color:#60a5fa;cursor:pointer}
+.tb-btn{
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--top-ink);
+  height:32px;padding:0 11px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.tb-btn:hover{background:rgba(255,255,255,.16)}
+
+/* Screens: Login / Transition / Done */
+.screen{min-height:100vh;padding:36px 20px 60px;overflow:auto}
+body.in-exam .screen{padding-top:84px}
+.login-wrap{max-width:780px;margin:0 auto}
+.login-head{text-align:center;margin-bottom:22px}
+.login-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px}
+.login-head h1{margin:10px 0 6px;font-size:28px;font-weight:750}
+.login-sub{margin:0;color:var(--ink2);font-size:14.5px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;margin-bottom:16px;
+}
+.card-h{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--ink)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.field label i{color:#dc2626;font-style:normal}
+.field input{
+  width:100%;height:42px;border:1.5px solid var(--line);border-radius:9px;
+  background:var(--surface);padding:0 12px;font-size:15px;outline:none;
+}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,86,219,.14)}
+input.err{border-color:#dc2626 !important;box-shadow:0 0 0 3px rgba(220,38,38,.16) !important}
+
+.ime-alert{
+  margin-top:16px;padding:15px 18px;border-radius:12px;
+  background:#fff4f2;border:2px solid #e05a47;color:#7a1f16;
+}
+body.theme-dark .ime-alert{background:#3a1917;border-color:#ef4444;color:#fecaca}
+.ime-alert-title{font-size:16.5px;font-weight:800;color:#b42318;margin-bottom:7px}
+body.theme-dark .ime-alert-title{color:#fca5a5}
+.ime-alert-body{font-size:13.5px;line-height:1.7}
+.ime-alert-body ul{margin:6px 0 6px;padding-left:20px}
+.ime-alert-body code{
+  padding:1px 6px;border-radius:5px;background:#ffe2dc;border:1px solid #f4b8ad;color:#8f1d14;
+  font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;
+}
+.sound-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sound-msg{font-size:13.5px;color:var(--ink2)}
+.rule-list{margin:0;padding-left:20px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.rule-list li{margin:4px 0}
+.start-bar{text-align:center;margin-top:22px}
+.ver-note{margin-top:10px;font-size:12px;color:var(--ink3)}
+
+/* Buttons */
+.btn{
+  border:1px solid transparent;border-radius:9px;height:40px;padding:0 18px;
+  font-size:14px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.danger-ghost{background:var(--surface);color:#b91c1c;border-color:#f3c6c6}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:7px}
+.btn.lg{height:48px;padding:0 28px;font-size:16px;border-radius:11px}
+
+/* Transition & Done cards */
+.trans-box,.done-box{
+  max-width:620px;margin:40px auto 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:34px 32px;text-align:center;box-shadow:0 12px 36px rgba(15,23,42,.08);
+}
+.trans-badge{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+  color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;
+}
+.trans-box h2{font-size:24px;margin:12px 0 8px}
+.trans-desc{color:var(--ink2);font-size:14.5px;margin-bottom:14px}
+.trans-rules{text-align:left;margin:0 auto 24px;max-width:500px;padding-left:20px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.done-ic{
+  width:62px;height:62px;border-radius:50%;margin:0 auto 14px;
+  background:#e6f6ec;color:#0e7a43;font-size:32px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.done-box h2{margin:0 0 10px;font-size:23px}
+.done-sub{margin:0 0 18px;font-size:14.5px;color:var(--ink2);line-height:1.75}
+.done-meta{
+  background:var(--surface2);border:1px solid var(--line2);border-radius:10px;
+  padding:12px 16px;font-size:13.5px;color:var(--ink2);margin-bottom:16px;
+}
+.done-sync{font-size:14px;font-weight:700;color:var(--accent);min-height:22px}
+.done-sync.ok{color:var(--ok)}
+.done-sync.err{color:var(--warn)}
+.done-actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Workspace */
+.workspace{
+  position:fixed;top:52px;bottom:62px;left:0;right:0;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.audio-strip{
+  flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px 18px;display:flex;align-items:center;gap:14px;font-size:13px;
+}
+.as-left{display:flex;align-items:center;gap:8px;font-weight:650;white-space:nowrap}
+.as-dot{width:9px;height:9px;border-radius:50%;background:#9ca3af}
+.as-dot.live{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.2)}
+.as-dot.check{background:#d97706}
+.as-prog{flex:1;height:6px;background:var(--line2);border-radius:999px;overflow:hidden;min-width:80px}
+.as-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.as-right{display:flex;align-items:center;gap:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.as-tip{font-size:12px;padding:2px 8px;border-radius:6px;background:#fff7e8;color:#8a5a12;border:1px solid #f1d199}
+body.theme-dark .as-tip{background:#332711;color:#fde68a;border-color:#785517}
+
+.stage{flex:1;min-height:0;overflow:hidden;display:flex}
+
+/* Listening single-column scroll */
+.listen-scroll{flex:1;overflow-y:auto;padding:22px 24px 60px}
+.listen-sheet{
+  max-width:920px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:24px 28px;
+}
+
+/* Split layout (Reading & Writing) */
+.split{flex:1;display:flex;min-height:0;width:100%}
+.pane{overflow-y:auto;padding:22px 24px 60px;min-width:0}
+.pane.left{flex:0 0 50%;background:var(--surface);border-right:1px solid var(--line)}
+.pane.right{flex:1 1 auto;background:var(--bg)}
+.gutter{
+  flex:0 0 10px;background:var(--bg);cursor:col-resize;position:relative;
+  border-left:1px solid var(--line2);border-right:1px solid var(--line2);
+}
+.gutter::after{
+  content:"";position:absolute;left:3px;top:50%;transform:translateY(-50%);
+  width:2px;height:44px;border-radius:2px;background:var(--line);
+}
+.gutter:hover::after,.split.dragging .gutter::after{background:var(--accent)}
+.split.dragging{user-select:none}
+
+/* Part headers & instructions */
+.part-banner{
+  background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin-bottom:18px;
+}
+.part-banner h2{margin:0 0 4px;font-size:calc(var(--fs) * 1.18);font-weight:750}
+.part-banner p{margin:0;font-size:calc(var(--fs) * 0.9);color:var(--ink2)}
+.qgroup{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin-bottom:18px;
+}
+.listen-sheet .qgroup{border:0;border-top:1px solid var(--line2);border-radius:0;padding:18px 0;margin-bottom:6px}
+.listen-sheet .qgroup:first-of-type{border-top:0;padding-top:4px}
+.qg-range{font-size:calc(var(--fs) * 1.02);font-weight:750;margin:0 0 4px}
+.qg-instr{font-size:calc(var(--fs) * 0.92);color:var(--ink2);margin:0 0 12px;line-height:1.65}
+.qg-instr strong{color:var(--ink)}
+.qg-title{font-size:calc(var(--fs) * 1.08);font-weight:750;text-align:center;margin:8px 0 12px}
+
+/* Reading passage */
+.passage-wrap{max-width:740px;margin:0 auto}
+.passage-label{font-size:calc(var(--fs) * 0.8);font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.passage-title{font-size:calc(var(--fs) * 1.45);font-weight:800;margin:4px 0 6px;line-height:1.3}
+.passage-sub{font-style:italic;color:var(--ink2);margin:0 0 18px;font-size:calc(var(--fs) * 0.96)}
+.para{margin:0 0 14px;font-size:var(--fs);line-height:1.85;text-align:left}
+.para-lbl{
+  display:inline-block;font-weight:800;min-width:22px;color:var(--accent);margin-right:6px;
+}
+
+/* Inline blanks */
+.qbadge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:22px;height:20px;padding:0 5px;border-radius:5px;margin:0 4px 0 2px;
+  background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;
+  vertical-align:middle;font-variant-numeric:tabular-nums;
+}
+.q-focus{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.blank{
+  display:inline-block;width:148px;height:calc(var(--fs) * 2);padding:0 8px;margin:0 3px;
+  border:1.5px solid var(--line);border-radius:6px;background:var(--surface);
+  font-size:calc(var(--fs) * 0.96);font-weight:600;vertical-align:middle;outline:none;
+}
+.blank:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,86,219,.15)}
+.blank.wide{width:200px}
+
+/* IELTS Tables (Listening Part 1 & Part 4, Writing Task 1) */
+.ielts-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:calc(var(--fs) * 0.94)}
+.ielts-tbl th,.ielts-tbl td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;line-height:1.7}
+.ielts-tbl th{background:var(--surface2);font-weight:750;text-align:center}
+.ielts-tbl .cell-line{margin:3px 0}
+.ielts-tbl .ex-ital{font-style:italic;text-decoration:underline;color:var(--ink2)}
+.w1-tbl th,.w1-tbl td{text-align:center;padding:8px 10px}
+
+/* Notes & Bullets */
+.notes-box{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--surface2);font-size:var(--fs)}
+.nb-head{font-weight:800;font-size:calc(var(--fs) * 1.04);text-align:center;margin:0 0 10px}
+.nb-sub{font-weight:750;font-size:calc(var(--fs) * 0.98);margin:12px 0 6px}
+.nb-bullet{position:relative;padding-left:18px;margin:7px 0;line-height:1.9}
+.nb-bullet::before{content:"•";position:absolute;left:4px;top:0;color:var(--accent);font-weight:800}
+.nb-subbullet{position:relative;padding-left:34px;margin:6px 0;line-height:1.9}
+.nb-subbullet::before{content:"◦";position:absolute;left:18px;top:0;color:var(--ink3);font-weight:800}
+
+/* Flowchart (Reading Passage 2 Q14-19) */
+.flow-wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:10px 0}
+.flow-step{
+  border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);
+  padding:13px 16px;text-align:center;line-height:2;font-size:var(--fs);
+}
+.flow-arrow{text-align:center;font-size:20px;line-height:1.15;color:var(--accent);font-weight:800;padding:2px 0}
+
+/* Questions: MCQ, TFNG, Short Answer */
+.qitem{padding:11px 8px;border-top:1px solid var(--line2);border-radius:8px;font-size:var(--fs)}
+.qitem:first-of-type{border-top:0}
+.qstem{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;line-height:1.65;font-size:var(--fs)}
+.sent-line{display:block;line-height:2.15;font-size:var(--fs)}
+.qno-pill{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;border-radius:6px;background:var(--accent-soft);color:var(--accent);
+  font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.mcq-list{display:flex;flex-direction:column;gap:6px;padding-left:32px}
+.mcq-opt{
+  display:flex;align-items:flex-start;gap:9px;text-align:left;
+  border:1.5px solid var(--line);background:var(--surface);border-radius:8px;
+  padding:8px 12px;cursor:pointer;font-size:calc(var(--fs) * 0.94);line-height:1.55;
+}
+.mcq-opt:hover{border-color:var(--accent)}
+.mcq-opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mcq-opt b{
+  flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:11.5px;background:var(--surface2);color:var(--ink2);
+}
+.mcq-opt.on b{background:rgba(255,255,255,.24);color:#fff}
+
+.tf-row{display:flex;gap:8px;padding-left:32px;flex-wrap:wrap}
+.tf-btn{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:8px;
+  padding:6px 14px;font-size:calc(var(--fs) * 0.88);font-weight:700;cursor:pointer;
+}
+.tf-btn:hover{border-color:var(--accent)}
+.tf-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.short-row{padding-left:32px}
+
+/* Matching & List of Headings */
+.box-list{
+  border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);
+  padding:12px 16px;margin:10px 0 14px;
+}
+.box-list-h{font-weight:800;font-size:calc(var(--fs) * 0.95);margin-bottom:8px;text-align:center}
+.box-list-item{
+  display:flex;gap:10px;align-items:baseline;padding:5px 8px;border-radius:7px;margin:3px 0;font-size:calc(var(--fs) * 0.94);
+}
+.box-list-item.draggable{
+  cursor:grab;background:var(--surface);border:1px solid var(--line);
+}
+.box-list-item.draggable:hover{border-color:var(--accent)}
+.box-list-item.used{opacity:.52}
+.box-list-item b{min-width:24px;color:var(--accent)}
+.match-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 8px;border-top:1px solid var(--line2);flex-wrap:wrap;font-size:var(--fs);
+}
+.match-row:first-of-type{border-top:0}
+.match-left{display:flex;align-items:center;gap:8px;font-weight:600}
+.match-pills{display:flex;gap:6px}
+.mpill{
+  width:36px;height:32px;border-radius:7px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:750;cursor:pointer;font-size:calc(var(--fs) * 0.9);
+}
+.mpill:hover{border-color:var(--accent)}
+.mpill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.head-slot{
+  min-width:240px;flex:1;max-width:380px;display:flex;align-items:center;gap:6px;
+}
+.head-sel{
+  width:100%;height:36px;border:1.5px solid var(--line);border-radius:8px;
+  background:var(--surface);padding:0 10px;font-size:calc(var(--fs) * 0.9);outline:none;cursor:pointer;
+}
+.head-sel.over{border-color:var(--accent);background:var(--accent-soft)}
+.head-sel.filled{border-color:var(--accent);font-weight:650}
+
+/* Writing */
+.writing-prompt{max-width:680px;margin:0 auto;font-size:var(--fs)}
+.w-task-box{
+  border:1.5px solid var(--ink);border-radius:8px;padding:16px 18px;margin:14px 0;
+  background:var(--surface2);font-weight:700;font-style:italic;line-height:1.75;
+}
+.writing-editor-wrap{display:flex;flex-direction:column;height:100%;max-width:780px;margin:0 auto}
+.w-area{
+  flex:1;min-height:360px;width:100%;resize:none;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--surface);padding:16px 18px;font-size:var(--fs);line-height:1.8;outline:none;
+}
+.w-area:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,86,219,.12)}
+.w-meta{
+  display:flex;align-items:center;justify-content:space-between;margin-top:10px;
+  font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums;
+}
+.w-count b{font-size:16px;color:var(--ink)}
+.w-count.ok b{color:var(--ok)}
+
+/* Bottom IELTS Footer Navigation */
+.footbar{
+  position:fixed;bottom:0;left:0;right:0;height:62px;z-index:60;
+  background:var(--surface);border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:0 14px;
+}
+.fb-parts{display:flex;gap:5px;flex:0 0 auto}
+.part-tab{
+  border:1px solid var(--line);background:var(--surface2);color:var(--ink2);
+  height:36px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.part-tab.on{background:var(--top);color:#fff;border-color:var(--top)}
+.part-tab small{opacity:.75;font-weight:600;font-variant-numeric:tabular-nums}
+.fb-qnums{
+  flex:1;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:4px 2px;
+  scrollbar-width:thin;
+}
+.qbox{
+  flex:0 0 auto;min-width:27px;height:27px;padding:0 4px;border-radius:5px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);
+  font-size:12px;font-weight:700;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;
+}
+.qbox.ans{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.qbox.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qbox.rev{border-radius:50%;border-color:#d97706}
+.qbox.rev::after{
+  content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f59e0b;
+}
+.fb-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.rev-chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:650;cursor:pointer;user-select:none;color:var(--ink2)}
+.rev-chk input{accent-color:#d97706;width:15px;height:15px}
+.nav-arr{
+  width:32px;height:32px;border-radius:7px;border:1px solid var(--line);
+  background:var(--surface2);cursor:pointer;font-size:12px;font-weight:700;
+}
+.nav-arr:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Highlight & Notes */
+mark.hl{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px;cursor:pointer}
+mark.hl.has-note{background:var(--hl-note);border-bottom:2px solid #d97706}
+.hl-pop{
+  position:fixed;z-index:120;background:#1e293b;color:#fff;border-radius:8px;padding:4px;
+  display:flex;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.hl-pop button{
+  border:0;background:transparent;color:#fff;padding:5px 10px;border-radius:6px;
+  font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.hl-pop button:hover{background:rgba(255,255,255,.15)}
+.note-pop{
+  position:fixed;z-index:130;width:280px;background:var(--surface);border:1.5px solid #d97706;
+  border-radius:11px;box-shadow:0 14px 36px rgba(0,0,0,.22);overflow:hidden;
+}
+.np-head{
+  background:#fef3c7;color:#92400e;padding:7px 12px;font-size:12.5px;font-weight:750;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.np-head button{border:0;background:none;font-size:18px;cursor:pointer;color:#92400e;line-height:1}
+.note-pop textarea{
+  width:100%;height:96px;border:0;padding:10px 12px;font-size:13.5px;background:var(--surface);
+  resize:none;outline:none;line-height:1.55;
+}
+.np-foot{padding:7px 10px;border-top:1px solid var(--line2);display:flex;justify-content:space-between}
+
+/* Modals & Toast */
+.mask{
+  position:fixed;inset:0;z-index:150;background:rgba(15,23,42,.52);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.mask.show{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  max-width:480px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{margin:0 0 10px;font-size:18px}
+.modal p{margin:0 0 14px;font-size:14px;color:var(--ink2);line-height:1.65}
+.ask-extra{
+  background:var(--surface2);border:1px solid var(--line);border-radius:9px;
+  padding:10px 12px;font-size:13px;color:var(--ink2);margin-bottom:14px;max-height:130px;overflow:auto;
+}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.set-group{margin:14px 0}
+.set-lab{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.set-opts{display:flex;gap:8px;flex-wrap:wrap}
+.set-opts button{
+  border:1.5px solid var(--line);background:var(--surface2);border-radius:8px;
+  padding:7px 12px;font-size:13px;font-weight:650;cursor:pointer;
+}
+.set-opts button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.toast{
+  position:fixed;left:50%;bottom:78px;transform:translate(-50%,10px);z-index:200;
+  background:#1f2937;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;transition:.22s;pointer-events:none;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .info-grid{grid-template-columns:1fr}
+  .split{flex-direction:column;overflow-y:auto}
+  .pane.left,.pane.right{flex:none;width:100% !important;overflow:visible;border-right:0}
+  .gutter{display:none}
+  .tb-user,.as-tip,.vol-wrap{display:none !important}
+  .footbar{height:auto;flex-wrap:wrap;padding:6px 10px;gap:6px}
+  .workspace{bottom:100px}
+}
+
+</style>
+</head>
+<body class="theme-light font-md">
+
+<!-- 顶部雅思机考状态栏 -->
+<header class="topbar" id="topbar" style="display:none">
+  <div class="tb-left">
+    <span class="tb-brand" id="tb-brand">学为贵 · IELTS</span>
+    <span class="tb-sep">|</span>
+    <span class="tb-user" id="tb-user"></span>
+    <span class="tb-mod" id="tb-mod">LISTENING</span>
+  </div>
+  <div class="tb-center">
+    <div class="tb-clock" id="tb-clock">
+      <span class="clock-ic">⏱</span>
+      <span id="clock-txt">--:--</span>
+      <span class="clock-sub" id="clock-sub"></span>
+    </div>
+  </div>
+  <div class="tb-right">
+    <div class="vol-wrap" id="vol-wrap" style="display:none" title="调节耳机音量">
+      <span class="vol-ic">🔊</span>
+      <input type="range" id="vol-slider" min="0" max="1" step="0.05" value="1">
+    </div>
+    <button type="button" class="tb-btn" id="btn-settings">显示设置</button>
+    <button type="button" class="tb-btn" id="btn-help">考试须知</button>
+  </div>
+</header>
+
+<!-- 0. 考前登录 & 耳机试音页 -->
+<main class="screen" id="screen-login">
+  <div class="login-wrap">
+    <div class="login-head">
+      <div class="login-tag" id="lg-brand">学为贵 · 雅思全真机考模考</div>
+      <h1 id="lg-title">强化模考 5</h1>
+      <p class="login-sub" id="lg-sub">Listening (40 题) · Reading (40 题 / 60 分钟) · Writing (2 篇 / 60 分钟)</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">一、考生信息</div>
+      <div class="info-grid">
+        <div class="field">
+          <label for="in-name">姓名 <i>*</i></label>
+          <input type="text" id="in-name" placeholder="请输入真实姓名" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-cls">教室号 / 班级 <i>*</i></label>
+          <input type="text" id="in-cls" placeholder="如：306" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="ime-alert">
+        <div class="ime-alert-title">⚠️ 考前重要提醒：填完姓名后，请务必切换为「纯英文输入法」再开始听力！</div>
+        <div class="ime-alert-body">
+          听力填空与写作<strong>禁止使用中文输入法、拼音联想、自动拼写纠错及复制粘贴</strong>，系统已开启实时检测，未切换将无法输入：
+          <ul>
+            <li><b>Windows</b>：按 <code>Shift</code> 或 <code>Win + 空格</code> 切到「英 / ENG」</li>
+            <li><b>Mac</b>：按 <code>中/英</code> 键或 <code>Control + 空格</code> 切到「ABC」</li>
+          </ul>
+          阅读填空支持从左侧正文直接复制粘贴；写作关闭拼写检查并实时统计英文词数。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">二、耳机试音（Sound Check）</div>
+      <div class="sound-row">
+        <button type="button" class="btn ghost" id="btn-sound-test">🔊 点击测试耳机声音</button>
+        <span class="sound-msg" id="sound-msg">请戴好耳机并调节合适音量，确保清晰听到提示音。</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">三、雅思机考规则（与真实考场一致）</div>
+      <ul class="rule-list">
+        <li><b>Listening（听力，约 30 分钟 + 2 分钟检查）</b>：音频仅播放一遍、不可暂停或拖动；音频结束后提供 <b>2 分钟</b>检查答案，超时自动锁定并进入阅读。</li>
+        <li><b>Reading（阅读，60 分钟）</b>：3 篇文章共 40 题，左右分栏独立滚动，支持划词高亮与便签笔记，三篇可自由切换，超时自动进入写作。</li>
+        <li><b>Writing（写作，60 分钟）</b>：Task 1（建议 20 分钟，≥150 词）与 Task 2（建议 40 分钟，≥250 词）可自由切换，实时统计词数，超时自动交卷。</li>
+        <li><b>交卷说明</b>：每个科目完成后<b>不可返回修改</b>；全部交卷后系统自动提交至老师端，页面不公布答案与分数。</li>
+      </ul>
+    </div>
+
+    <div class="start-bar">
+      <button type="button" class="btn primary lg" id="btn-start-exam">确认信息，开始听力考试 →</button>
+      <div class="ver-note" id="ver-note"></div>
+    </div>
+  </div>
+</main>
+
+<!-- 科目过渡说明页（听力→阅读 / 阅读→写作） -->
+<main class="screen" id="screen-trans" style="display:none">
+  <div class="trans-box">
+    <div class="trans-badge" id="tr-badge">NEXT MODULE</div>
+    <h2 id="tr-title"></h2>
+    <div class="trans-desc" id="tr-desc"></div>
+    <ul class="trans-rules" id="tr-rules"></ul>
+    <button type="button" class="btn primary lg" id="btn-tr-go">开始本科目 →</button>
+  </div>
+</main>
+
+<!-- 答题主工作区 -->
+<main class="workspace" id="workspace" style="display:none">
+  <!-- 听力音频状态条（仅听力显示） -->
+  <div class="audio-strip" id="audio-strip" style="display:none">
+    <div class="as-left">
+      <span class="as-dot" id="as-dot"></span>
+      <span id="as-status">音频准备就绪</span>
+      <button type="button" class="btn sm primary" id="btn-audio-play" style="display:none">点击开始播放音频</button>
+    </div>
+    <div class="as-prog"><i id="as-bar"></i></div>
+    <div class="as-right">
+      <span id="as-time">00:00 / 00:00</span>
+      <span class="as-tip">音频仅播一遍 · 请保持纯英文输入法</span>
+    </div>
+  </div>
+
+  <!-- 动态内容区（单栏听力 / 双栏阅读 / 双栏写作） -->
+  <div class="stage" id="stage"></div>
+</main>
+
+<!-- 底部雅思机考逐题导航栏 -->
+<footer class="footbar" id="footbar" style="display:none">
+  <div class="fb-parts" id="fb-parts"></div>
+  <div class="fb-qnums" id="fb-qnums"></div>
+  <div class="fb-actions">
+    <label class="rev-chk" id="rev-chk-wrap" title="标记当前题稍后复查">
+      <input type="checkbox" id="chk-review"> Review
+    </label>
+    <button type="button" class="nav-arr" id="btn-prev" title="上一题">◀</button>
+    <button type="button" class="nav-arr" id="btn-next" title="下一题">▶</button>
+    <button type="button" class="btn sm primary" id="btn-mod-done">完成本科目</button>
+  </div>
+</footer>
+
+<!-- 交卷完成页（严格不显示任何分数和答案） -->
+<main class="screen" id="screen-done" style="display:none">
+  <div class="done-box">
+    <div class="done-ic">✓</div>
+    <h2>本次雅思全真机考模考已完成</h2>
+    <p class="done-sub">你的听力、阅读答案及大小作文已封存提交。按考场规定，本页不显示分数与参考答案，请等待老师反馈成绩。</p>
+    <div class="done-meta" id="done-meta"></div>
+    <div class="done-sync" id="done-sync">正在同步答卷给老师…</div>
+    <div class="done-actions" id="done-actions" style="display:none">
+      <button type="button" class="btn primary" id="btn-retry-sync">重新同步</button>
+      <button type="button" class="btn ghost" id="btn-dl-backup">下载本地答卷备份</button>
+    </div>
+  </div>
+</main>
+
+<!-- 划词高亮 & 便签浮窗 -->
+<div class="hl-pop" id="hl-pop" style="display:none">
+  <button type="button" id="hl-do-mark">高亮</button>
+  <button type="button" id="hl-do-note">高亮并记笔记</button>
+  <button type="button" id="hl-do-clear" style="display:none;color:#fca5a5">清除高亮</button>
+</div>
+<div class="note-pop" id="note-pop" style="display:none">
+  <div class="np-head">
+    <span>便签笔记 (Note)</span>
+    <button type="button" id="np-close">×</button>
+  </div>
+  <textarea id="np-text" placeholder="记录关键词或定位思路…"></textarea>
+  <div class="np-foot">
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn sm danger-ghost" id="np-del">清除此高亮</button>
+      <button type="button" class="btn sm ghost" id="np-del-all">清除全部</button>
+    </div>
+    <button type="button" class="btn sm primary" id="np-save">保存</button>
+  </div>
+</div>
+
+<!-- 弹窗：显示设置 / 考试须知 / 确认交卷 -->
+<div class="mask" id="mask-settings">
+  <div class="modal">
+    <h3>显示设置（Display Settings）</h3>
+    <div class="set-group">
+      <div class="set-lab">配色方案（Contrast）</div>
+      <div class="set-opts" id="set-theme">
+        <button type="button" data-theme="light">标准白底黑字</button>
+        <button type="button" data-theme="cream">护眼浅黄底</button>
+        <button type="button" data-theme="dark">高对比黑底白字</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-lab">字体大小（Text Size）</div>
+      <div class="set-opts" id="set-font">
+        <button type="button" data-font="md">标准</button>
+        <button type="button" data-font="lg">大号</button>
+        <button type="button" data-font="xl">特大</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn primary" data-close="mask-settings">完成</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask-help">
+  <div class="modal">
+    <h3>雅思机考操作说明</h3>
+    <ul class="rule-list">
+      <li><b>底部导航栏</b>：点击 Part 标签切换不同部分；点击题号方格快速定位；勾选 <b>Review</b> 可为当前题打上黄色复查标记。</li>
+      <li><b>划词高亮与笔记</b>：在文章或题干中拖动选中文字，可点击「高亮」或「高亮并记笔记」；点击已高亮文字可查看、编辑或清除。</li>
+      <li><b>输入与复制规则</b>：听力填空仅允许纯英文键盘逐字拼写；阅读填空允许从左侧正文复制粘贴；写作自动统计词数并关闭浏览器拼写提示。</li>
+      <li><b>倒计时</b>：剩余不足 5 分钟时顶部时间会变红提醒，归零后自动进入下一科目或自动交卷。</li>
+    </ul>
+    <div class="modal-foot">
+      <button type="button" class="btn primary" data-close="mask-help">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask-ask">
+  <div class="modal">
+    <h3 id="ask-title">确认</h3>
+    <p id="ask-desc"></p>
+    <div class="ask-extra" id="ask-extra" style="display:none"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn ghost" id="ask-cancel">返回检查</button>
+      <button type="button" class="btn primary" id="ask-ok">确认继续</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__MOCK__ = {"meta":{"brand":"学为贵","course":"雅思强化模考","title":"学为贵封闭班结课模考","quizId":"ielts-mock5-20261129","文件名":"mock5.html","hideScore":true,"supabaseUrl":"https://ulqqkenxnbzoxaqrdtgg.supabase.co","supabaseAnonKey":"sb_publishable_m3whnOXaHbvvL7ODe4scmA_KK5EhTa7","relayUrl":"https://xwg-quiz-d2ghdcuoj8f5256c0-1530548615.ap-shanghai.app.tcloudbase.com/submit","build":"2026-11-29 21:37"},"listening":{"audio":"audio/mock5-listening.m4a","checkMinutes":2,"parts":[{"title":"Part 1","from":1,"to":10,"groups":[{"kind":"table","range":"Questions 1–10","instruction":"Complete the table below.<br>Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.","title":"Student Accommodation","headers":["Type","Cost","Contract"],"rows":[[["Example","College:",{"example":true,"text":"Single room"}],["Standard: £3276 per year","En-suite: £{1} per year","(meals are not included)"],["36 weeks","(Rooms not available during the {2})"]],[["{3}:","Room with a family"],["£150 per week – all inclusive"],["Arrangements are {4}"]],[["Private renting:","Room in a share house","or a {5}"],["From £275 to £490 per month","Additional costs (for this year):","• gas and electricity £{6} per month approx.","• {7}: £9","• {8}"],["6 months","Need:","• {9}","• two {10}"]]]}]},{"title":"Part 2","from":11,"to":20,"groups":[{"kind":"mcq","range":"Questions 11–18","instruction":"Choose the correct letter, <strong>A, B or C</strong>.","items":[{"no":11,"statement":"The Heritage Clothes exhibition was put together by","opts":["museum staff","local residents","clothing manufacturers"]},{"no":12,"statement":"The photographs show the clothes worn by","opts":["their owners","professional models","design students"]},{"no":13,"statement":"The exhibition called Toys from the Past is","opts":["displayed in a new gallery","on show for a limited time","aimed specially at children"]},{"no":14,"statement":"Visitors to Toys from the Past are recommended to","opts":["play with the toy trains","look at all the dolls","see the board games"]},{"no":15,"statement":"The miniature toys have been","opts":["made by the museum","bought by the museum","borrowed by the museum"]},{"no":16,"statement":"The biscuit factory made tins","opts":["for people all over the world","of different shapes","for many famous people"]},{"no":17,"statement":"People's favourite biscuit used to be","opts":["an unsweetened one","one covered in chocolate","one filled with cream"]},{"no":18,"statement":"The hands-on activity allows people to","opts":["make some biscuits","taste some of the biscuits","pack a biscuit tin"]}]},{"kind":"sentences","range":"Questions 19 and 20","instruction":"Complete the sentences below.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.","items":[{"no":19,"text":"The gift shop is located beside the {19} on the ground floor."},{"no":20,"text":"Free {20} are available for visitors' belongings."}]}]},{"title":"Part 3","from":21,"to":30,"groups":[{"kind":"mcq","range":"Questions 21–24","title":"Pacific tapa cloth","instruction":"Choose the correct letter, <strong>A, B or C</strong>.","items":[{"no":21,"statement":"Pacific tapa cloth is different from other types of tapa because it is","opts":["the only tapa made today","better quality than others","put to a wider range of uses"]},{"no":22,"statement":"What does Helen say about the paper mulberry tree?","opts":["It is also a source of food","It is not native to the Pacific","It can grow in any environment"]},{"no":23,"statement":"Why did Maori people of New Zealand stop making tapa?","opts":["They could not find the right trees in New Zealand","They were introduced to other fabrics by the Europeans","They found a better material for making fabric"]},{"no":24,"statement":"Large pieces of tapa are made from smaller pieces which are","opts":["stuck together","woven together","sewn together"]}]},{"kind":"match","range":"Questions 25–30","instruction":"According to the speakers, what function has tapa cloth played in the following countries?<br>Choose the correct letter, <strong>A–D</strong>, next to Questions 25–30.","boxTitle":"Functions","options":["recreational","practical","spiritual","commercial"],"items":[{"no":25,"label":"Samoa"},{"no":26,"label":"Tonga"},{"no":27,"label":"Cook Islands"},{"no":28,"label":"Fiji"},{"no":29,"label":"Tahiti"},{"no":30,"label":"Tikopia"}]}]},{"title":"Part 4","from":31,"to":40,"groups":[{"kind":"mcq","range":"Questions 31 and 32","instruction":"Choose the correct letter, <strong>A, B or C</strong>.","items":[{"no":31,"statement":"Participants in the Learner Persistence study were all drawn from the same","opts":["age group","geographical area","socio-economic level"]},{"no":32,"statement":"The study showed that when starting their course, older students were most concerned about","opts":["effects on their home life","implications for their future career","financial constraints"]}]},{"kind":"table","range":"Questions 33–37","instruction":"Complete the table below.<br>Write <strong>ONE WORD ONLY</strong> for each answer.","title":"Research findings","headers":["","Social and Environmental Factors","Other Factors","Personal Characteristics"],"rows":[[[{"bold":true,"text":"First level of importance"}],["Effective support"],["Perceived success in study"],["Enjoyment of a {33}"]],[[{"bold":true,"text":"Second level of importance"}],["Positive experiences at {34}"],["Good {35}"],["Many {36} in daily life"]],[[{"bold":true,"text":"Third level of importance"}],["Good interaction with the {37}"],["No family problems"],["Capacity for multi-tasking"]]]},{"kind":"notes","range":"Questions 38–40","instruction":"Complete the notes below.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.","heading":"Recommendations","lines":[{"kind":"bullet","text":"Ask new students to complete questionnaires to gauge their level of {38}"},{"kind":"bullet","text":"Train selected students to act as {39}"},{"kind":"bullet","text":"Outside office hours, offer {40} help"},{"kind":"bullet","text":"Follow up students who miss deadlines."}]}]}]},"reading":{"minutes":60,"passages":[{"label":"READING PASSAGE 1","title":"The pesticide-free village","subtitle":"Gerry Marten and Dona Glee Williams report on the Indian village of Punukula, so nearly destroyed by reliance on pesticides","advice":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.","from":1,"to":13,"paragraphs":["Around 20 years ago, a handful of families migrated from the Guntur district of Andhra Pradesh, south-east India, into Punukula, a community of around 900 people farming plots of between two and ten acres. The outsiders from Guntur brought cotton culture with them, and this attracted resident farmers by promising to bring in more hard cash than the mixed crops they were already growing to eat and sell, such as millet, mung beans, chilli and rice. But growing cotton meant using pesticides and fertilisers - until then a mystery to the mostly illiterate farmers of the community.","Local agro-chemical dealers obligingly filled the need for information and supplies. These middlemen' sold commercial seeds, fertilisers and insecticides on credit, and guaranteed purchase of the crop. They offered technical advice provided by the companies that supplied their products. The farmers depend on the dealers. If they wanted to grow cotton - and they did - it seemed they had no choice.","A quick 'high' of booming yields and incomes hooked growers during the early years of cotton in the region. Outlay on insecticides was fairly low because cotton pests hadn't moved in yet. Many farmers were so impressed with the chemicals that they started using them on their other crops as well. The immediate payoffs from chemically-dependent cotton agriculture both ensured and obscured the fact that the black dirt fields had gone into a freefall of environmental degradation, dragged down by a chain of cause and effect.","Soon cotton-eaters, such as bollworms and aphids, plagued the fields. Repeated spraying killed off the most susceptible pests and left the strongest to reproduce and pass on their resistance to generations of ever-hardier offspring. As the bugs grew tougher and more abundant, farmers applied a greater variety and quantity of poisons, sometimes mixing 'cocktails' of as many as ten insecticides. At the same time, cotton was gobbling up the nutrients in the soil, leaving the growers no option but to invest in chemical fertilisers.","By the time some farmers tried to break free of their chemical dependence, insecticides had already decimated the birds, wasps, beetles, and other predators that had once provided natural control of crop pests. Without their balancing presence, pests ran riot if insecticide was cut back. As outlays for fertilisers and insecticides escalated, the cost of producing cotton mounted. Eventaally the expense of chemical inputs outgrew the cash value of the crop, and farmers fell further and further into debt and poverty.","Their vicious cycle was only broken by the willingness of a prominent village elder to experiment with something different. He had been among the first villagers to grow cotton, and he would be the first to try it without chemicals, as set out by a programme in Non-Pesticide Management (NPM). This had been devised for Punukala with the help of a Non-Govemment Organisation called SECURE that had become aware of the hardships caused by the pesticide trap.","It involved turning to neem, a fast-growing, broad-leaved evergreen tree related to mahogany. Neem protects itself against insects by producing a multitude of natural pesticides that have evolved specifically to defeat plant-eating insects. Thus they are generally harmless to human and other animals, including birds and insects that eat pests.","The plant is native to India and Burma, where it has been used for centuries to control pests and to promote health. To protect cotton, neem seeds are simply ground into a powder, soaked overnight in water, and sprayed onto the crop at least every 10 days. Neem cake applied to the soil kills insect pests and doubles as an organic fertiliser high in nitrogen. As neem grows locally and is easy to process, it is much less expensive than the chemical insecticides sold for profit by the dealers and their corporate suppliers.","Quick, short-term gains had once pushed Punukula into chemical-dependent agriculture. Now they found that similar immediate rewards were helping to speed change in the other direction: the harvest of the next 20 NPM farmers was as good as the harvest of farmers using insecticides, and they came out ahead because they weren't buying insecticides. Instead of investing cash (in short supply) in chemicals, they invested time and labour in NPM practices.","By the end of 2000, all the farmers in Punukula village were using NPM rather than chemicals for cotton, and they began to use it on other crops as well. The change gathered momentum as NPM became even more effective once everyone was using it. The status and economic opportunities of women improved - neem became a source of income for some of them, as they gathered seeds from the surrounding area to sell for NPM in other villages. The improved situation meant that families could afford to put more land under cultivation.","In 2004, the panchayat (village government) formally declared Punukula to be a pesticide-free village. And they have big plans for the future, such as water purification. The village now serves as a model for disseminating NPM to other communities, with around 2000 farmers visiting each year.","What began as a few farmers desperate to find a way to farm without poisons has become a movement with the potential to pull an entire region back from ecological disaster."],"groups":[{"kind":"tfng","range":"Questions 1–4","instruction":"Do the following statements agree with the information given in Reading Passage 1?<br>Choose <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.","items":[{"no":1,"statement":"Cotton growing was expected to raise more money than other crops."},{"no":2,"statement":"Some of the local agro-chemical dealers had been farmers in the past."},{"no":3,"statement":"Initially the farmers' cotton yields were low."},{"no":4,"statement":"At first, the farmers failed to notice the negative effects on their fields of pesticide use."}]},{"kind":"notes","range":"Questions 5–10","instruction":"Complete the notes below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.","heading":"Non-Pesticide-Management Programme","lines":[{"kind":"bullet","text":"Developed with the aid of SECURE"},{"kind":"bullet","text":"Based on use of an {5} called neem"},{"kind":"bullet","text":"Neem contains many {6} that target plant-eating predators"},{"kind":"head","text":"Neem"},{"kind":"sub","text":"Used as a pesticide"},{"kind":"subbullet","text":"{7}, formed by grinding seeds"},{"kind":"subbullet","text":"left {8} to soak in water"},{"kind":"subbullet","text":"Sprayed regularly"},{"kind":"sub","text":"Used as a pesticide and as a fertiliser"},{"kind":"subbullet","text":"added in {9} form to soil"},{"kind":"subbullet","text":"contains a lot of {10}"}]},{"kind":"short","range":"Questions 11–13","instruction":"Answer the questions below.<br>Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.","items":[{"no":11,"statement":"In which year did farmers finally stop using chemicals on cotton crops in Punukula?"},{"no":12,"statement":"What did the women of Punukula collect to make money?"},{"no":13,"statement":"What project do the authorities in Punukula hope to set up in the future?"}]}]},{"label":"READING PASSAGE 2","title":"New filter promises clean water for millions","subtitle":"An ingenious invention is set to bring clean water to developing countries, and while the science may be cutting edge, the materials are extremely down to earth.","advice":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.","from":14,"to":26,"paragraphs":["A handful of clay, yesterday's coffee grounds and some cow manure are the ingredients that could bring clean, safe drinking water to many developing countries. The simple new technology, developed by Australian National University (ANU) materials scientist and potter Tony Flynn, allows water filters to be made from commonly available materials and fired (or baked) using cow manure as the source of heat, without the need for a kiln (an oven for baking or drying pottery). The filters have been tested and shown to remove common pathogens (disease-producing organisms) including E-coli.","The invention was born out of a project involving the Manatuto community in East Timor. A charity operating there wanted to help set up a small industrial site manufacturing water filters, but initial research found the local clay to be too fine - a problem solved by the addition of organic material. While the problems of producing a working ceramic filter in East Timor were overcome, the solution was kiln-based and particular to that community's materials and couldn't be applied elsewhere. Flynn's technique for manure firing, with no requirement for a kiln, has made this zero technology approach available anywhere it is needed.","Other commercial clay filters do exist, but, even if available, with prices starting at US$5 each, they are often outside the budgets of most people in the developing world. Unlike other water filtering devices, Flynn's filters are inexpensive and simple to produce. Take a handful of clay, mix it with a handful of organic material such as used tea leaves, coffee grounds or rice hulls, add water in a sufficient quantity to make a stiff mixture and form a cylindrical pot that has one end closed, then dry it in the sun. According to Flynn, used coffee grounds have given the best results to date. The walls of the filter can be measured using the width of an adult finger as the standard. Next, surround the pots with straw, put them in a mound of cow manure, light the straw and then top up the burning manure as required. The filters are finished in 45 to 60 minutes.","The properties of cow manure are vital, as the fuel can reach a temperature of 700 degrees in half an hour, and will be up to 950 degrees after another 20 to 30 minutes. The manure makes a good fuel because it is very high in organic material that burns readily and quickly. The manure has to be dry and is best used exactly as found in the field; there is no need to break it up or process it any further. In contrast, a potter's kiln is an expensive item and can take up to four or five hours to get up to 800 degrees. It needs expensive scarce fuel, such as gas or wood to heat it, and experience to use it. With no technology, no insulation and nothing other than a pile of cow manure and a match, none of these requirements apply.","It is also helpful that, like clay and organic material, cow manure is freely available across the developing world. A cow is a natural fuel factory. Manure is a mixture of vegetable materials of different sizes, and cow manure as a fuel is the same wherever it is found.","Just as using manure as a fuel for domestic use is not a new idea, the fact that liquid can pass through clay objects is something that potters have always known, and clay's porous nature is something that, as a former ceramics lecturer in the ANU School of Art, Flynn is well aware of. The difference is that, rather than viewing the porous nature of the material as a problem - after all, not many people want a pot that won't hold water - his filters capitalize on this property.","The filtration process is simple, but effective. The basic principle is that there are passages through the filter that are wide enough for water droplets to pass through, but too narrow for pathogens. Tests with the deadly E-coli bacterium have seen the filters remove 96.4 to 99.8 per cent of the pathogen - well within safe levels. The thickness of the clay container needs to be the same thickness as an adult finger for the process to be effective. If this is the case, using only one filter, a liter of water can be obtained in two hours.","The use of organic material, which burns away leaving cavities after firing, helps produce the structure in which pathogens will become trapped. It overcomes the potential problems of finer clays that may not let water through and also means that cracks are soon halted. And like clay and cow manure, organic material is universally available in the developing communities that need most assistance, as tea, coffee and rice are grown in these areas.","With all the components being widely available, Flynn says there is no reason the technology couldn't be applied throughout the developing world. He has no plans to exploit his idea financially by registering ownership through a patent. If he did, any commercial copying would legally entitle him to a share in any profits made. Without a patent, there will be no illegality in it being adopted in any community that needs it. 'Everyone has a right to clean water, and these filters have the potential to enable anyone in the world to drink water safely,' says Flynn."],"groups":[{"kind":"flowchart","range":"Questions 14–19","instruction":"Complete the flow-chart below.<br>Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.","title":"Step-by-step guide to making Flynn's water filters","steps":["Make the mixture for the filter from organic material (e.g. tea, coffee, rice), {14} and {15}","Shape into pots and place them in a fire made from {16} and {17}","Fuel the fire to reach a maximum heat of {18}","Remove the filters from the fire.","Bake the filters in the fire for a maximum period of {19}"]},{"kind":"tfng","range":"Questions 20–23","instruction":"Do the following statements agree with the information given in Reading Passage 2?<br>Choose <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.","items":[{"no":20,"statement":"The clay in the Manatuto project was initially unsuitable for the project's purpose."},{"no":21,"statement":"Coffee grounds produce filters that are twice as efficient as those using other organic materials."},{"no":22,"statement":"It takes half an hour for a cow-manure fire to reach 950 degrees."},{"no":23,"statement":"E-coli is the most difficult bacterium to remove from water by filtration."}]},{"kind":"mcq","range":"Questions 24–26","instruction":"Choose the correct letter, <strong>A, B, C or D</strong>.","items":[{"no":24,"statement":"The Manatuto project aimed to set up a","opts":["charitable trust.","filtration experiment.","water filter factory.","community kiln."]},{"no":25,"statement":"To be effective, the Flynn filters must","opts":["remove all dangerous pathogens.","be a particular thickness.","filter water as quickly as possible.","be made from 100 per cent clay."]},{"no":26,"statement":"Flynn does not intend to patent his filter because he","opts":["wants it be freely available.","has produced a very simple design.","cannot make a profit in poor countries.","has already given the idea to a charity."]}]}]},{"label":"READING PASSAGE 3","title":"Putting the brakes on climate change","subtitle":"Are hydrogen cars the answer?","advice":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.","from":27,"to":40,"paragraphs":[{"label":"A","text":"It is tempting to think that the conservation of coral reefs and rainforests is a separate issue from traffic and air pollution. But it is not. Scientists are now confident that rapid changes in the Earth's climate are already disrupting and altering many wildlife habitats. Pollution from vehicles is a big part of the problem."},{"label":"B","text":"The United Nation's Climate Change Panel has estimated that the global average temperature rise expected by the year 2100 could be as much as 6°C, causing forest fires and dieback on land and coral bleaching in the ocean. Few species, if any, will be immune from the changes in temperature, rainfall and sea levels. The panel believes that if such catastrophic temperature rises are to be avoided, the quantity of greenhouse gases, especially carbon dioxide, being released into the atmosphere must be reduced. That will depend on slowing the rate of deforestation and, more crucially, finding alternatives to coal, oil and gas as our principal energy sources."},{"label":"C","text":"Technologies do exist to reduce or eliminate carbon dioxide as a waste product of our energy consumption. Wind power and solar power are both spreading fast, but what are we doing about traffic? Electric cars are one possible option, but their range and the time it takes to charge their batteries pose serious limitations. However, the technology that shows the most potential to make cars climate-friendly is fuel-cell technology. This was actually invented in the late nineteenth century, but because the world's motor industry put its effort into developing the combustion engine, it was never refined for mass production. One of the first prototype fuel-cell-powered vehicles has been built by the Ford Motor Company. It is like a conventional car, only with better acceleration and a smoother ride. Ford engineers expect to be able to produce a virtually silent vehicle in the future."},{"label":"D","text":"So what's the process involved - and is there a catch? Hydrogen goes into the fuel tank, producing electricity. The only emission from the exhaust pipe is water. The fuel-cell is, in some ways, similar to a battery, but unlike a battery it does not run down. As long as hydrogen and oxygen are supplied to the cell, it will keep on generating electricity. Some cells work off methane and a few use liquid fuels such as methanol, but fuel-cells using hydrogen probably have the most potential. Furthermore, they need not be limited to transport. Fuel-cells can be made in a huge range of size, small enough for portable computers or large enough for power stations. They have no moving parts and therefore need no oil. They just need a supply of hydrogen. The big question, then, is where to get it from."},{"label":"E","text":"One source of hydrogen is water. But to exploit the abundant resource, electricity is needed, and if the electricity is produced by a coal-fired power station or other fossil fuel, then the overall carbon reduction benefit of the fuel-cell disappears. Renewable sources, such as wind and solar power, do not produce enough energy for it to be economically viable to use them in the 'manufacture of hydrogen as a transport fuel. Another source of hydrogen is, however, available and could provide a supply pending the development of more efficient and cheaper renewable energy technologies. By splitting natural gas (methane) into its constituent parts, hydrogen and carbon dioxide are produced. One way round the problem of what to do with the carbon dioxide could be to store it back below ground - so called geological sequestration. Oil companies, such as Norway's Statoil, are experimenting with storing carbon dioxide below ground in oil and gas wells."},{"label":"F","text":"With freak weather conditions, arguably caused by global warming, frequently in the headlines, the urgent need to get fuel-cell vehicles will be available in most showrooms. Even now, fuel-cell buses are operating in the US, while in Germany a courier company is planning to take delivery of fuel-cell-powered vans in the near future. The fact that centrally-run fleets of buses and vans are the first fuel-cell vehicles identifies another challenge - fuel distribution. The refueling facilities necessary to top up hydrogen-powered vehicles are available only in a very few places at present, Public transport and delivery firms are logical places to start, since their vehicles are operated from central depots."},{"label":"G","text":"Fuel-cell technology is being developed right across the automotive industry. This technology could have a major impact in slowing down climate change, but further investment is needed if the industry - and the world's wildlife - is to have a long-term future."}],"groups":[{"kind":"headings","range":"Questions 27–32","instruction":"Reading Passage 3 has seven paragraphs, <strong>A–G</strong>.<br>Choose the correct heading for paragraphs <strong>A–F</strong> from the list of headings below (<strong>i–ix</strong>).","boxTitle":"List of Headings","headings":[{"code":"i","text":"Action already taken by the United Nations"},{"code":"ii","text":"Marketing the hydrogen car"},{"code":"iii","text":"Making the new technology available worldwide"},{"code":"iv","text":"Some negative predictions from one group of experts"},{"code":"v","text":"How the new vehicle technology works"},{"code":"vi","text":"The history of fuel-cell technology"},{"code":"vii","text":"A holistic view of climate change"},{"code":"viii","text":"Locating the essential ingredient"},{"code":"ix","text":"Sustaining car manufacture"}],"items":[{"no":27,"label":"Paragraph A"},{"no":28,"label":"Paragraph B"},{"no":29,"label":"Paragraph C"},{"no":30,"label":"Paragraph D"},{"no":31,"label":"Paragraph E"},{"no":32,"label":"Paragraph F"}]},{"kind":"sentences","range":"Questions 33–36","instruction":"Complete the sentences below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.","items":[{"no":33,"text":"In the late nineteenth century, the car industry invested in the development of the {33}, rather than fuel-cell technology."},{"no":34,"text":"Ford engineers predict that they will eventually design an almost {34} car."},{"no":35,"text":"While a fuel-cell lasts longer, some aspects of it are comparable to a {35}."},{"no":36,"text":"Fuel-cells can come in many sizes and can be used in power stations and in {36} as well as in vehicles."}]},{"kind":"tfng","range":"Questions 37–40","instruction":"Do the following statements agree with the information given in Reading Passage 3?<br>Choose <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.","items":[{"no":37,"statement":"Using electricity produced by burning fossil fuels to access sources of hydrogen may increase the positive effect of the fuel-cell."},{"no":38,"statement":"The oil company Statoil in Norway owns gas wells in other parts of the world."},{"no":39,"statement":"Public transport is leading the way in the application of fuel-cell technology."},{"no":40,"statement":"More funding is necessary to ensure the success of the fuel-cell vehicle industry."}]}]}]},"writing":{"minutes":60,"tasks":[{"title":"International Tourist Arrivals (2009 & 2010)","advice":"You should spend about 20 minutes on this task.","promptText":"The table gives information about the number of international tourist arrivals in eight countries in 2009 and 2010.\n\nSummarize the information by selecting and reporting the main features, and make comparisons where relevant.","table":{"headers":["Country","2009 (millions)","2010 (millions)","Change"],"rows":[["France","76","76","+0%"],["US","66","67","+1.5%"],["Spain","55","56","+1.8%"],["UK","55","57","+3.6%"],["Italy","44","45","+2.3%"],["Turkey","33","45","+33%"],["China","22","34","+55%"],["Germany","11","23","+109%"]]},"minWords":150},{"title":"Advertising & Persuasion","advice":"You should spend about 40 minutes on this task.","promptText":"Write about the following topic:","promptBox":"Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.\n\nDiscuss both these views and give your own opinion.","extra":"Give reasons for your answer and include any relevant examples from your own knowledge or experience.","minWords":250}]}};
+window.__MKEY__ = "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";
+(function () {
+  "use strict";
+
+  var MOCK = window.__MOCK__;
+  var META = MOCK.meta;
+  var STORE = "ielts-mock:" + META.quizId;
+  var IS_ANDROID = /Android/i.test(navigator.userAgent || "");
+
+  /* ---------------- 解密判分答案（仅提交时计算给教师端，学生页绝不展示） ---------------- */
+  var MKEY = { listening: {}, reading: {}, pairs: { listening: [], reading: [] } };
+  try {
+    var bin = atob(window.__MKEY__ || "");
+    var buf = new Uint8Array(bin.length);
+    var salt = "xwg-ielts-2026";
+    for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i) ^ salt.charCodeAt(i % salt.length);
+    MKEY = JSON.parse(new TextDecoder("utf-8").decode(buf));
+  } catch (e) {}
+
+  /* ---------------- 状态管理 ---------------- */
+  function blankState() {
+    return {
+      phase: "login",
+      info: { name: "", cls: "" },
+      partIdx: { listening: 0, reading: 0, writing: 0 },
+      curQ: { listening: 1, reading: 1, writing: 1 },
+      answers: { listening: {}, reading: {}, writing: {} },
+      review: { listening: {}, reading: {}, writing: {} },
+      hl: {},
+      audio: { started: false, ended: false, time: 0, endedAt: 0 },
+      deadlines: { listening: 0, reading: 0, writing: 0 },
+      theme: "light",
+      font: "md",
+      startedAt: 0,
+      submitted: false,
+      submittedAt: 0,
+      synced: false
+    };
+  }
+
+  var state = blankState();
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      state = Object.assign(blankState(), saved);
+      state.info = Object.assign({ name: "", cls: "" }, saved.info || {});
+      state.partIdx = Object.assign({ listening: 0, reading: 0, writing: 0 }, saved.partIdx || {});
+      state.curQ = Object.assign({ listening: 1, reading: 1, writing: 1 }, saved.curQ || {});
+      state.answers = Object.assign({ listening: {}, reading: {}, writing: {} }, saved.answers || {});
+      state.review = Object.assign({ listening: {}, reading: {}, writing: {} }, saved.review || {});
+      state.audio = Object.assign({ started: false, ended: false, time: 0, endedAt: 0 }, saved.audio || {});
+      state.deadlines = Object.assign({ listening: 0, reading: 0, writing: 0 }, saved.deadlines || {});
+      state.hl = saved.hl || {};
+    }
+  } catch (e) {}
+
+  var saveTimer = null;
+  function saveNow() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+  }
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 180);
+  }
+
+  /* ---------------- 通用工具 ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtMMSS(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+  function fmtAudioTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+  function fmtDateTime(ts) {
+    var d = new Date(ts || Date.now());
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function fmtDur(ms) {
+    var m = Math.max(1, Math.round((ms || 0) / 60000));
+    return m + " 分钟";
+  }
+  function countWords(text) {
+    var t = String(text || "").trim();
+    if (!t) return 0;
+    return t.split(/\s+/).filter(Boolean).length;
+  }
+  function toast(msg) {
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add("show"); }, 20);
+    setTimeout(function () {
+      el.classList.remove("show");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, 3200);
+  }
+
+  /* ---------------- 听力纯英文输入法 4 层拦截 ---------------- */
+  function isEngField(el) {
+    return !!(el && el.dataset && el.dataset.eng === "1");
+  }
+  function flashEngWarn(el, msg) {
+    if (el && el.classList) {
+      el.classList.add("err");
+      clearTimeout(el.__errTimer);
+      el.__errTimer = setTimeout(function () { el.classList.remove("err"); }, 1800);
+    }
+    var now = Date.now();
+    if (!window.__engHint || now - window.__engHint > 1400) {
+      window.__engHint = now;
+      toast(msg);
+    }
+  }
+  function diffInserted(prev, cur) {
+    var p = 0, pl = prev.length, cl = cur.length;
+    while (p < pl && p < cl && prev.charAt(p) === cur.charAt(p)) p++;
+    var s = 0;
+    while (s < pl - p && s < cl - p && prev.charAt(pl - 1 - s) === cur.charAt(cl - 1 - s)) s++;
+    return cur.slice(p, cl - s);
+  }
+  function revertEng(el, msg) {
+    var prev = el.__lastVal != null ? el.__lastVal : "";
+    el.value = prev;
+    try { el.setSelectionRange(prev.length, prev.length); } catch (err) {}
+    flashEngWarn(el, msg);
+  }
+  function checkEnglishOnly(el, ev) {
+    var prev = el.__lastVal != null ? el.__lastVal : "";
+    var v = el.value;
+    var isArea = el.tagName === "TEXTAREA";
+    if (/[\u2018\u2019]/.test(v)) {
+      v = v.replace(/[\u2018\u2019]/g, "'");
+      el.value = v;
+    }
+    if (/[\u201c\u201d]/.test(v)) {
+      v = v.replace(/[\u201c\u201d]/g, '"');
+      el.value = v;
+    }
+    if (ev && (ev.inputType === "insertFromComposition" || ev.inputType === "insertCompositionText") && !IS_ANDROID) {
+      revertEng(el, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+      return false;
+    }
+    if (ev && (ev.inputType === "insertReplacementText" || ev.inputType === "insertFromPaste" || ev.inputType === "insertFromDrop")) {
+      revertEng(el, "禁止自动纠错或粘贴，请用纯英文输入法逐字母拼写");
+      return false;
+    }
+    var badRe = isArea ? /[^\x20-\x7e\r\n\t]/ : /[^\x20-\x7e]/;
+    if (badRe.test(v)) {
+      revertEng(el, "检测到中文或全角字符！请切换为纯英文输入法（Win: Shift / Mac: 中/英键）");
+      return false;
+    }
+    var ins = diffInserted(prev, v);
+    if (ins.length > 1 && (!ev || (ev.inputType !== "historyUndo" && ev.inputType !== "insertLineBreak" && ev.inputType !== "insertParagraph"))) {
+      revertEng(el, "已拦截联想上屏/自动补全，请逐字母手动拼写");
+      return false;
+    }
+    el.__lastVal = v;
+    return true;
+  }
+
+  /* ---------------- 题目辅助 ---------------- */
+  function modParts(mod) {
+    if (mod === "listening") return MOCK.listening.parts;
+    if (mod === "reading") return MOCK.reading.passages;
+    return MOCK.writing.tasks;
+  }
+  function qRangeOfPart(mod, idx) {
+    if (mod === "writing") return [idx + 1];
+    var p = modParts(mod)[idx];
+    var out = [];
+    for (var n = p.from; n <= p.to; n++) out.push(n);
+    return out;
+  }
+  function partOfQ(mod, qno) {
+    if (mod === "writing") return Math.max(0, Math.min(MOCK.writing.tasks.length - 1, qno - 1));
+    var list = modParts(mod);
+    for (var i = 0; i < list.length; i++) {
+      if (qno >= list[i].from && qno <= list[i].to) return i;
+    }
+    return 0;
+  }
+  function isAnswered(mod, qno) {
+    var v = state.answers[mod][String(qno)];
+    return !!String(v == null ? "" : v).trim();
+  }
+  function answeredCountInPart(mod, idx) {
+    var qs = qRangeOfPart(mod, idx), n = 0;
+    qs.forEach(function (q) { if (isAnswered(mod, q)) n++; });
+    return n;
+  }
+  function totalAnswered(mod) {
+    var total = mod === "writing" ? MOCK.writing.tasks.length : 40;
+    var n = 0;
+    for (var i = 1; i <= total; i++) { if (isAnswered(mod, i)) n++; }
+    return n;
+  }
+
+  /* ---------------- 听力音频引擎 ---------------- */
+  var audioEl = null;
+  var lastAudioSave = 0;
+
+  function updateAudioUI() {
+    var strip = $("audio-strip");
+    if (!strip) return;
+    if (state.phase !== "listening") {
+      strip.style.display = "none";
+      $("vol-wrap").style.display = "none";
+      return;
+    }
+    strip.style.display = "flex";
+    $("vol-wrap").style.display = "flex";
+    var dot = $("as-dot"), st = $("as-status"), btn = $("btn-audio-play"), bar = $("as-bar"), tm = $("as-time");
+    if (state.audio.ended) {
+      dot.className = "as-dot check";
+      st.textContent = "听力音频已播放完毕 · 进入 2 分钟检查时间";
+      btn.style.display = "none";
+      bar.style.width = "100%";
+      return;
+    }
+    if (audioEl && !audioEl.paused) {
+      dot.className = "as-dot live";
+      st.textContent = "正在播放听力音频（仅播一遍，不可暂停）";
+      btn.style.display = "none";
+      var dur = audioEl.duration || 0;
+      var cur = audioEl.currentTime || 0;
+      bar.style.width = dur ? Math.min(100, (cur / dur) * 100).toFixed(1) + "%" : "0%";
+      tm.textContent = fmtAudioTime(cur) + " / " + (dur ? fmtAudioTime(dur) : "--:--");
+    } else {
+      dot.className = "as-dot";
+      st.textContent = state.audio.time > 2 ? "音频中断，请点击继续播放" : "等待开始播放听力音频";
+      btn.style.display = "inline-flex";
+      btn.textContent = state.audio.time > 2 ? "继续播放音频" : "点击开始播放音频";
+    }
+  }
+
+  function startListeningAudio() {
+    if (state.audio.ended) { updateAudioUI(); return; }
+    if (!audioEl) {
+      audioEl = new Audio(MOCK.listening.audio);
+      audioEl.preload = "auto";
+      audioEl.volume = Number($("vol-slider").value || 1);
+      audioEl.addEventListener("loadedmetadata", function () {
+        if (state.audio.time > 2 && state.audio.time < (audioEl.duration || 9999) - 2) {
+          try { audioEl.currentTime = state.audio.time; } catch (e) {}
+        }
+        updateAudioUI();
+      });
+      audioEl.addEventListener("timeupdate", function () {
+        var now = Date.now();
+        if (now - lastAudioSave > 1500) {
+          lastAudioSave = now;
+          state.audio.time = audioEl.currentTime || 0;
+          save();
+        }
+        updateAudioUI();
+      });
+      audioEl.addEventListener("ended", function () {
+        state.audio.ended = true;
+        state.audio.endedAt = Date.now();
+        if (!state.deadlines.listening) {
+          state.deadlines.listening = Date.now() + Number(MOCK.listening.checkMinutes || 2) * 60000;
+        }
+        saveNow();
+        updateAudioUI();
+        updateClock();
+        toast("听力音频播放完毕！现在有 " + (MOCK.listening.checkMinutes || 2) + " 分钟检查答案。");
+      });
+      audioEl.addEventListener("error", function () {
+        toast("听力音频加载失败，请检查网络连接或联系老师。");
+        updateAudioUI();
+      });
+    }
+    state.audio.started = true;
+    saveNow();
+    var pr = audioEl.play();
+    if (pr && pr.then) {
+      pr.then(function () { updateAudioUI(); }).catch(function () {
+        updateAudioUI();
+        toast("请点击上方蓝色「开始播放音频」按钮启动听力");
+      });
+    } else {
+      updateAudioUI();
+    }
+  }
+
+  function stopListeningAudio() {
+    if (audioEl) {
+      try { audioEl.pause(); } catch (e) {}
+    }
+  }
+
+  /* ---------------- 试音（Web Audio API） ---------------- */
+  function playSoundCheck() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx();
+      var notes = [523.25, 659.25, 783.99];
+      notes.forEach(function (freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.22 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.22);
+        osc.stop(ctx.currentTime + idx * 0.22 + 0.3);
+      });
+      $("sound-msg").textContent = "✓ 已播放三声清脆提示音，如听不清请调大系统/耳机音量。";
+      $("sound-msg").style.color = "var(--ok)";
+    } catch (e) {
+      $("sound-msg").textContent = "浏览器不支持试音，请确保设备未静音。";
+    }
+  }
+
+  /* ---------------- 渲染模板：填空与各题型 ---------------- */
+  function inlineBlanks(mod, text, wide) {
+    var engAttr = mod === "listening" ? ' data-eng="1"' : "";
+    return esc(text).replace(/\{(\d+)\}/g, function (m, n) {
+      var val = state.answers[mod][n] || "";
+      return '<span class="qbadge" data-qanchor="' + n + '">' + n + '</span>' +
+        '<input class="blank' + (wide ? " wide" : "") + '" type="text" lang="en"' + engAttr +
+        ' data-mod="' + mod + '" data-q="' + n + '" value="' + esc(val) +
+        '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-ms-editor="false">';
+    });
+  }
+
+  function renderGroup(mod, g) {
+    var out = ['<div class="qgroup">'];
+    if (g.range) out.push('<div class="qg-range">' + esc(g.range) + '</div>');
+    if (g.instruction) out.push('<div class="qg-instr">' + g.instruction + '</div>');
+    if (g.title) out.push('<div class="qg-title">' + esc(g.title) + '</div>');
+
+    if (g.kind === "table") {
+      out.push('<table class="ielts-tbl"><thead><tr>' +
+        g.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
+        '</tr></thead><tbody>');
+      g.rows.forEach(function (row) {
+        out.push("<tr>");
+        row.forEach(function (cell) {
+          var lines = Array.isArray(cell) ? cell : [cell];
+          out.push("<td>" + lines.map(function (ln) {
+            if (typeof ln === "object" && ln.example) {
+              return '<div class="cell-line"><span class="ex-ital">' + esc(ln.text) + '</span></div>';
+            }
+            if (typeof ln === "object" && ln.bold) {
+              return '<div class="cell-line"><b>' + inlineBlanks(mod, ln.text) + '</b></div>';
+            }
+            return '<div class="cell-line">' + inlineBlanks(mod, ln) + '</div>';
+          }).join("") + "</td>");
+        });
+        out.push("</tr>");
+      });
+      out.push("</tbody></table>");
+    } else if (g.kind === "notes") {
+      out.push('<div class="notes-box">');
+      if (g.heading) out.push('<div class="nb-head">' + esc(g.heading) + '</div>');
+      (g.lines || []).forEach(function (ln) {
+        if (ln.kind === "head") out.push('<div class="nb-head" style="margin-top:14px">' + esc(ln.text) + '</div>');
+        else if (ln.kind === "sub") out.push('<div class="nb-sub">' + inlineBlanks(mod, ln.text) + '</div>');
+        else if (ln.kind === "subbullet") out.push('<div class="nb-subbullet">' + inlineBlanks(mod, ln.text) + '</div>');
+        else out.push('<div class="nb-bullet">' + inlineBlanks(mod, ln.text) + '</div>');
+      });
+      out.push("</div>");
+    } else if (g.kind === "flowchart") {
+      out.push('<div class="flow-wrap">');
+      (g.steps || []).forEach(function (st, idx) {
+        if (idx > 0) out.push('<div class="flow-arrow">↓</div>');
+        out.push('<div class="flow-step">' + inlineBlanks(mod, st) + '</div>');
+      });
+      out.push("</div>");
+    } else if (g.kind === "mcq") {
+      var letters = ["A", "B", "C", "D"];
+      (g.items || []).forEach(function (it) {
+        var cur = String(state.answers[mod][String(it.no)] || "").toUpperCase();
+        out.push('<div class="qitem" data-qanchor="' + it.no + '">');
+        out.push('<div class="qstem"><span class="qno-pill">' + it.no + '</span><span>' + esc(it.statement) + '</span></div>');
+        out.push('<div class="mcq-list">');
+        (it.opts || []).forEach(function (o, i) {
+          var L = letters[i];
+          out.push('<button type="button" class="mcq-opt' + (cur === L ? " on" : "") + '" data-choice-mod="' + mod +
+            '" data-q="' + it.no + '" data-v="' + L + '"><b>' + L + '</b><span>' + esc(o) + '</span></button>');
+        });
+        out.push("</div></div>");
+      });
+    } else if (g.kind === "tfng") {
+      (g.items || []).forEach(function (it) {
+        var cur = String(state.answers[mod][String(it.no)] || "").toUpperCase();
+        out.push('<div class="qitem" data-qanchor="' + it.no + '">');
+        out.push('<div class="qstem"><span class="qno-pill">' + it.no + '</span><span>' + esc(it.statement) + '</span></div>');
+        out.push('<div class="tf-row">');
+        ["TRUE", "FALSE", "NOT GIVEN"].forEach(function (v) {
+          out.push('<button type="button" class="tf-btn' + (cur === v ? " on" : "") + '" data-choice-mod="' + mod +
+            '" data-q="' + it.no + '" data-v="' + v + '">' + v + '</button>');
+        });
+        out.push("</div></div>");
+      });
+    } else if (g.kind === "short") {
+      var engAttr2 = mod === "listening" ? ' data-eng="1"' : "";
+      (g.items || []).forEach(function (it) {
+        var val = state.answers[mod][String(it.no)] || "";
+        out.push('<div class="qitem" data-qanchor="' + it.no + '">');
+        out.push('<div class="qstem"><span class="qno-pill">' + it.no + '</span><span>' + esc(it.statement) + '</span></div>');
+        out.push('<div class="short-row"><input class="blank wide" type="text" lang="en"' + engAttr2 +
+          ' data-mod="' + mod + '" data-q="' + it.no + '" value="' + esc(val) +
+          '" placeholder="Type your answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-ms-editor="false"></div>');
+        out.push("</div>");
+      });
+    } else if (g.kind === "sentences") {
+      (g.items || []).forEach(function (it) {
+        out.push('<div class="qitem" data-qanchor="' + it.no + '"><div class="sent-line">' +
+          inlineBlanks(mod, it.text) + '</div></div>');
+      });
+    } else if (g.kind === "match") {
+      var opts = g.options || [];
+      var letters2 = ["A", "B", "C", "D", "E", "F", "G"];
+      out.push('<div class="box-list"><div class="box-list-h">' + esc(g.boxTitle || "Options") + '</div>' +
+        opts.map(function (o, i) { return '<div class="box-list-item"><b>' + letters2[i] + '</b><span>' + esc(o) + '</span></div>'; }).join("") +
+        '</div>');
+      (g.items || []).forEach(function (it) {
+        var cur = String(state.answers[mod][String(it.no)] || "").toUpperCase();
+        out.push('<div class="match-row" data-qanchor="' + it.no + '"><div class="match-left"><span class="qno-pill">' +
+          it.no + '</span><span>' + esc(it.label) + '</span></div><div class="match-pills">');
+        opts.forEach(function (o, i) {
+          var L = letters2[i];
+          out.push('<button type="button" class="mpill' + (cur === L ? " on" : "") + '" data-choice-mod="' + mod +
+            '" data-q="' + it.no + '" data-v="' + L + '">' + L + '</button>');
+        });
+        out.push("</div></div>");
+      });
+    } else if (g.kind === "headings") {
+      var used = {};
+      (g.items || []).forEach(function (it) {
+        var v = String(state.answers[mod][String(it.no)] || "").toLowerCase();
+        if (v) used[v] = true;
+      });
+      out.push('<div class="box-list"><div class="box-list-h">' + esc(g.boxTitle || "List of Headings") + '（可直接拖动到下方段落，或用下拉框选择）</div>' +
+        (g.headings || []).map(function (h) {
+          return '<div class="box-list-item draggable' + (used[h.code] ? " used" : "") + '" draggable="true" data-drag-head="' +
+            esc(h.code) + '"><b>' + esc(h.code) + '</b><span>' + esc(h.text) + '</span></div>';
+        }).join("") + '</div>');
+      (g.items || []).forEach(function (it) {
+        var cur = String(state.answers[mod][String(it.no)] || "").toLowerCase();
+        out.push('<div class="match-row" data-qanchor="' + it.no + '"><div class="match-left"><span class="qno-pill">' +
+          it.no + '</span><span>' + esc(it.label) + '</span></div><div class="head-slot">' +
+          '<select class="head-sel' + (cur ? " filled" : "") + '" data-head-mod="' + mod + '" data-q="' + it.no + '"><option value="">— 选择或拖入标题 —</option>' +
+          (g.headings || []).map(function (h) {
+            return '<option value="' + esc(h.code) + '"' + (cur === h.code ? " selected" : "") + '>' + esc(h.code + " · " + h.text) + '</option>';
+          }).join("") + '</select></div></div>');
+      });
+    }
+
+    out.push("</div>");
+    return out.join("");
+  }
+
+  /* ---------------- 渲染各科目工作区 ---------------- */
+  function renderStage() {
+    var mod = state.phase;
+    var stage = $("stage");
+    var idx = state.partIdx[mod] || 0;
+
+    if (mod === "listening") {
+      var part = MOCK.listening.parts[idx];
+      var html = ['<div class="listen-scroll"><div class="listen-sheet" data-hl-scope="L:' + idx + '">'];
+      html.push('<div class="part-banner"><h2>' + esc(part.title) + '</h2><p>Questions ' + part.from + '–' + part.to + ' · 音频只播放一遍，请直接作答</p></div>');
+      part.groups.forEach(function (g) { html.push(renderGroup("listening", g)); });
+      html.push("</div></div>");
+      stage.innerHTML = html.join("");
+      initEngInputs(stage);
+      applyHighlightsForScope(stage, "L:" + idx);
+    } else if (mod === "reading") {
+      var pas = MOCK.reading.passages[idx];
+      var left = ['<div class="passage-wrap" data-hl-scope="R:' + idx + ':P">'];
+      left.push('<div class="passage-label">' + esc(pas.label) + '</div>');
+      left.push('<h2 class="passage-title">' + esc(pas.title) + '</h2>');
+      if (pas.subtitle) left.push('<p class="passage-sub">' + esc(pas.subtitle) + '</p>');
+      pas.paragraphs.forEach(function (p) {
+        if (typeof p === "object") {
+          left.push('<p class="para"><span class="para-lbl">' + esc(p.label) + '</span>' + esc(p.text) + '</p>');
+        } else {
+          left.push('<p class="para">' + esc(p) + '</p>');
+        }
+      });
+      left.push("</div>");
+
+      var right = ['<div data-hl-scope="R:' + idx + ':Q">'];
+      right.push('<div class="part-banner"><h2>' + esc(pas.label) + ' · Questions ' + pas.from + '–' + pas.to + '</h2><p>' + esc(pas.advice || "You should spend about 20 minutes on these questions.") + '</p></div>');
+      pas.groups.forEach(function (g) { right.push(renderGroup("reading", g)); });
+      right.push("</div>");
+
+      stage.innerHTML = '<div class="split"><div class="pane left">' + left.join("") +
+        '</div><div class="gutter" title="拖动调整左右分栏宽度"></div><div class="pane right">' + right.join("") + '</div></div>';
+      initSplitter();
+      initHeadingDrag();
+      applyHighlightsForScope(stage, "R:" + idx + ":P");
+      applyHighlightsForScope(stage, "R:" + idx + ":Q");
+    } else if (mod === "writing") {
+      var task = MOCK.writing.tasks[idx];
+      var val = state.answers.writing[String(idx + 1)] || "";
+      var wc = countWords(val);
+      var leftW = ['<div class="writing-prompt">'];
+      leftW.push('<div class="passage-label">WRITING TASK ' + (idx + 1) + '</div>');
+      leftW.push('<h2 class="passage-title">' + esc(task.title) + '</h2>');
+      leftW.push('<p class="qg-instr">' + esc(task.advice) + '</p>');
+      if (task.promptBox) {
+        leftW.push('<div class="w-task-box">' + esc(task.promptBox).replace(/\n/g, "<br>") + '</div>');
+      }
+      if (task.promptText) {
+        leftW.push('<p>' + esc(task.promptText).replace(/\n/g, "<br>") + '</p>');
+      }
+      if (task.table) {
+        leftW.push('<table class="ielts-tbl w1-tbl"><thead><tr>' +
+          task.table.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
+          '</tr></thead><tbody>' +
+          task.table.rows.map(function (r) {
+            return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+          }).join("") + '</tbody></table>');
+      }
+      if (task.extra) leftW.push('<p class="qg-instr" style="margin-top:12px">' + esc(task.extra).replace(/\n/g, "<br>") + '</p>');
+      leftW.push('<p class="qg-instr"><strong>Write at least ' + task.minWords + ' words.</strong></p>');
+      leftW.push("</div>");
+
+      var rightW = '<div class="writing-editor-wrap">' +
+        '<textarea class="w-area" id="w-editor" data-eng="1" data-wtask="' + (idx + 1) + '" placeholder="Start writing your response in English here..." ' +
+        'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-ms-editor="false">' +
+        esc(val) + '</textarea>' +
+        '<div class="w-meta"><span class="w-count' + (wc >= task.minWords ? " ok" : "") + '" id="w-count">Word Count: <b>' + wc +
+        '</b> <small>(建议至少 ' + task.minWords + ' 词)</small></span>' +
+        '<span>仅限纯英文输入 · 禁止中文输入与复制粘贴</span></div></div>';
+
+      stage.innerHTML = '<div class="split"><div class="pane left">' + leftW.join("") +
+        '</div><div class="gutter" title="拖动调整左右分栏宽度"></div><div class="pane right">' + rightW + '</div></div>';
+      initEngInputs(stage);
+      initSplitter();
+    }
+
+    renderFooter();
+  }
+
+  function initEngInputs(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-eng="1"]'), function (el) {
+      el.__lastVal = el.value || "";
+    });
+  }
+
+  /* ---------------- 底部导航栏 ---------------- */
+  function renderFooter() {
+    var mod = state.phase;
+    var parts = modParts(mod);
+    var curPart = state.partIdx[mod] || 0;
+    var curQ = state.curQ[mod] || 1;
+
+    $("fb-parts").innerHTML = parts.map(function (p, i) {
+      var lbl = mod === "listening" ? ("Part " + (i + 1)) : (mod === "reading" ? ("Passage " + (i + 1)) : ("Task " + (i + 1)));
+      var cnt = mod === "writing"
+        ? (countWords(state.answers.writing[String(i + 1)] || "") + "w")
+        : (answeredCountInPart(mod, i) + "/" + (p.to - p.from + 1));
+      return '<button type="button" class="part-tab' + (i === curPart ? " on" : "") + '" data-part="' + i + '">' +
+        lbl + ' <small>' + cnt + '</small></button>';
+    }).join("");
+
+    if (mod === "writing") {
+      $("fb-qnums").innerHTML = '<span style="font-size:13px;color:var(--ink2);padding-left:6px">写作共 60 分钟，可随时点击左侧 Task 1 / Task 2 自由切换</span>';
+      $("rev-chk-wrap").style.display = "none";
+      $("btn-prev").style.display = "none";
+      $("btn-next").style.display = "none";
+      $("btn-mod-done").textContent = "提交整套模考";
+    } else {
+      var qs = qRangeOfPart(mod, curPart);
+      $("fb-qnums").innerHTML = qs.map(function (n) {
+        var cls = "qbox" + (isAnswered(mod, n) ? " ans" : "") + (n === curQ ? " cur" : "") +
+          (state.review[mod][String(n)] ? " rev" : "");
+        return '<button type="button" class="' + cls + '" data-goto="' + n + '">' + n + '</button>';
+      }).join("");
+      $("rev-chk-wrap").style.display = "inline-flex";
+      $("chk-review").checked = !!state.review[mod][String(curQ)];
+      $("btn-prev").style.display = "inline-block";
+      $("btn-next").style.display = "inline-block";
+      $("btn-mod-done").textContent = mod === "listening" ? "完成听力 → 进入阅读" : "完成阅读 → 进入写作";
+    }
+  }
+
+  function jumpToQ(qno) {
+    var mod = state.phase;
+    var maxQ = mod === "writing" ? MOCK.writing.tasks.length : 40;
+    qno = Math.max(1, Math.min(maxQ, qno));
+    var targetPart = partOfQ(mod, qno);
+    state.curQ[mod] = qno;
+    if (targetPart !== state.partIdx[mod]) {
+      state.partIdx[mod] = targetPart;
+      save();
+      renderStage();
+    } else {
+      save();
+      renderFooter();
+    }
+    var anchor = document.querySelector('[data-qanchor="' + qno + '"]');
+    if (anchor) {
+      anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+      anchor.classList.add("q-focus");
+      setTimeout(function () { anchor.classList.remove("q-focus"); }, 1100);
+      var inp = anchor.tagName === "INPUT" ? anchor : anchor.querySelector("input");
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    }
+  }
+
+  /* ---------------- 拖拽分栏 & Headings 拖拽 ---------------- */
+  function initSplitter() {
+    var box = document.querySelector(".split");
+    if (!box) return;
+    var gutter = box.querySelector(".gutter");
+    var left = box.querySelector(".pane.left");
+    if (!gutter || !left) return;
+    var dragging = false;
+    function move(x) {
+      var rect = box.getBoundingClientRect();
+      var pct = Math.max(25, Math.min(75, ((x - rect.left) / rect.width) * 100));
+      left.style.flexBasis = pct + "%";
+    }
+    gutter.addEventListener("mousedown", function (e) { dragging = true; box.classList.add("dragging"); e.preventDefault(); });
+    document.addEventListener("mousemove", function (e) { if (dragging) move(e.clientX); });
+    document.addEventListener("mouseup", function () { if (dragging) { dragging = false; box.classList.remove("dragging"); } });
+  }
+
+  function initHeadingDrag() {
+    var drags = document.querySelectorAll("[data-drag-head]");
+    Array.prototype.forEach.call(drags, function (el) {
+      el.addEventListener("dragstart", function (e) {
+        e.dataTransfer.setData("text/plain", el.getAttribute("data-drag-head"));
+      });
+    });
+    var sels = document.querySelectorAll("[data-head-mod]");
+    Array.prototype.forEach.call(sels, function (sel) {
+      sel.addEventListener("dragover", function (e) { e.preventDefault(); sel.classList.add("over"); });
+      sel.addEventListener("dragleave", function () { sel.classList.remove("over"); });
+      sel.addEventListener("drop", function (e) {
+        e.preventDefault();
+        sel.classList.remove("over");
+        var code = e.dataTransfer.getData("text/plain");
+        if (!code) return;
+        sel.value = code;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+  }
+
+  /* ---------------- 高亮与便签笔记 ---------------- */
+  var activeNoteRef = null;
+  var pendingRange = null;
+
+  function applyHighlightsForScope(root, scopeId) {
+    var host = root.querySelector('[data-hl-scope="' + scopeId + '"]');
+    if (!host) return;
+    (state.hl[scopeId] || []).forEach(function (item) {
+      wrapTextOnce(host, item.t, item.id, item.note || "");
+    });
+  }
+
+  function wrapTextOnce(root, text, id, note) {
+    if (!root || !text) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], full = "", n;
+    while ((n = walker.nextNode())) {
+      if (n.parentNode && n.parentNode.closest && n.parentNode.closest("mark.hl, input, button, select, textarea")) continue;
+      nodes.push({ node: n, start: full.length });
+      full += n.nodeValue;
+    }
+    var idx = full.indexOf(text);
+    if (idx < 0) return;
+    for (var i = 0; i < nodes.length; i++) {
+      var it = nodes[i], b = it.start, e = b + it.node.nodeValue.length;
+      if (idx >= b && idx + text.length <= e) {
+        var r = document.createRange();
+        r.setStart(it.node, idx - b);
+        r.setEnd(it.node, idx - b + text.length);
+        var m = document.createElement("mark");
+        m.className = "hl" + (note ? " has-note" : "");
+        m.setAttribute("data-hl-id", id);
+        if (note) m.title = note;
+        try { r.surroundContents(m); } catch (err) {}
+        return;
+      }
+    }
+  }
+
+  function unwrapMark(m) {
+    if (!m || !m.parentNode) return;
+    var parent = m.parentNode;
+    while (m.firstChild) parent.insertBefore(m.firstChild, m);
+    parent.removeChild(m);
+    if (parent.normalize) parent.normalize();
+  }
+
+  function removeHighlightMark(mark, scopeId) {
+    if (!mark) return;
+    var root = mark;
+    while (root.parentNode && root.parentNode.closest && root.parentNode.closest("mark.hl")) {
+      root = root.parentNode.closest("mark.hl");
+    }
+    var ids = {};
+    var rid = root.getAttribute("data-hl-id");
+    if (rid) ids[rid] = true;
+    Array.prototype.forEach.call(root.querySelectorAll("mark.hl"), function (inner) {
+      var iid = inner.getAttribute("data-hl-id");
+      if (iid) ids[iid] = true;
+      unwrapMark(inner);
+    });
+    unwrapMark(root);
+    if (scopeId && state.hl[scopeId]) {
+      state.hl[scopeId] = state.hl[scopeId].filter(function (x) { return !ids[x.id]; });
+    }
+    save();
+  }
+
+  function clearAllHighlights(scopeId) {
+    if (!scopeId) return;
+    var scopeEl = document.querySelector('[data-hl-scope="' + scopeId + '"]');
+    if (scopeEl) {
+      var marks = Array.prototype.slice.call(scopeEl.querySelectorAll("mark.hl"));
+      marks.forEach(function (m) { unwrapMark(m); });
+    }
+    state.hl[scopeId] = [];
+    save();
+  }
+
+  function createHighlight(withNote) {
+    if (!pendingRange) return;
+    var range = pendingRange;
+    pendingRange = null;
+    $("hl-pop").style.display = "none";
+    var frag = range.cloneContents();
+    if (frag.querySelector && frag.querySelector("input, button, select, textarea")) return;
+    var text = range.toString().trim();
+    if (!text) return;
+
+    var startEl = range.startContainer.nodeType === 3 ? range.startContainer.parentNode : range.startContainer;
+    var endEl = range.endContainer.nodeType === 3 ? range.endContainer.parentNode : range.endContainer;
+    var scopeEl = startEl && startEl.closest ? startEl.closest("[data-hl-scope]") : null;
+    if (!scopeEl) return;
+    var scopeId = scopeEl.getAttribute("data-hl-scope");
+
+    // 如果选区已在同一个已有高亮内，不再嵌套叠加
+    var m1 = startEl && startEl.closest ? startEl.closest("mark.hl") : null;
+    var m2 = endEl && endEl.closest ? endEl.closest("mark.hl") : null;
+    if (m1 && m1 === m2) {
+      window.getSelection().removeAllRanges();
+      if (withNote) openNotePop(m1, scopeId, m1.getAttribute("data-hl-id"));
+      return;
+    }
+
+    // 合并覆盖到的旧高亮，确保 DOM 中永不产生嵌套 <mark>
+    var mergedNote = "";
+    var oldIds = {};
+    var id = "h" + Date.now() + Math.floor(Math.random() * 100);
+    var mark = document.createElement("mark");
+    mark.className = "hl";
+    mark.setAttribute("data-hl-id", id);
+
+    try {
+      range.surroundContents(mark);
+    } catch (err) {
+      mark.appendChild(range.extractContents());
+      range.insertNode(mark);
+    }
+
+    Array.prototype.forEach.call(mark.querySelectorAll("mark.hl"), function (inner) {
+      var iid = inner.getAttribute("data-hl-id");
+      if (iid) {
+        oldIds[iid] = true;
+        var prevRec = (state.hl[scopeId] || []).filter(function (x) { return x.id === iid; })[0];
+        if (prevRec && prevRec.note && !mergedNote) mergedNote = prevRec.note;
+      }
+      unwrapMark(inner);
+    });
+    // 如果新 mark 落在了旧 mark 内部，抬升并清理外层空 mark
+    if (mark.parentNode && mark.parentNode.closest && mark.parentNode.closest("mark.hl")) {
+      var outer = mark.parentNode.closest("mark.hl");
+      var oid = outer.getAttribute("data-hl-id");
+      if (oid) {
+        oldIds[oid] = true;
+        var oRec = (state.hl[scopeId] || []).filter(function (x) { return x.id === oid; })[0];
+        if (oRec && oRec.note && !mergedNote) mergedNote = oRec.note;
+      }
+      unwrapMark(outer);
+    }
+    Array.prototype.forEach.call(scopeEl.querySelectorAll("mark.hl"), function (m) {
+      if (!m.textContent || !m.textContent.trim()) {
+        var eid = m.getAttribute("data-hl-id");
+        if (eid) oldIds[eid] = true;
+        unwrapMark(m);
+      }
+    });
+    if (mergedNote) {
+      mark.classList.add("has-note");
+      mark.title = mergedNote;
+    }
+
+    if (!state.hl[scopeId]) state.hl[scopeId] = [];
+    state.hl[scopeId] = state.hl[scopeId].filter(function (x) { return !oldIds[x.id]; });
+    state.hl[scopeId].push({ id: id, t: mark.textContent.trim(), note: mergedNote });
+    save();
+    window.getSelection().removeAllRanges();
+    if (withNote) openNotePop(mark, scopeId, id);
+  }
+
+  function openNotePop(mark, scopeId, id) {
+    var list = state.hl[scopeId] || [];
+    var rec = list.filter(function (x) { return x.id === id; })[0];
+    if (!rec) {
+      rec = { id: id, t: mark.textContent.trim(), note: "" };
+      if (!state.hl[scopeId]) state.hl[scopeId] = [];
+      state.hl[scopeId].push(rec);
+    }
+    activeNoteRef = { mark: mark, scopeId: scopeId, id: id, rec: rec };
+    var rect = mark.getBoundingClientRect();
+    var pop = $("note-pop");
+    $("np-text").value = rec.note || "";
+    pop.style.left = Math.max(12, Math.min(window.innerWidth - 296, rect.left)) + "px";
+    pop.style.top = Math.max(60, Math.min(window.innerHeight - 200, rect.bottom + 8)) + "px";
+    pop.style.display = "block";
+    $("np-text").focus();
+  }
+
+  function initHighlightUI() {
+    var pop = $("hl-pop");
+    var pendingExisting = null;
+
+    document.addEventListener("mouseup", function (e) {
+      if (e.target.closest && (e.target.closest("#hl-pop") || e.target.closest("#note-pop"))) return;
+      setTimeout(function () {
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) { pop.style.display = "none"; pendingExisting = null; return; }
+        var a = sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentNode : sel.anchorNode);
+        var f = sel.focusNode && (sel.focusNode.nodeType === 3 ? sel.focusNode.parentNode : sel.focusNode);
+        var s1 = a && a.closest ? a.closest("[data-hl-scope]") : null;
+        var s2 = f && f.closest ? f.closest("[data-hl-scope]") : null;
+        if (!s1 || s1 !== s2) { pop.style.display = "none"; pendingExisting = null; return; }
+        if (a.closest("input, button, select, textarea") || f.closest("input, button, select, textarea")) { pop.style.display = "none"; pendingExisting = null; return; }
+        var range = sel.getRangeAt(0);
+        if (range.cloneContents().querySelector("input, button, select, textarea")) { pop.style.display = "none"; pendingExisting = null; return; }
+        var rect = range.getBoundingClientRect();
+        if (!rect.width && !rect.height) { pop.style.display = "none"; pendingExisting = null; return; }
+
+        var m1 = a.closest ? a.closest("mark.hl") : null;
+        var m2 = f.closest ? f.closest("mark.hl") : null;
+        var insideSame = !!(m1 && m1 === m2);
+        pendingRange = range.cloneRange();
+        pendingExisting = insideSame ? { mark: m1, scopeId: s1.getAttribute("data-hl-scope") } : null;
+
+        $("hl-do-mark").style.display = insideSame ? "none" : "inline-block";
+        $("hl-do-note").textContent = insideSame ? "编辑笔记" : "高亮并记笔记";
+        $("hl-do-clear").style.display = insideSame ? "inline-block" : "none";
+
+        pop.style.left = Math.max(10, Math.min(window.innerWidth - 200, rect.left + rect.width / 2 - 80)) + "px";
+        pop.style.top = Math.max(58, rect.top - 42) + "px";
+        pop.style.display = "flex";
+      }, 10);
+    });
+
+    pop.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    $("hl-do-mark").addEventListener("click", function () { createHighlight(false); });
+    $("hl-do-note").addEventListener("click", function () { createHighlight(true); });
+    $("hl-do-clear").addEventListener("click", function () {
+      pop.style.display = "none";
+      if (pendingExisting) {
+        removeHighlightMark(pendingExisting.mark, pendingExisting.scopeId);
+        pendingExisting = null;
+      }
+      pendingRange = null;
+      window.getSelection().removeAllRanges();
+    });
+
+    $("np-close").addEventListener("click", function () { $("note-pop").style.display = "none"; activeNoteRef = null; });
+    $("np-save").addEventListener("click", function () {
+      if (!activeNoteRef) return;
+      var txt = $("np-text").value.trim();
+      activeNoteRef.rec.note = txt;
+      activeNoteRef.mark.classList.toggle("has-note", !!txt);
+      activeNoteRef.mark.title = txt;
+      save();
+      $("note-pop").style.display = "none";
+      activeNoteRef = null;
+    });
+    $("np-del").addEventListener("click", function () {
+      if (!activeNoteRef) return;
+      removeHighlightMark(activeNoteRef.mark, activeNoteRef.scopeId);
+      $("note-pop").style.display = "none";
+      activeNoteRef = null;
+    });
+    $("np-del-all").addEventListener("click", function () {
+      if (!activeNoteRef) return;
+      clearAllHighlights(activeNoteRef.scopeId);
+      $("note-pop").style.display = "none";
+      activeNoteRef = null;
+    });
+  }
+
+  /* ---------------- 计时器与科目流转 ---------------- */
+  var clockTimer = null;
+
+  function updateClock() {
+    var mod = state.phase;
+    var clk = $("tb-clock"), txt = $("clock-txt"), sub = $("clock-sub");
+    if (mod !== "listening" && mod !== "reading" && mod !== "writing") return;
+
+    if (mod === "listening" && !state.audio.ended) {
+      clk.classList.remove("warn");
+      var rem = (audioEl && audioEl.duration) ? Math.max(0, (audioEl.duration - audioEl.currentTime) * 1000) : 0;
+      txt.textContent = rem ? fmtMMSS(rem) : "AUDIO";
+      sub.textContent = "音频播放中";
+      return;
+    }
+
+    var dl = state.deadlines[mod] || 0;
+    if (!dl) { txt.textContent = "--:--"; sub.textContent = ""; return; }
+    var left = Math.max(0, dl - Date.now());
+    txt.textContent = fmtMMSS(left);
+    sub.textContent = mod === "listening" ? "检查剩余" : "剩余时间";
+    clk.classList.toggle("warn", left > 0 && left <= (mod === "listening" ? 60000 : 300000));
+
+    if (left <= 0) {
+      if (mod === "listening") {
+        toast("听力检查时间结束，自动进入阅读说明页");
+        enterPhase("trans-reading");
+      } else if (mod === "reading") {
+        toast("阅读 60 分钟时间到，自动进入写作说明页");
+        enterPhase("trans-writing");
+      } else if (mod === "writing") {
+        toast("写作 60 分钟时间到，系统已自动交卷");
+        submitExam();
+      }
+    }
+  }
+
+  function enterPhase(phase) {
+    if (phase !== "listening") stopListeningAudio();
+    state.phase = phase;
+    $("hl-pop").style.display = "none";
+    $("note-pop").style.display = "none";
+
+    var inExam = phase !== "login";
+    document.body.classList.toggle("in-exam", inExam);
+    $("topbar").style.display = inExam ? "flex" : "none";
+    $("tb-user").textContent = state.info.name + (state.info.cls ? " · " + state.info.cls : "");
+
+    $("screen-login").style.display = phase === "login" ? "block" : "none";
+    $("screen-trans").style.display = (phase === "trans-reading" || phase === "trans-writing") ? "block" : "none";
+    $("workspace").style.display = (phase === "listening" || phase === "reading" || phase === "writing") ? "flex" : "none";
+    $("footbar").style.display = (phase === "listening" || phase === "reading" || phase === "writing") ? "flex" : "none";
+    $("screen-done").style.display = phase === "done" ? "block" : "none";
+
+    if (phase === "listening") {
+      $("tb-mod").textContent = "LISTENING";
+      if (!state.startedAt) state.startedAt = Date.now();
+      renderStage();
+      updateAudioUI();
+      startListeningAudio();
+    } else if (phase === "trans-reading") {
+      $("tb-mod").textContent = "READING";
+      $("tb-clock").classList.remove("warn");
+      $("clock-txt").textContent = "60:00";
+      $("clock-sub").textContent = "待开始";
+      $("tr-badge").textContent = "MODULE 2 · READING";
+      $("tr-title").textContent = "听力已锁定 · 即将进入雅思阅读（60 分钟）";
+      $("tr-desc").textContent = "共 3 篇文章（40 题），点击下方按钮后立刻开始 60 分钟倒计时。";
+      $("tr-rules").innerHTML =
+        "<li>三篇文章可随时通过底部 Passage 1 / 2 / 3 自由切换；</li>" +
+        "<li>左侧正文与右侧题干均支持划词高亮与便签笔记；</li>" +
+        "<li>阅读填空题允许直接从左侧正文复制粘贴原文词；</li>" +
+        "<li>阅读没有额外誊写时间，60 分钟结束后自动锁定并进入写作。</li>";
+      $("btn-tr-go").textContent = "开始阅读考试（60 分钟）→";
+    } else if (phase === "reading") {
+      $("tb-mod").textContent = "READING";
+      if (!state.deadlines.reading) state.deadlines.reading = Date.now() + Number(MOCK.reading.minutes || 60) * 60000;
+      renderStage();
+    } else if (phase === "trans-writing") {
+      $("tb-mod").textContent = "WRITING";
+      $("tb-clock").classList.remove("warn");
+      $("clock-txt").textContent = "60:00";
+      $("clock-sub").textContent = "待开始";
+      $("tr-badge").textContent = "MODULE 3 · WRITING";
+      $("tr-title").textContent = "阅读已锁定 · 即将进入雅思写作（60 分钟）";
+      $("tr-desc").textContent = "共 2 篇作文（Task 1 表格 + Task 2 议论文），点击下方按钮后立刻开始 60 分钟倒计时。";
+      $("tr-rules").innerHTML =
+        "<li>Task 1（建议 20 分钟，≥150 词）与 Task 2（建议 40 分钟，≥250 词）可随时自由切换；</li>" +
+        "<li>编辑区右下角实时显示英文词数（Word Count），浏览器拼写纠错已关闭；</li>" +
+        "<li>写作仅允许使用纯英文输入法手动输入，禁止中文输入及复制/粘贴；</li>" +
+        "<li>60 分钟结束后系统自动交卷，交卷后不展示答案与分数。</li>";
+      $("btn-tr-go").textContent = "开始写作考试（60 分钟）→";
+    } else if (phase === "writing") {
+      $("tb-mod").textContent = "WRITING";
+      if (!state.deadlines.writing) state.deadlines.writing = Date.now() + Number(MOCK.writing.minutes || 60) * 60000;
+      renderStage();
+    } else if (phase === "done") {
+      $("tb-mod").textContent = "COMPLETED";
+      $("tb-clock").classList.remove("warn");
+      $("clock-txt").textContent = "已交卷";
+      $("clock-sub").textContent = "";
+      renderDoneScreen();
+    }
+
+    saveNow();
+    updateClock();
+  }
+
+  /* ---------------- 判分与 Band 换算（仅用于提交给后台看板） ---------------- */
+  function normAns(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u2018\u2019\u02bc]/g, "'")
+      .replace(/£|\$|%|°c|°/gi, "")
+      .replace(/[.,;:!?()"“”\[\]]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function matchFill(mine, allowedList) {
+    var m = normAns(mine);
+    if (!m) return false;
+    return (allowedList || []).some(function (a) { return normAns(a) === m; });
+  }
+
+  function calcBand(raw, isReading) {
+    var tbl = isReading
+      ? [[39, 9.0], [37, 8.5], [35, 8.0], [33, 7.5], [30, 7.0], [27, 6.5], [23, 6.0], [19, 5.5], [15, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5]]
+      : [[39, 9.0], [37, 8.5], [35, 8.0], [32, 7.5], [30, 7.0], [26, 6.5], [23, 6.0], [18, 5.5], [16, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5]];
+    for (var i = 0; i < tbl.length; i++) {
+      if (raw >= tbl[i][0]) return tbl[i][1].toFixed(1);
+    }
+    return raw > 0 ? "2.0" : "0.0";
+  }
+
+  function gradeModule(mod) {
+    var keyMap = MKEY[mod] || {};
+    var pairs = (MKEY.pairs && MKEY.pairs[mod]) || [];
+    var pairHandled = {};
+    var results = {};
+    var score = 0;
+
+    // 先处理支持顺序互换的题目组（例如 Q14 & Q15 可互换 clay / water）
+    pairs.forEach(function (pair) {
+      var qnos = pair.qs || [];
+      var slots = (pair.slots || []).slice();
+      var matchedSlot = {};
+      qnos.forEach(function (qno) {
+        pairHandled[String(qno)] = true;
+        var mine = String(state.answers[mod][String(qno)] || "").trim();
+        var hit = -1;
+        for (var i = 0; i < slots.length; i++) {
+          if (matchedSlot[i]) continue;
+          if (matchFill(mine, slots[i])) { hit = i; break; }
+        }
+        var ok = hit >= 0;
+        if (ok) { matchedSlot[hit] = true; score++; }
+        results[String(qno)] = {
+          ok: ok,
+          type: "fill",
+          mine: mine,
+          key: slots.map(function (s) { return s[0]; }).join(" / ") + " (可互换)"
+        };
+      });
+    });
+
+    for (var q = 1; q <= 40; q++) {
+      var k = String(q);
+      if (pairHandled[k]) continue;
+      var spec = keyMap[k] || {};
+      var mine = String(state.answers[mod][k] || "").trim();
+      var ok = false;
+      var keyTxt = "";
+      if (spec.type === "choice") {
+        keyTxt = String(spec.answer || "");
+        ok = !!mine && mine.toLowerCase() === keyTxt.toLowerCase();
+      } else {
+        var al = spec.answers || [];
+        keyTxt = al[0] || "";
+        ok = matchFill(mine, al);
+      }
+      if (ok) score++;
+      results[k] = { ok: ok, type: spec.type || "fill", mine: mine, key: keyTxt };
+    }
+
+    return { score: score, band: calcBand(score, mod === "reading"), results: results };
+  }
+
+  function buildPayload() {
+    var lg = gradeModule("listening");
+    var rg = gradeModule("reading");
+
+    var lItems = [], rItems = [];
+    for (var i = 1; i <= 40; i++) {
+      var li = lg.results[String(i)];
+      lItems.push({
+        no: i,
+        kind: li.type,
+        mine: li.type === "choice" ? { choice: li.mine } : { text: li.mine },
+        ok: li.type === "choice" ? { choice: li.ok } : { spell: li.ok },
+        key: li.type === "choice" ? { choice: li.key } : { word: li.key },
+        score: li.ok ? 1 : 0, max: 1
+      });
+      var ri = rg.results[String(i)];
+      rItems.push({
+        no: i,
+        kind: ri.type,
+        mine: ri.type === "choice" ? { choice: ri.mine } : { text: ri.mine },
+        ok: ri.type === "choice" ? { choice: ri.ok } : { spell: ri.ok },
+        key: ri.type === "choice" ? { choice: ri.key } : { word: ri.key },
+        score: ri.ok ? 1 : 0, max: 1
+      });
+    }
+
+    var wItems = MOCK.writing.tasks.map(function (t, idx) {
+      var txt = String(state.answers.writing[String(idx + 1)] || "");
+      return {
+        no: idx + 1,
+        title: "Task " + (idx + 1) + " · " + t.title,
+        prompt: (t.promptBox || t.promptText || ""),
+        minWords: t.minWords,
+        words: countWords(txt),
+        mine: { text: txt },
+        ok: {},
+        key: { ref: "" },
+        score: 0, max: 0
+      };
+    });
+
+    return {
+      quiz: META.quizId,
+      title: META.title,
+      name: state.info.name.trim(),
+      cls: state.info.cls.trim(),
+      score: lg.score + rg.score,
+      max_score: 80,
+      started_at: new Date(state.startedAt || Date.now()).toISOString(),
+      submitted_at: new Date(state.submittedAt || Date.now()).toISOString(),
+      duration_ms: Math.max(0, (state.submittedAt || Date.now()) - (state.startedAt || Date.now())),
+      answers: state.answers,
+      audio: state.audio,
+      paper: [
+        { id: "listening", no: "一", title: "Listening (40 题)", type: "ielts_listening" },
+        { id: "reading", no: "二", title: "Reading (40 题)", type: "ielts_reading" },
+        { id: "writing", no: "三", title: "Writing (Task 1 & Task 2)", type: "ielts_writing" }
+      ],
+      detail: {
+        isMock: true,
+        bands: { listening: lg.band, reading: rg.band },
+        sections: [
+          { id: "listening", no: "一", title: "Listening · Band " + lg.band, type: "ielts_listening", score: lg.score, max: 40, band: lg.band, items: lItems },
+          { id: "reading", no: "二", title: "Reading · Band " + rg.band, type: "ielts_reading", score: rg.score, max: 40, band: rg.band, items: rItems },
+          { id: "writing", no: "三", title: "Writing · 大小作文", type: "ielts_writing", score: 0, max: 0, items: wItems }
+        ]
+      }
+    };
+  }
+
+  var lastPayload = null;
+
+  function syncPayload() {
+    var payload = lastPayload || buildPayload();
+    lastPayload = payload;
+    var el = $("done-sync"), acts = $("done-actions");
+    el.className = "done-sync";
+    el.textContent = "正在将答卷同步给老师…";
+    acts.style.display = "none";
+
+    var url = META.relayUrl || "";
+    if (!url && META.supabaseUrl && META.supabaseAnonKey) {
+      url = META.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/submissions";
+    }
+    if (!url) {
+      el.className = "done-sync err";
+      el.textContent = "未配置后台地址，请点击下方按钮下载答卷发给老师。";
+      acts.style.display = "flex";
+      return;
+    }
+
+    var headers = { "Content-Type": "application/json" };
+    if (!META.relayUrl && META.supabaseAnonKey) {
+      headers.apikey = META.supabaseAnonKey;
+      headers.Authorization = "Bearer " + META.supabaseAnonKey;
+      headers.Prefer = "return=minimal";
+    }
+
+    fetch(url, { method: "POST", headers: headers, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        state.synced = true;
+        saveNow();
+        el.className = "done-sync ok";
+        el.textContent = "✓ 答卷与大小作文已成功同步给老师，可以安全关闭页面。";
+        acts.style.display = "none";
+      })
+      .catch(function () {
+        el.className = "done-sync err";
+        el.textContent = "网络同步暂时失败，请点击「重新同步」或下载答卷备份发给老师。";
+        acts.style.display = "flex";
+      });
+  }
+
+  function renderDoneScreen() {
+    var w1 = countWords(state.answers.writing["1"] || "");
+    var w2 = countWords(state.answers.writing["2"] || "");
+    $("done-meta").innerHTML =
+      "考生：<b>" + esc(state.info.name) + "</b>　|　教室：<b>" + esc(state.info.cls) + "</b><br>" +
+      "交卷时间：" + fmtDateTime(state.submittedAt) + "　|　总用时：" + fmtDur(state.submittedAt - state.startedAt) + "<br>" +
+      "作答记录：听力 " + totalAnswered("listening") + "/40 题 · 阅读 " + totalAnswered("reading") + "/40 题 · 写作 Task 1 (" + w1 + " 词) / Task 2 (" + w2 + " 词)";
+    if (state.synced) {
+      $("done-sync").className = "done-sync ok";
+      $("done-sync").textContent = "✓ 答卷与大小作文已成功同步给老师，可以安全关闭页面。";
+      $("done-actions").style.display = "none";
+    } else {
+      syncPayload();
+    }
+  }
+
+  function submitExam() {
+    stopListeningAudio();
+    state.submitted = true;
+    state.submittedAt = Date.now();
+    state.synced = false;
+    lastPayload = buildPayload();
+    enterPhase("done");
+  }
+
+  function downloadBackup() {
+    var w1 = state.answers.writing["1"] || "";
+    var w2 = state.answers.writing["2"] || "";
+    var lines = [
+      "学为贵雅思机考模考答卷备份（不含参考答案）",
+      "试卷：" + META.title,
+      "姓名：" + state.info.name + "  教室：" + state.info.cls,
+      "提交时间：" + fmtDateTime(state.submittedAt),
+      "",
+      "=== LISTENING ===",
+      Object.keys(state.answers.listening).sort(function (a, b) { return Number(a) - Number(b); })
+        .map(function (k) { return k + ". " + state.answers.listening[k]; }).join("\n"),
+      "",
+      "=== READING ===",
+      Object.keys(state.answers.reading).sort(function (a, b) { return Number(a) - Number(b); })
+        .map(function (k) { return k + ". " + state.answers.reading[k]; }).join("\n"),
+      "",
+      "=== WRITING TASK 1 (" + countWords(w1) + " words) ===",
+      w1,
+      "",
+      "=== WRITING TASK 2 (" + countWords(w2) + " words) ===",
+      w2
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.info.name || "考生") + "_" + META.title + "_答卷备份.txt";
+    a.click();
+  }
+
+  /* ---------------- 确认弹窗 ---------------- */
+  var askCallback = null;
+  function openAsk(title, desc, extra, okLabel, onOk) {
+    $("ask-title").textContent = title;
+    $("ask-desc").textContent = desc;
+    var ex = $("ask-extra");
+    if (extra) { ex.style.display = "block"; ex.textContent = extra; }
+    else { ex.style.display = "none"; ex.textContent = ""; }
+    $("ask-ok").textContent = okLabel || "确认继续";
+    askCallback = onOk;
+    $("mask-ask").classList.add("show");
+  }
+
+  /* ---------------- 主题与字号 ---------------- */
+  function applyPrefs() {
+    document.body.classList.remove("theme-light", "theme-cream", "theme-dark", "font-md", "font-lg", "font-xl");
+    document.body.classList.add("theme-" + (state.theme || "light"), "font-" + (state.font || "md"));
+    Array.prototype.forEach.call(document.querySelectorAll("#set-theme button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-theme") === state.theme);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#set-font button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-font") === state.font);
+    });
+  }
+
+  /* ---------------- 全局事件绑定 ---------------- */
+  function bindEvents() {
+    $("btn-sound-test").addEventListener("click", playSoundCheck);
+    $("btn-audio-play").addEventListener("click", startListeningAudio);
+    $("vol-slider").addEventListener("input", function () {
+      if (audioEl) audioEl.volume = Number(this.value);
+    });
+
+    $("btn-start-exam").addEventListener("click", function () {
+      var nm = $("in-name").value.trim(), cl = $("in-cls").value.trim();
+      if (!nm) { $("in-name").classList.add("err"); $("in-name").focus(); return; }
+      if (!cl) { $("in-cls").classList.add("err"); $("in-cls").focus(); return; }
+      state.info.name = nm;
+      state.info.cls = cl;
+      enterPhase("listening");
+    });
+
+    $("btn-tr-go").addEventListener("click", function () {
+      if (state.phase === "trans-reading") enterPhase("reading");
+      else if (state.phase === "trans-writing") enterPhase("writing");
+    });
+
+    $("btn-settings").addEventListener("click", function () { $("mask-settings").classList.add("show"); });
+    $("btn-help").addEventListener("click", function () { $("mask-help").classList.add("show"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
+      b.addEventListener("click", function () { $(b.getAttribute("data-close")).classList.remove("show"); });
+    });
+
+    $("set-theme").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-theme]");
+      if (!b) return;
+      state.theme = b.getAttribute("data-theme");
+      applyPrefs(); save();
+    });
+    $("set-font").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-font]");
+      if (!b) return;
+      state.font = b.getAttribute("data-font");
+      applyPrefs(); save();
+    });
+
+    $("ask-cancel").addEventListener("click", function () { $("mask-ask").classList.remove("show"); askCallback = null; });
+    $("ask-ok").addEventListener("click", function () {
+      var fn = askCallback; askCallback = null;
+      $("mask-ask").classList.remove("show");
+      if (fn) fn();
+    });
+
+    $("btn-retry-sync").addEventListener("click", syncPayload);
+    $("btn-dl-backup").addEventListener("click", downloadBackup);
+
+    // 底部 Part 切换与题号跳转
+    $("fb-parts").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-part]");
+      if (!b) return;
+      var mod = state.phase;
+      var p = Number(b.getAttribute("data-part"));
+      state.partIdx[mod] = p;
+      var qs = qRangeOfPart(mod, p);
+      state.curQ[mod] = qs[0];
+      save();
+      renderStage();
+    });
+    $("fb-qnums").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-goto]");
+      if (!b) return;
+      jumpToQ(Number(b.getAttribute("data-goto")));
+    });
+    $("chk-review").addEventListener("change", function () {
+      var mod = state.phase, q = String(state.curQ[mod]);
+      if (this.checked) state.review[mod][q] = true;
+      else delete state.review[mod][q];
+      save();
+      renderFooter();
+    });
+    $("btn-prev").addEventListener("click", function () { jumpToQ((state.curQ[state.phase] || 1) - 1); });
+    $("btn-next").addEventListener("click", function () { jumpToQ((state.curQ[state.phase] || 1) + 1); });
+
+    $("btn-mod-done").addEventListener("click", function () {
+      var mod = state.phase;
+      if (mod === "listening") {
+        var missL = 40 - totalAnswered("listening");
+        var extra = !state.audio.ended ? "⚠️ 听力音频尚未播放完毕！提前离开后听力音频会停止且无法返回。" :
+          (missL ? "听力还有 " + missL + " 题未作答。" : "");
+        openAsk("确认结束听力并进入阅读？", "进入阅读后将锁定听力答案，无法返回修改。", extra, "确认进入阅读", function () {
+          enterPhase("trans-reading");
+        });
+      } else if (mod === "reading") {
+        var missR = 40 - totalAnswered("reading");
+        openAsk("确认结束阅读并进入写作？", "进入写作后将锁定阅读答案，无法返回修改。",
+          missR ? "阅读还有 " + missR + " 题未作答。" : "", "确认进入写作", function () {
+            enterPhase("trans-writing");
+          });
+      } else if (mod === "writing") {
+        var w1 = countWords(state.answers.writing["1"] || "");
+        var w2 = countWords(state.answers.writing["2"] || "");
+        openAsk("确认提交整套模考答卷？", "提交后不可再修改，系统将自动把听力、阅读与大小作文同步给老师（不显示答案和分数）。",
+          "当前字数：Task 1 共 " + w1 + " 词 · Task 2 共 " + w2 + " 词", "确认交卷", submitExam);
+      }
+    });
+
+    // 题目点击事件（单选 / TFNG / 匹配 / 点击已高亮笔记）
+    document.addEventListener("click", function (e) {
+      var mark = e.target.closest ? e.target.closest("mark.hl") : null;
+      if (mark && !window.getSelection().toString()) {
+        var scopeEl = mark.closest("[data-hl-scope]");
+        if (scopeEl) openNotePop(mark, scopeEl.getAttribute("data-hl-scope"), mark.getAttribute("data-hl-id"));
+        return;
+      }
+      var ch = e.target.closest ? e.target.closest("[data-choice-mod]") : null;
+      if (ch) {
+        var mod = ch.getAttribute("data-choice-mod");
+        var q = ch.getAttribute("data-q");
+        var v = ch.getAttribute("data-v");
+        state.answers[mod][q] = v;
+        state.curQ[mod] = Number(q);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-choice-mod="' + mod + '"][data-q="' + q + '"]'), function (b) {
+          b.classList.toggle("on", b.getAttribute("data-v") === v);
+        });
+        save();
+        renderFooter();
+      }
+    });
+
+    // 下拉选择（List of Headings）
+    document.addEventListener("change", function (e) {
+      var sel = e.target;
+      if (sel && sel.hasAttribute && sel.hasAttribute("data-head-mod")) {
+        var mod = sel.getAttribute("data-head-mod");
+        var q = sel.getAttribute("data-q");
+        state.answers[mod][q] = sel.value;
+        state.curQ[mod] = Number(q);
+        sel.classList.toggle("filled", !!sel.value);
+        // 更新上方标题列表的已用灰态
+        var used = {};
+        Array.prototype.forEach.call(document.querySelectorAll('[data-head-mod="' + mod + '"]'), function (s) {
+          if (s.value) used[s.value] = true;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-drag-head]"), function (d) {
+          d.classList.toggle("used", !!used[d.getAttribute("data-drag-head")]);
+        });
+        save();
+        renderFooter();
+      }
+    });
+
+    // 听力纯英文输入法拦截（仅 data-eng="1"）
+    document.addEventListener("focusin", function (e) {
+      var t = e.target;
+      if (t && t.dataset && t.dataset.q && t.dataset.mod) {
+        state.curQ[t.dataset.mod] = Number(t.dataset.q);
+        renderFooter();
+      }
+      if (isEngField(t) && t.__lastVal == null) t.__lastVal = t.value || "";
+    });
+    document.addEventListener("compositionstart", function (e) {
+      var t = e.target;
+      if (!isEngField(t)) return;
+      t.__comp = true;
+      t.__compVal = t.__lastVal != null ? t.__lastVal : (t.value || "");
+      if (!IS_ANDROID) flashEngWarn(t, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+    });
+    document.addEventListener("compositionend", function (e) {
+      var t = e.target;
+      if (!isEngField(t)) return;
+      t.__comp = false;
+      if (!IS_ANDROID) {
+        var prev = t.__compVal != null ? t.__compVal : (t.__lastVal || "");
+        t.__lastVal = prev;
+        t.value = prev;
+        try { t.setSelectionRange(prev.length, prev.length); } catch (err) {}
+        if (t.id === "w-editor") {
+          var wi = t.getAttribute("data-wtask");
+          state.answers.writing[wi] = prev;
+        } else if (t.dataset && t.dataset.mod && t.dataset.q) {
+          state.answers[t.dataset.mod][t.dataset.q] = prev;
+        }
+        save(); renderFooter();
+        flashEngWarn(t, "已拦截中文输入法上屏！请切换为纯英文输入法（Win: Shift / Mac: 中/英键）");
+      } else {
+        checkEnglishOnly(t, e);
+        if (t.id === "w-editor") {
+          state.answers.writing[t.getAttribute("data-wtask")] = t.value;
+        } else if (t.dataset && t.dataset.mod && t.dataset.q) {
+          state.answers[t.dataset.mod][t.dataset.q] = t.value;
+        }
+        save(); renderFooter();
+      }
+    });
+    document.addEventListener("beforeinput", function (e) {
+      var t = e.target;
+      if (!isEngField(t)) return;
+      var it = e.inputType || "";
+      if (it === "insertReplacementText" || it === "insertFromPaste" || it === "insertFromDrop" || it === "insertFromYank") {
+        e.preventDefault();
+        flashEngWarn(t, "禁止自动纠错或粘贴，请用纯英文输入法逐字母拼写");
+        return;
+      }
+      if (!IS_ANDROID && (it === "insertFromComposition" || it === "insertCompositionText")) {
+        if (e.cancelable) e.preventDefault();
+        flashEngWarn(t, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+        return;
+      }
+      var badDataRe = t.tagName === "TEXTAREA" ? /[^\x20-\x7e\r\n\t\u2018\u2019\u201c\u201d]/ : /[^\x20-\x7e\u2018\u2019]/;
+      if (e.data && badDataRe.test(e.data)) {
+        if (e.cancelable) e.preventDefault();
+        flashEngWarn(t, "请使用纯英文输入法作答（Win: Shift / Mac: 中/英键）");
+        return;
+      }
+      if (it === "insertText" && e.data && e.data.length > 1) {
+        if (e.cancelable) e.preventDefault();
+        flashEngWarn(t, "已拦截联想上屏/自动补全，请逐字母手动拼写");
+      }
+    });
+    document.addEventListener("paste", function (e) {
+      if (isEngField(e.target)) {
+        e.preventDefault();
+        flashEngWarn(e.target, "禁止粘贴，请使用纯英文输入法手动输入");
+      }
+    });
+    document.addEventListener("copy", function (e) {
+      if (e.target && e.target.id === "w-editor") {
+        e.preventDefault();
+        flashEngWarn(e.target, "写作区禁止复制与粘贴");
+      }
+    });
+    document.addEventListener("cut", function (e) {
+      if (e.target && e.target.id === "w-editor") {
+        e.preventDefault();
+        flashEngWarn(e.target, "写作区禁止剪切与粘贴");
+      }
+    });
+    document.addEventListener("drop", function (e) {
+      if (isEngField(e.target)) {
+        e.preventDefault();
+        flashEngWarn(e.target, "禁止拖入文本，请手动输入");
+      }
+    });
+
+    // 输入保存（听力/阅读填空 + 写作实时词数 + 登录框）
+    document.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === "in-name") { state.info.name = t.value; t.classList.remove("err"); save(); return; }
+      if (t.id === "in-cls") { state.info.cls = t.value; t.classList.remove("err"); save(); return; }
+      if (t.id === "w-editor") {
+        if (!IS_ANDROID && (t.__comp || e.isComposing)) return;
+        checkEnglishOnly(t, e);
+        var idx = t.getAttribute("data-wtask");
+        state.answers.writing[idx] = t.value;
+        var wc = countWords(t.value);
+        var minW = MOCK.writing.tasks[Number(idx) - 1].minWords;
+        var el = $("w-count");
+        if (el) {
+          el.className = "w-count" + (wc >= minW ? " ok" : "");
+          el.innerHTML = 'Word Count: <b>' + wc + '</b> <small>(建议至少 ' + minW + ' 词)</small>';
+        }
+        save();
+        renderFooter();
+        return;
+      }
+      if (t.dataset && t.dataset.mod && t.dataset.q) {
+        if (isEngField(t)) {
+          if (!IS_ANDROID && (t.__comp || e.isComposing)) return;
+          checkEnglishOnly(t, e);
+        }
+        state.answers[t.dataset.mod][t.dataset.q] = t.value;
+        save();
+        renderFooter();
+      }
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    if (/[?&]reset=1/.test(location.search)) {
+      try { localStorage.removeItem(STORE); } catch (e) {}
+      location.replace(location.pathname);
+      return;
+    }
+
+    $("lg-brand").textContent = (META.brand || "学为贵") + " · 雅思全真机考模考";
+    $("lg-title").textContent = META.title;
+    $("tb-brand").textContent = (META.brand || "学为贵") + " · IELTS";
+    if (META.build) $("ver-note").textContent = "版本 " + META.build;
+    $("in-name").value = state.info.name || "";
+    $("in-cls").value = state.info.cls || "";
+
+    applyPrefs();
+    bindEvents();
+    initHighlightUI();
+
+    if (state.submitted) enterPhase("done");
+    else enterPhase(state.phase || "login");
+
+    clockTimer = setInterval(updateClock, 500);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
