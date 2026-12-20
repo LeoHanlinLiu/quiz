@@ -866,18 +866,54 @@ window.__AUDIOS__ = [];
     byId("cdown").style.display="none";
     window.scrollTo(0,0);
   }
+  // 通道 1：腾讯云开发（国内直连快）；通道 2：Supabase 直连（开 VPN 时可用）。
+  // 哪条能通用哪条，自动切换并记住。
+  var CLOUD_BACKUP="https://ulqqkenxnbzoxaqrdtgg.supabase.co/rest/v1/rpc/xwg_w1_api_public";
+  var CLOUD_KEY="sb_publishable_m3whnOXaHbvvL7ODe4scmA_KK5EhTa7";
+  var cloudViaBackup=false;
+  function cloudOk(r){
+    if(!r || !["ok","closed","lost","confirm"].includes(r.code))return false;
+    if(r.code==="ok" && (!r.id || !r.now || ![2,3].includes(r.step)))return false;
+    return true;
+  }
   async function requestCloud(body, keep) {
-    var controller=new AbortController();
-    var timer=setTimeout(function(){controller.abort();},12500);
-    try {
-      var response=await fetch(META.endpoint,{method:"POST",cache:"no-store",credentials:"omit",
-        headers:{"Content-Type":"application/json"},signal:controller.signal,keepalive:!!keep,
-        body:JSON.stringify(Object.assign({quiz:META.quizId},body))});
-      var r=await response.json();
-      if(!response.ok || !["ok","closed","lost","confirm"].includes(r.code))throw Error("cloud");
-      if(r.code==="ok" && (!r.id || !r.now || ![2,3].includes(r.step)))throw Error("response");
-      return r;
-    } finally {clearTimeout(timer);}
+    var payload=Object.assign({quiz:META.quizId},body);
+    var controller,timer,response,r;
+    async function primary(){
+      controller=new AbortController();
+      timer=setTimeout(function(){controller.abort();},12500);
+      try{
+        response=await fetch(META.endpoint,{method:"POST",cache:"no-store",credentials:"omit",
+          headers:{"Content-Type":"application/json"},signal:controller.signal,keepalive:!!keep,
+          body:JSON.stringify(payload)});
+        r=await response.json();
+        if(!response.ok || !cloudOk(r))throw Error("cloud");
+        return r;
+      } finally {clearTimeout(timer);}
+    }
+    async function backup(){
+      controller=new AbortController();
+      timer=setTimeout(function(){controller.abort();},12500);
+      try{
+        response=await fetch(CLOUD_BACKUP,{method:"POST",cache:"no-store",credentials:"omit",
+          headers:{"Content-Type":"application/json","apikey":CLOUD_KEY,"Authorization":"Bearer "+CLOUD_KEY},
+          signal:controller.signal,keepalive:!!keep,
+          body:JSON.stringify({p:payload})});
+        r=await response.json();
+        if(!response.ok || !cloudOk(r))throw Error("cloud-backup");
+        return r;
+      } finally {clearTimeout(timer);}
+    }
+    var order=cloudViaBackup?[backup,primary]:[primary,backup];
+    var lastErr;
+    for(var i=0;i<order.length;i++){
+      try{
+        var res=await order[i]();
+        if(i===1)cloudViaBackup=(order[0]===primary);
+        return res;
+      }catch(e){lastErr=e;}
+    }
+    throw lastErr || Error("cloud");
   }
   function restore(r, local) {
     timerAnchor=r.now-performance.now(); seq=r.seq;
