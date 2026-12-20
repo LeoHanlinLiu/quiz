@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>第一周周末测试(323)</title>
+<style>
+:root{
+  --ink:#16181d;
+  --ink2:#4b525c;
+  --ink3:#878e99;
+  --line:#dfe4ec;
+  --line2:#e5eaf2;
+  --bg:#f3f4f7;
+  --card:#ffffff;
+  --accent:#1f4fd8;
+  --accent-soft:#f1f5ff;
+  --ok:#12a150;
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink)}
+::placeholder{color:#a8aeb8}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.site-head{padding:38px 0 4px}
+.brand{font-size:13px;color:var(--ink3);letter-spacing:.02em}
+.brand b{color:var(--ink2);font-weight:600}
+h1{font-size:30px;line-height:1.28;font-weight:650;letter-spacing:-.01em;margin:10px 0 0}
+.sub{color:var(--ink2);font-size:15px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 12px;font-size:12.5px;color:var(--ink2);
+}
+.chip b{font-weight:600;color:var(--ink)}
+
+/* ---------- student info ---------- */
+.info-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px 18px;margin:22px 0 26px;
+}
+.ime-alert{
+  margin-top:18px;padding:16px 18px;border-radius:12px;
+  background:#fff4f2;border:2px solid #e05a47;color:#7a1f16;
+}
+.ime-alert-title{
+  font-size:17px;font-weight:800;line-height:1.45;color:#b42318;margin-bottom:8px;
+}
+.ime-alert-body{font-size:14px;line-height:1.75;color:#5c2018}
+.ime-alert-body strong{color:#b42318}
+.ime-alert-body ul{margin:8px 0 0;padding-left:20px}
+.ime-alert-body li{margin:3px 0}
+.ime-alert-body code{
+  display:inline-block;padding:0 6px;border-radius:5px;
+  background:#ffe2dc;border:1px solid #f4b8ad;color:#8f1d14;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;
+}
+.eng-bar{
+  margin:10px 0 12px;padding:9px 13px;border-radius:9px;
+  background:#fff7e8;border:1px solid #f1d199;color:#7a4b0b;
+  font-size:13px;font-weight:600;line-height:1.5;
+}
+.info-card .ttl{font-size:13px;color:var(--ink3);margin-bottom:10px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:12.5px;color:var(--ink3);margin-bottom:6px}
+.field label i{color:#d0342c;font-style:normal;margin-left:2px}
+input[type=text],select,textarea{
+  width:100%;height:44px;border:1px solid #dfe3ea;border-radius:10px;
+  background:#fff;padding:0 12px;font-size:15px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+input[type=text]:focus,select:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,79,216,.12);
+}
+textarea{height:auto;padding:11px 12px;line-height:1.65;resize:vertical}
+
+/* ---------- sticky bar ---------- */
+.sticky{
+  position:sticky;top:0;z-index:30;
+  background:rgba(243,244,247,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  margin:0 0 22px;
+}
+.sticky .inner{
+  max-width:920px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:14px;
+}
+.snav{display:flex;gap:2px;overflow:auto;flex:1;min-width:0}
+.snav a{
+  color:var(--ink2);text-decoration:none;font-size:13px;white-space:nowrap;
+  padding:7px 10px;border-radius:8px;
+}
+.snav a:hover{background:#e9ecf2;color:var(--ink)}
+.progress{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress b{color:var(--ink);font-weight:600}
+.btn{
+  border:0;border-radius:10px;padding:0 18px;height:40px;font-size:14.5px;font-weight:600;
+  background:var(--accent);color:#fff;cursor:pointer;transition:filter .15s,transform .06s;
+  white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn.ghost:hover{filter:none;background:#f7f8fa}
+
+/* ---------- section ---------- */
+.sec{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 26px 10px;margin-bottom:20px;scroll-margin-top:70px;
+}
+.sec-head{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.sec-no{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);
+  color:var(--accent);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.sec-head h2{font-size:19px;font-weight:650;margin:0;line-height:30px;letter-spacing:-.01em}
+.sec-desc{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.sec-meta{margin-left:auto;font-size:12.5px;color:var(--ink3);white-space:nowrap;line-height:30px}
+
+/* ---------- item ---------- */
+.item{padding:22px 0;border-top:1px solid var(--line2)}
+.item:first-of-type{border-top:0}
+.item-top{display:flex;align-items:center;gap:12px}
+.no{
+  flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#e9eef7;color:#4a5670;
+  font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.word{font-size:18px;font-weight:700;letter-spacing:.01em;color:#0d1220}
+.play{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+  border:1px solid #d9e0ec;background:#fff;border-radius:999px;cursor:pointer;
+  font-size:13px;color:#2a3a55;font-weight:500;transition:all .15s;
+}
+.play:hover{border-color:#b9c6dd;background:#f7f9fd}
+.play.playing{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.play svg{width:13px;height:13px;fill:currentColor}
+.plays{font-size:12px;color:var(--ink3);margin-left:2px;font-variant-numeric:tabular-nums}
+
+.fields{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.f-item{display:flex;align-items:center;gap:8px}
+.f-item span{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+select.pos{width:126px;height:38px;font-size:14px;padding:0 10px}
+input.mn{height:38px;width:320px;font-size:14.5px}
+
+.opts-label{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;color:#6b7488}
+.opts-label::after{content:"";flex:1;height:1px;background:#e5eaf2}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:8px;margin-top:10px}
+.opt{
+  display:flex;align-items:center;gap:9px;padding:10px 12px;border:1.5px solid #d5dce8;
+  border-radius:9px;background:#fff;cursor:pointer;font-size:14px;color:#31363f;
+  transition:all .13s;text-align:left;line-height:1.35;
+}
+.opt:hover{border-color:#93a6c6;background:#f7faff}
+.opt b{font-weight:700;color:#8a93a5;font-size:12.5px;width:18px;height:18px;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:#eef1f7;transition:all .13s}
+.opt.on{border-color:var(--accent);background:#e7f0ff;color:#0b2352;font-weight:600;
+  box-shadow:0 0 0 3px rgba(31,79,216,.14)}
+.opt.on b{background:var(--accent);color:#fff}
+
+/* ---------- dictation ---------- */
+.dict-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.dict-cell{border:1px solid var(--line);border-radius:11px;padding:9px 10px 10px;background:#fcfcfd}
+.dict-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.dict-head .no{width:22px;height:22px;border-radius:6px;font-size:11.5px;background:#eef1f6}
+.icon-play{
+  width:26px;height:26px;border-radius:50%;border:1px solid #dde3ee;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.icon-play svg{width:11px;height:11px;fill:#3b4657}
+.icon-play:hover{border-color:var(--accent);background:var(--accent-soft)}
+.icon-play:hover svg{fill:var(--accent)}
+.dict-cell input{height:34px;font-size:14.5px;padding:0 8px;border-radius:8px;text-align:center}
+.dict-bar{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dict-bar .hint{font-size:12.5px;color:var(--ink3)}
+.dict-status{font-size:12.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* ---------- translate ---------- */
+.tr{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin-top:14px;background:#fcfcfd}
+.tr .zh{font-size:15px;color:#22262d;line-height:1.75}
+.tr .zh .no{display:inline-flex;vertical-align:-2px;margin-right:8px}
+.tr textarea{margin-top:10px;min-height:86px;background:#fff}
+.count{font-size:12px;color:var(--ink3);text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* ---------- submit ---------- */
+.submit-block{padding:10px 0 44px;text-align:center}
+.btn-submit{height:50px;padding:0 44px;font-size:16px;border-radius:12px;box-shadow:0 6px 18px rgba(31,79,216,.22)}
+.submit-note{font-size:12.5px;color:var(--ink3);margin-top:12px}
+.foot{text-align:center;padding:0 0 40px;font-size:12px;color:#9aa1ac}
+.foot button{background:none;border:0;color:#9aa1ac;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+
+/* ---------- success ---------- */
+.success{display:none;padding:70px 0 40px;text-align:center}
+.success.show{display:block}
+.tick{
+  width:64px;height:64px;border-radius:50%;background:#e9f7ef;color:var(--ok);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+}
+.tick svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.success h2{font-size:24px;font-weight:650;margin:0 0 10px}
+.success p{color:var(--ink2);font-size:14.5px;margin:6px 0}
+.success .box{
+  display:inline-block;text-align:left;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 20px;margin-top:18px;font-size:13.5px;color:var(--ink2);line-height:1.9;
+}
+.success .box b{color:var(--ink);font-weight:600}
+
+/* ---------- modal ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(18,21,27,.42);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;width:100%;max-width:520px;padding:24px;
+  box-shadow:0 24px 60px rgba(12,16,24,.22);max-height:86vh;overflow:auto;
+}
+.modal.wide{max-width:900px}
+.modal h3{font-size:18px;margin:0 0 8px;font-weight:650}
+.modal p{font-size:14px;color:var(--ink2);margin:0 0 14px}
+.miss{background:#fff8ec;border:1px solid #f2e2c6;border-radius:10px;padding:10px 14px;font-size:13px;color:#7a5411;max-height:180px;overflow:auto;line-height:1.8}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+table.rec{width:100%;border-collapse:collapse;font-size:13px}
+table.rec th,table.rec td{border-bottom:1px solid var(--line2);padding:8px 8px;text-align:left;vertical-align:top}
+table.rec th{color:var(--ink3);font-weight:500;font-size:12px;white-space:nowrap}
+table.rec td.detail{font-size:12.5px;color:var(--ink2);line-height:1.7;max-width:420px}
+
+@media (max-width:760px){
+  .site-head{padding:26px 0 0}
+  h1{font-size:23px}
+  .info-grid{grid-template-columns:1fr}
+  .sec{padding:20px 16px 6px;border-radius:14px}
+  .sec-meta{display:none}
+  .sec-head h2{font-size:17px;line-height:26px}
+  .sec-no{width:26px;height:26px;font-size:13px}
+  .fields{flex-direction:column;align-items:stretch}
+  .f-item{justify-content:space-between}
+  select.pos{width:110px}
+  input.mn{width:100%;flex:1}
+  select.pos{width:126px}
+  .opts{grid-template-columns:1fr}
+  .dict-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sticky .inner{padding:8px 14px;gap:8px}
+  .snav{display:none}
+  .btn-submit{width:100%}
+  .word{font-size:17px}
+}
+
+/* ---------- 音频（只播一遍） ---------- */
+.tape{margin:16px 0 8px;border:1px solid #dbe4f6;background:#f7f9ff;border-radius:12px;padding:14px 16px}
+.tape-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tape-hint{font-size:12.5px;color:#7c8492}
+.tape-live{margin-top:10px;font-size:13px;color:#2a3a55;line-height:1.6}
+.tape-row{display:flex;align-items:baseline;gap:10px}
+.tape-left{font-size:12.5px;color:#8a9099}
+.tape-count{color:var(--accent);font-size:15px}
+.tape-bar{height:6px;background:#e2e9f8;border-radius:999px;overflow:hidden;margin-top:8px}
+.tape-bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.tape-btn:disabled{background:#e7ebf3;color:#8b93a0;box-shadow:none;cursor:default;filter:none}
+.f-label{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.f-listen .no{width:30px;height:30px}
+
+@media (max-width:760px){
+  .tape{padding:12px 12px}
+  .tape-hint{display:none}
+  .f-listen{flex-wrap:nowrap}
+  .f-listen .f-label{display:none}
+}
+
+.success-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* ---------- 结果页 ---------- */
+.result{padding:34px 0 70px}
+.res-head{text-align:center}
+.res-score{font-size:56px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.res-score small{font-size:18px;font-weight:500;color:#98a1ad;margin-left:4px}
+.res-meta{color:var(--ink2);font-size:13.5px;margin-top:6px}
+.res-secs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.res-sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-width:104px}
+.res-sec b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.res-sec span{font-size:11.5px;color:var(--ink3)}
+.res-sync{margin-top:16px;font-size:12.5px;color:var(--ink3)}
+.rsec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}
+.rsec-head{display:flex;align-items:center;gap:10px;padding:13px 18px;background:#fbfcfe;border-bottom:1px solid var(--line2)}
+.rsec-head h3{font-size:15.5px;margin:0;font-weight:600}
+.rsec-score{margin-left:auto;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ritem{display:flex;gap:12px;padding:12px 18px;border-top:1px solid var(--line2)}
+.ritem:first-of-type{border-top:0}
+.rno{flex:0 0 auto;width:26px;height:26px;border-radius:7px;background:#f3f5f9;color:#69717d;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.rbody{flex:1;min-width:0}
+.rline{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rword{font-size:15.5px;font-weight:600}
+.rpts{font-size:12px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
+.rfield{display:flex;gap:6px;align-items:baseline;font-size:13.5px;line-height:1.8;flex-wrap:wrap}
+.rfield .lab{flex:0 0 auto;width:34px;color:var(--ink3);font-size:12.5px}
+.rfield .right{color:#0f7b45}
+.rfield .wrong{color:#c0392b;text-decoration:line-through;text-decoration-color:rgba(192,57,43,.35)}
+.rfield .ans{color:#0f7b45;font-size:12.5px;margin-left:4px}
+.rfield .blank,.rfield .quiet{color:#9aa1ac}
+.rfield .mine{color:#22262d}
+.rfield .ans-line,.ans-line{color:#0f7b45}
+.badge{font-size:11.5px;border-radius:999px;padding:1px 8px;line-height:18px;white-space:nowrap}
+.badge.ok{background:#e9f7ef;color:#0f7b45}
+.badge.no{background:#fdecea;color:#c0392b}
+.badge.neutral{background:#eef1f6;color:#6b7280}
+.rdict{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 18px}
+.rdict-cell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fcfcfd}
+.rdict-cell.bad{border-color:#f4d6d2;background:#fffafa}
+.rdict-cell.ok{border-color:#d6eadd;background:#fbfefc}
+.rdc-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.rdc-mine{font-size:14px;color:#22262d;word-break:break-word}
+.rdict-cell.bad .rdc-mine{color:#c0392b;text-decoration:line-through;text-decoration-color:rgba(192,57,43,.35)}
+.rdict-cell.bad .rdc-mine.blank{color:#9aa1ac;text-decoration:none}
+.rdc-key{font-size:13px;color:#0f7b45;margin-top:2px}
+.res-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.res-note{text-align:center;color:var(--ink3);font-size:12.5px;margin-top:14px;line-height:1.8}
+
+@media (max-width:760px){
+  .res-score{font-size:44px}
+  .rdict{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rsec-head,.ritem{padding-left:14px;padding-right:14px}
+}
+
+/* ---------- 真题：笔记填空 / 阅读原文 ---------- */
+.note-instr{font-size:13px;color:#4b525c;margin:12px 0 0;line-height:1.7}
+.note-notice{display:inline-block;font-size:12.5px;color:#8a5a12;background:#fff8ec;border:1px solid #f2e2c6;border-radius:8px;padding:4px 10px;margin-top:10px}
+.notes-title{text-align:center;font-size:18px;font-weight:700;margin:22px 0 8px}
+.notes-table{margin-top:8px;border:1px solid #dfe4ec;border-radius:12px;overflow:hidden}
+.n-row{display:grid;grid-template-columns:255px 1fr;gap:14px;padding:11px 16px;border-top:1px solid #eef1f6;font-size:14px;align-items:start}
+.n-row:first-child{border-top:0}
+.n-row.example{background:#fbfcfe;color:#6b7488}
+.n-label{color:#39404e;line-height:2.2}
+.n-text{line-height:2.2;min-width:0}
+.n-group{font-weight:650;font-size:14.5px;margin:20px 0 6px}
+.n-bullet{position:relative;padding-left:20px;font-size:14px;line-height:2.2}
+.n-bullet::before{content:"";position:absolute;left:6px;top:15px;width:5px;height:5px;border-radius:50%;background:#93a6c6}
+.notes-table .blank{width:150px;height:30px;border:0;border-bottom:1.6px solid #93a6c6;background:transparent;border-radius:6px 6px 0 0;padding:0 6px;font-size:14px;text-align:center;outline:none;transition:all .15s;vertical-align:middle}
+.notes-table .blank:hover{background:#eef4ff}
+.notes-table .blank:focus{border-bottom-color:var(--accent);background:#e9f1ff;box-shadow:0 2px 0 0 var(--accent)}
+.passage{background:#fbfcfe;border:1px solid #dfe4ec;border-radius:12px;padding:16px 18px;margin:14px 0 6px;max-height:620px;overflow:auto}
+.passage h4{margin:0 0 10px;font-size:15px}
+.passage p{margin:0 0 11px;font-size:15px;line-height:1.95;color:#22262d}
+@media (max-width:760px){
+  .n-row{grid-template-columns:1fr;gap:2px}
+  .notes-table .blank{width:120px}
+  .passage{max-height:none}
+}
+
+/* 结果页：原卷批改样式 */
+.rev{display:inline;padding:1px 5px;border-radius:5px;font-size:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rev.ok{background:#e9f7ef;color:#0f7b45;font-weight:600}
+.rev.no{background:#fdecea;color:#c0392b;text-decoration:line-through;text-decoration-color:rgba(192,57,43,.35)}
+.rev-key{display:inline;margin-left:6px;color:#0f7b45;font-style:normal;font-size:12.5px;text-decoration:none;white-space:nowrap}
+.res-actions .btn{height:40px}
+
+/* ---------- 真题：分页 / 分栏 / 高亮 ---------- */
+.note-instr{font-size:16px;font-weight:700;color:#1c2230;margin:12px 0 8px;line-height:1.7}
+.steps{display:flex;gap:8px;justify-content:center;margin:4px 0 18px;flex-wrap:wrap}
+.steps span{font-size:12.5px;color:#7a8290;border:1px solid #dfe4ec;background:#fff;border-radius:999px;padding:5px 14px}
+.steps span.on{background:#1f4fd8;border-color:#1f4fd8;color:#fff;font-weight:600}
+.steps span.done{color:#0f7b45;border-color:#cfe8d9;background:#f3fbf6}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px 0 44px}
+.cta-note{font-size:12.5px;color:#8a9099;text-align:center}
+.timer{font-size:13px;color:#1f4fd8;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.timer.warn{color:#c0392b}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.split .pane{min-width:0}
+.split .passage{max-height:70vh;overflow:auto;margin:0}
+.split .passage p{font-size:15px;line-height:1.95}
+.split .notes-table .blank{width:118px}
+.split .n-bullet{font-size:14.5px;line-height:2.5}
+.split .n-row{padding:9px 12px;grid-template-columns:170px 1fr;gap:10px}
+@media (max-width:900px){.split{grid-template-columns:1fr}.split .passage{max-height:none}}
+/* 截图中的 Display P3 棕色，旧浏览器用 sRGB 近似色。 */
+mark.hl{background:#873800;background:color(display-p3 0.490196 0.239216 0.078431);color:#fff;cursor:pointer;padding:0;border-radius:0}
+mark.hl:focus-visible{outline:2px solid #79641e;outline-offset:1px}
+.hl-btn{position:fixed;z-index:99;border:1px solid #cbd1da;border-radius:7px;background:#fff;color:#202733;
+  font-size:14px;padding:8px 14px;min-height:44px;min-width:68px;cursor:pointer;box-shadow:0 3px 12px rgba(20,30,50,.16);
+  white-space:nowrap;user-select:none;-webkit-user-select:none}
+.hl-btn:hover,.hl-btn:focus-visible{background:#f1f4f8}
+
+/* 真题：宽屏阅读 + 醒目倒计时 + 结果页音频 */
+body.wide .wrap{max-width:1460px}
+body.wide .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+body.wide .split .passage{max-height:calc(100vh - 250px)}
+body.wide .split .pane.right{max-height:calc(100vh - 250px);overflow:auto;padding-right:6px}
+.cdown{position:fixed;top:12px;right:16px;z-index:80;background:#1f4fd8;color:#fff;border-radius:12px;
+  padding:8px 16px;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;
+  box-shadow:0 10px 24px rgba(20,40,90,.28);text-align:center}
+.cdown small{display:block;font-size:10.5px;font-weight:500;opacity:.85;letter-spacing:.05em}
+.cdown.warn{background:#c0392b}
+.res-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 14px;
+  background:#f7f9ff;border:1px solid #dbe4f6;border-radius:12px}
+.res-audio audio{flex:1;min-width:280px;height:38px}
+.res-audio-note{font-size:12.5px;color:#7c8492}
+
+/* 分页模式：脚本就绪前先藏住，避免闪一下整卷 */
+body.paged:not(.ready) #quiz-root,
+body.paged:not(.ready) #result-wrap { visibility: hidden }
+body.paged:not(.ready) .sticky { visibility: hidden }
+
+/* 判断题 */
+.tf-item{border-bottom:1px solid #edf0f5;padding:14px 2px}
+.tf-item:last-child{border-bottom:0}
+.tf-q{display:flex;gap:10px;font-size:15px;line-height:1.75;color:#232936}
+.tf-q .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  border-radius:6px;background:#eef2fb;color:#2b4b8f;font-size:12px;font-weight:700;margin-top:2px}
+.tf-q span:last-child{flex:1}
+.tf-opts{display:flex;gap:8px;margin:10px 0 0 32px;flex-wrap:wrap}
+.tf-opt{border:1px solid #dde3ee;background:#fff;border-radius:9px;padding:7px 16px;font-size:13px;
+  color:#3b4150;cursor:pointer;font-weight:600;letter-spacing:.02em;transition:.15s}
+.tf-opt:hover{border-color:#b9c8e8}
+.tf-opt.on{background:#1f4fd8;border-color:#1f4fd8;color:#fff}
+.tf-mark{margin:8px 0 0 32px;font-size:13px}
+.tf-mark.ok{color:#0f7b45}
+.tf-mark.bad{color:#b23a2c}
+
+/* 听力填空：每空前面的题号 */
+.qno{display:inline-block;min-width:15px;margin-right:3px;font-size:11.5px;font-weight:800;
+  color:#1f4fd8;font-variant-numeric:tabular-nums;vertical-align:1px}
+
+/* 加题号后略微收窄横线，避免换行 */
+.notes-table .blank{width:126px}
+.n-bullet .blank{width:120px}
+
+
+/* 听力笔记行首题号 */
+.n-bullet .qno{display:inline;margin-right:2px;font-size:12px;color:#1f4fd8;font-weight:800}
+
+/* 超时提示条 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);z-index:120;
+  background:#232a36;color:#fff;font-size:13.5px;padding:11px 18px;border-radius:11px;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 必填项未填的红框 */
+input.err,select.err,textarea.err{border-color:#d64545 !important;box-shadow:0 0 0 3px rgba(214,69,69,.13) !important}
+/* 窄屏：右上角倒计时并入顶栏，避免遮挡 */
+@media (max-width:600px){.cdown{display:none !important}}
+
+/* 选择题 / 人物配对 */
+.mcq-box{background:#f7f9ff;border:1px solid #dbe4f6;border-radius:10px;padding:12px 14px;margin:10px 0 4px;
+  font-size:13.5px;line-height:2;color:#2c3340}
+.mcq-opts{display:flex;flex-direction:column;gap:7px;margin:10px 0 0 32px}
+.mcq-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #dde3ee;
+  border-radius:9px;padding:8px 12px;font-size:14px;color:#2c3340;cursor:pointer;line-height:1.5}
+.mcq-opt b{flex:none;width:18px;height:18px;border-radius:5px;background:#eef2fb;color:#2b4b8f;
+  font-size:11px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.mcq-opt:hover{border-color:#b9c8e8}
+.mcq-opt.on{background:#1f4fd8;border-color:#1f4fd8;color:#fff}
+.mcq-opt.on b{background:rgba(255,255,255,.22);color:#fff}
+.mcq-opt.key{border-color:#1f7a45;background:#eefaf2}
+.mcq-opt.key b{background:#d8f0e2;color:#0f7b45}
+
+/* 混排阅读：填句子空 + 人名匹配表 */
+.fill-row{display:flex;gap:10px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid #edf0f5;font-size:14.5px;line-height:1.9}
+.fill-row .no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:6px;background:#eef2fb;color:#2b4b8f;font-size:12px;font-weight:700;margin-top:3px}
+.blank.inline{width:130px;height:28px;display:inline-block;vertical-align:middle;margin:0 2px}
+.match-table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:13.5px;table-layout:fixed}
+.match-table th,.match-table td{border:1px solid #e3e8f0;padding:8px 6px;vertical-align:middle}
+.match-table th{background:#f6f8fc;font-weight:700;color:#3b4354;text-align:center;font-size:13px}
+.match-table th:not(.mh){width:58px}
+.match-table th.mh{background:#fff;border:0;border-bottom:1px solid #e3e8f0;width:auto}
+.match-table td.mq{line-height:1.75;color:#232936;width:auto}
+.match-table td.mq .no{display:inline-block;min-width:20px;font-weight:800;color:#1f4fd8;margin-right:6px}
+.match-table td.mc{text-align:center;width:58px;cursor:pointer}
+.match-table td.mc.on{background:#e8f0ff}
+.match-table td.mc.key{background:#eefaf2}
+.match-table td.mc.bad{background:#fdecea}
+.radio{width:17px;height:17px;border-radius:50%;border:1.6px solid #b9c4d6;background:#fff;cursor:pointer;padding:0}
+.radio.on{border-color:#1f4fd8;border-width:5px}
+.match-table td.mc.key .radio{border-color:#1f7a45}
+.match-table td.mc.bad .radio{border-color:#c0392b}
+.match-table .mq .tf-mark{margin-top:4px;font-size:12.5px}
+.match-legend{margin:6px 0 4px;font-size:12.5px;color:#5c6472}
+.match-legend b{color:#1f4fd8;margin-right:2px}
+
+/* 阅读图 + 人名框 + 可拖拽分栏 */
+.diag-img{margin:10px 0 6px;text-align:center}
+.diag-img img{max-width:100%;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.people-box{border:1px solid #d7dfec;border-radius:10px;padding:12px 16px;margin:12px 0 6px;background:#fbfcfe}
+.people-title{font-size:14px;font-weight:700;color:#232936;margin-bottom:8px}
+.people-row{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:2.05;color:#2c3340}
+.people-row b{flex:none;width:20px;height:20px;border-radius:5px;background:#eef2fb;color:#2b4b8f;font-size:11.5px;
+  display:inline-flex;align-items:center;justify-content:center}
+.split.resizable{display:flex;align-items:flex-start;gap:0}
+.split.resizable>.passage{flex:0 0 55%;max-height:calc(100vh - 250px);overflow:auto;margin:0}
+.split.resizable>.pane.right{flex:1 1 auto;max-height:calc(100vh - 250px);overflow:auto;padding:0 2px 0 16px}
+.gutter{flex:0 0 12px;align-self:stretch;cursor:col-resize;position:relative}
+.gutter::after{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:#e1e6ef}
+.gutter:hover::after,.split.resizable.dragging .gutter::after{background:#b9c8e8}
+.split.resizable.dragging{user-select:none}
+@media (max-width:900px){
+  .split.resizable{display:block}
+  .split.resizable>.passage,.split.resizable>.pane.right{max-height:none;padding:0}
+  .gutter{display:none}
+}
+
+/* 流程图填空 */
+.flow{margin:8px 0 4px}
+.flow-box{display:flex;gap:10px;align-items:flex-start;border:1px solid #d7deea;border-radius:9px;
+  padding:11px 14px;background:#fff;font-size:14px;line-height:1.8;color:#232936}
+.flow-box .no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  border-radius:6px;background:#eef2fb;color:#2b4b8f;font-size:12px;font-weight:700;margin-top:3px}
+.flow-box>div:last-child{flex:1}
+.flow-arrow{text-align:center;color:#8c97aa;font-size:17px;line-height:1.35;margin:2px 0}
+.flow-box .tf-mark{margin:6px 0 0}
+
+/* 试音和正式录音分开操作，窄屏也保留只播一次的提醒。 */
+.sound-check:not([hidden]){display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+  padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #dbe4f6}
+.sound-status,.tape-hint{display:block;flex:1 1 210px;font-size:13px;color:#44536d}
+.sound-check .btn{color:var(--accent);border-color:#a7bdea}
+.sound-check .btn:disabled{opacity:.62}
+.tape .btn{min-width:152px;min-height:44px}
+.tape-live:empty{display:none}
+.sticky{background:var(--bg)}
+.sticky .inner{justify-content:space-between;flex-wrap:wrap}
+.timer:empty{display:none}
+.btn,.hl-btn{touch-action:manipulation}
+.btn{min-height:44px}
+input[type=text],.notes-table input.blank,.flow input.blank{font-size:16px;scroll-margin-block:80px}
+.notes-table input.blank,.flow input.blank{height:42px;width:184px;max-width:100%}
+.flow input.blank{max-width:calc(100% - 4px)}
+.flow input.blank:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.n-text,.tf-mark,.res-meta,.flow-box,.passage,.rev-key{overflow-wrap:anywhere;white-space:normal}
+.rsec-score{white-space:nowrap}
+.res-audio audio{width:100%;max-width:100%;min-width:0;flex:1 1 280px}
+.rsec>.split,.rsec>.note-instr{margin:14px}
+.rsec>.notes-table{border:none;border-radius:0}
+.gutter{touch-action:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sticky{top:env(safe-area-inset-top)}
+.modal-foot{flex-wrap:wrap}
+.modal-foot .btn,.cta .btn{max-width:100%;white-space:normal;height:auto;padding:11px 16px}
+.cta .btn{min-height:50px;padding-inline:32px}
+.toast{width:max-content;bottom:calc(22px + env(safe-area-inset-bottom))}
+@media(max-width:1150px),(pointer:coarse){
+  .cdown{display:none!important}
+  .gutter{flex-basis:24px}
+  .gutter::after{left:11px}
+}
+@media(min-width:761px) and (min-height:521px){
+  body.wide .split.resizable{display:flex;gap:0}
+  body.wide .split.resizable>.passage,body.wide .split.resizable>.pane.right{
+    max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);overflow:auto;min-width:0}
+  body.wide .split.resizable>.passage{padding:14px;flex-basis:51%}
+  body.wide .split.resizable>.pane.right{padding:0 4px}
+  .split.resizable .gutter{display:block}
+}
+@media(max-width:760px),(max-height:520px){
+  body.wide .split.resizable{display:block}
+  body.wide .split.resizable>.passage,body.wide .split.resizable>.pane.right{
+    max-height:none;overflow:visible;padding:0}
+  body.wide .split.resizable>.passage{padding:14px;margin-bottom:14px}
+  .split.resizable .gutter{display:none}
+  .cdown{display:none!important}
+  .wrap{padding-inline:12px}
+  .info-card,.sec{padding:16px 13px}
+  .sticky{margin-bottom:12px}
+  .sticky .inner{padding:10px 12px;gap:4px 8px}
+  .steps{gap:5px;margin-bottom:12px}
+  .steps span{font-size:12px;padding:4px 8px}
+  .steps span.on{font-weight:650}
+  .n-row{grid-template-columns:minmax(0,1fr);padding:9px 12px;gap:0}
+  .n-label,.n-text{line-height:1.7}
+  .n-label:empty{display:none}
+  .notes-table input.blank{max-width:calc(100% - 54px)}
+  .rsec-head{gap:7px;padding:12px}
+  .flow-box{padding:10px;gap:8px}
+  .flow .tf-mark{margin-left:0}
+  .mask{padding:12px}
+  .modal{padding:18px;max-height:88dvh}
+  .modal-foot{gap:8px;margin-top:14px}
+  .modal-foot .btn{flex:1 1 auto}
+  .modal-foot .btn{padding-inline:10px}
+}
+@media(max-width:535px){
+  .tape .btn{width:100%}
+  .tape-main,.sound-check:not([hidden]){gap:6px}
+  .sound-status,.tape-hint{flex-basis:100%}
+  .cta .btn{padding-inline:12px}
+  .ime-alert{padding:12px}
+  .ime-alert-title{font-size:15px}
+  .site-head{padding-top:18px}
+  .chips{gap:5px;margin-top:10px}
+  .chip{padding:4px 8px}
+}
+
+.read-jump{display:none}
+@media(max-width:760px),(max-height:520px){
+  body.wide .read-jump{display:flex;gap:10px;flex:1 0 100%}
+  .read-jump button{flex:1;border:1px solid #cbd8f5;background:white;color:var(--accent);font-size:14px;border-radius:9px;min-height:40px}
+  .split .pane.right,.split .passage{scroll-margin-top:calc(104px + env(safe-area-inset-top))}
+  .flow input.blank{scroll-margin-top:120px}
+}
+
+/* 微信内只显示开考指引，已开考的旧答卷仍可在原浏览器完成。 */
+.wx-guide{max-width:520px;margin:clamp(20px,9vh,90px) auto;padding:0 16px}
+.wx-guide .brand{margin:0 0 14px 2px;color:var(--ink2)}
+.wx-card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,5vw,30px)}
+.wx-icon{display:block;color:var(--accent);background:var(--accent-soft);padding:11px;border-radius:13px}
+.wx-card h1{font-size:clamp(20px,5.2vw,24px);margin:16px 0 10px;line-height:1.45}
+.wx-guide p{margin:0 0 16px;line-height:1.75;color:var(--ink2)}
+.wx-steps{padding:13px 14px 13px 36px;margin:16px 0 20px;border-radius:10px;background:#f4f7ff}
+.wx-steps li+li{margin-top:8px}
+.wx-steps li::marker{color:var(--accent);font-weight:650}
+.wx-guide .btn{width:100%;height:48px;font-size:16px}
+.wx-guide #wx-feedback{margin:10px 0 0;font-size:14px}
+.wx-guide #wx-feedback:empty{display:none}
+.wx-guide textarea{margin-top:10px;resize:none;overflow-wrap:anywhere}
+#sync-progress{font-size:12px;color:#186945}
+#sync-progress.issue,#start-message{color:#a03523;font-weight:600}
+#start-message{margin:0 0 8px;padding:10px;background:#fff2ee;border-radius:10px}
+#sections.locked{pointer-events:none;opacity:.8}
+#cta-btn:disabled{background:#7182a5;cursor:wait}
+@media(max-width:520px){.sticky .inner{gap:4px 6px}.timer,.progress,#sync-progress{font-size:12px}}
+.preflight{padding:14px 16px;margin:16px 0 0}
+.preflight p{margin:0;font-size:14px;color:#263f70;font-weight:600}
+.sound-status.complete{color:#14643b}
+.sound-status.failed{color:#a03523}
+#cta-btn:disabled{cursor:not-allowed;background:#dbe2ee;color:#526179;box-shadow:none}
+.info-card .ime-alert{margin:12px 0 0;padding:10px 12px;border:1px solid #edb8ae}
+.ime-alert summary{cursor:pointer;font-size:14px;color:#90261b;font-weight:600}
+.ime-alert[open] summary{margin-bottom:6px}
+.info-card .cta{margin:16px 0 0}
+.info-card .cta-note{color:#53627a}
+.info-card .cta-note:empty{display:none}
+@media(min-width:360px) and (max-width:600px){
+  .info-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+  .info-grid input{padding-inline:9px;min-width:0}
+}
+@media(max-width:535px){
+  .preflight .sound-check:not([hidden]){padding-bottom:8px;margin-bottom:8px}
+  .info-card .preflight p{font-size:13px}
+}
+.info-card .ttl #intro{color:#546074!important}
+@media(max-width:535px){.preflight{padding:12px}.preflight .sound-check{gap:10px}}
+.steps[hidden],.sticky[hidden]{display:none}
+#audio-load{margin:0 0 12px;color:#264e9e;font-size:14px}
+.audio-caption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+#audio-label{overflow-wrap:anywhere}
+#audio-percent{font-variant-numeric:tabular-nums}
+#audio-progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:8px;border:0;border-radius:6px;overflow:hidden;background:#dfe6f5;color:inherit;margin-top:7px}
+#audio-progress::-webkit-progress-bar{background:#dfe6f5}
+#audio-progress::-webkit-progress-value{background:currentColor;border-radius:6px}
+#audio-progress::-moz-progress-bar{background:currentColor;border-radius:6px}
+#audio-load[data-stage=ready]{color:#14643b}
+#audio-load[data-stage=error]{color:#a03523}
+#audio-load [hidden]{display:none}
+#audio-pick,#audio-retry{margin-top:10px;max-width:100%}
+#audio-pick{width:100%;font-size:14px}
+</style>
+</head>
+<body class="paged">
+
+<main id="wx-guide" class="wx-guide" hidden>
+  <div class="brand" id="wx-title"></div>
+  <section class="wx-card">
+    <svg class="wx-icon" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><path d="M16.7 7.3 13.6 13.6 7.3 16.7 10.4 10.4Z" stroke-linejoin="round"/>
+    </svg>
+    <h1>请用系统浏览器打开试卷</h1>
+    <p>微信内不能开始测试。请在系统浏览器中填写姓名和班级号，开始或继续测试。</p>
+    <ol class="wx-steps">
+      <li id="wx-open"></li>
+      <li id="wx-next"></li>
+    </ol>
+    <button type="button" class="btn" id="wx-copy" hidden>复制试卷链接</button>
+    <p id="wx-feedback" role="status"></p>
+    <textarea id="wx-url" rows="3" readonly hidden aria-label="试卷链接"></textarea>
+  </section>
+</main>
+
+<main class="wx-guide" id="session-end" hidden>
+  <section class="wx-card"><h1>本页已停止答题</h1><p id="session-end-text"></p>
+    <button class="btn" id="back-login">返回填写信息</button></section>
+</main>
+<div id="quiz-root">
+  <div class="wrap">
+    <header class="site-head">
+      <div class="brand" id="h-brand"></div>
+      <h1 id="h-title"></h1>
+      <div class="sub" id="h-sub"></div>
+      <div class="chips" id="chips"></div>
+    </header>
+
+    <section class="info-card">
+      <div class="ttl"><span id="intro" style="color:#9aa1ac"></span></div>
+      <div class="info-grid">
+        <div class="field">
+          <label for="in-name">姓名<i>*</i></label>
+          <input type="text" id="in-name" maxlength="48" placeholder="请输入真实姓名" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-cls">班级号<i>*</i></label>
+          <input type="text" id="in-cls" maxlength="24" placeholder="如：308" autocomplete="off">
+        </div>
+      </div>
+      <div class="tape preflight">
+        <div class="sound-check">
+          <button type="button" class="btn ghost" data-sound aria-describedby="sound-status">音频播放测试</button>
+          <span id="sound-status" class="sound-status" role="status">开考前请先试音，确认能听到两声提示音。</span>
+        </div>
+        <div id="audio-load" data-stage="loading">
+          <div class="audio-caption">
+            <span id="audio-label" role="status">正在加载听力录音</span>
+            <strong id="audio-percent" aria-hidden="true">0%</strong>
+          </div>
+          <progress id="audio-progress" max="100" value="0" aria-label="听力录音加载进度"></progress>
+          <button type="button" class="btn ghost" id="audio-retry" hidden>重新加载录音</button>
+          <input type="file" id="audio-pick" accept=".m4a,audio/mp4" aria-label="选择本地听力录音" hidden>
+        </div>
+        <p>开始测试后自动播放听力，录音只播一遍。</p>
+      </div>
+      <details class="ime-alert" id="ime-alert" style="display:none">
+        <summary>答题请用英文键盘，点此查看切换方法</summary>
+        <div class="ime-alert-body">
+          听力和阅读填空请逐字母输入，禁止联想纠错和粘贴。
+          <ul>
+            <li><b>Windows 电脑</b>：按 <code>Shift</code> 或 <code>Win + 空格</code> 切换至「英 / ENG」</li>
+            <li><b>Mac 电脑</b>：按 <code>中/英</code> 键或 <code>Control + 空格</code> 切换至「ABC」</li>
+            <li><b>手机 / iPad</b>：切换至系统英文键盘，请逐字母拼写，切勿点击候选栏联想词</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div class="sticky">
+    <div class="inner">
+      <nav class="snav" id="snav"></nav>
+      <div class="progress" id="prog"></div>
+      <span id="sync-progress" hidden></span>
+      <button class="btn" id="btn-submit">提交答卷</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="sections"></div>
+
+    <div class="submit-block">
+      <button class="btn btn-submit" id="btn-top">检查并提交</button>
+      <div class="submit-note">提交后不能再修改，答案会记录你的提交时间。</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="foot">
+      本页为学为贵内部测试页 · 题目与答案归授课老师所有
+    </div>
+  </div>
+</div>
+
+<div id="result-wrap" style="display:none">
+  <div class="wrap"><div class="result" id="result"></div></div>
+</div>
+
+<div class="mask" id="mask-ask">
+  <div class="modal">
+    <h3 id="ask-title">确认提交答卷？</h3>
+    <p id="ask-desc"></p>
+    <div class="miss" id="miss-box" style="display:none"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="ask-cancel">回去检查</button>
+      <button class="btn" id="ask-ok">确认提交</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+window.__QUIZ__ = {"meta":{"brand":"学为贵","course":"V20-30 12.15-1.08雅思基础段","subtitle":"","title":"第一周周末测试(323)","minutes":25,"quizId":"basic-w1-20261220-140220-pilot1","intro":"每题 1 分，满分 15 分，交卷后显示成绩。","文件名":"basic-weekend1.html","paged":true,"readingMinutes":10,"build":"续答试点 2","submitUrl":"","endpoint":"https://xwg-quiz-d2ghdcuoj8f5256c0-1530548615.ap-shanghai.app.tcloudbase.com/attempt"},"sections":[{"id":"listen1","no":"一","title":"Listening · 听力笔记填空","desc":"","type":"notes","points":1,"score":"每题 1 分","gap":0,"items":[{"no":1},{"no":2},{"no":3},{"no":4},{"no":5},{"no":6},{"no":7},{"no":8},{"no":9},{"no":10}],"instruction":"Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.","heading":"Wildlife Conservation Society — Application for membership","rows":[{"label":"Example caller's name:","text":"Michael Jones","example":true},{"label":"Heard of WCS from:","text":"{1}"},{"label":"Address:","text":"21 Beel Street, Leeds"},{"label":"Postcode:","text":"{2}"},{"label":"Phone number:","text":"01173 58642"},{"label":"Email address:","text":"mj@{3}"},{"label":"Length of membership:","text":"{4} Years"},{"label":"Type of membership:","text":"{5}"},{"label":"Fee:","text":"£{6}"},{"label":"Payment details:","text":"direct debit"},{"label":"Name of bank:","text":"{7}"},{"label":"Account name:","text":"Michael Jones"},{"label":"Account number:","text":"01059612"},{"label":"Date of first payment:","text":"{8}"},{"label":"Reference number:","text":"{9}"},{"label":"Other requests:","text":"− extra information pack"},{"label":"","text":"− {10}"}],"audio":"audio/test1-section1.m4a","page":1,"limit":{"type":"audio","check":2}},{"id":"read1","no":"二","title":"Reading · 流程图填空","desc":"The Rufous Hare-Wallaby · Questions 1–5","type":"mixed","points":1,"score":"每题 1 分","gap":0,"items":[{"no":1,"kind":"fill"},{"no":2,"kind":"fill"},{"no":3,"kind":"fill"},{"no":4,"kind":"fill"},{"no":5,"kind":"fill"}],"passage":{"title":"The Rufous Hare-Wallaby","paragraphs":["The Rufous Hare-Wallaby is a species of Australian kangaroo, usually known by its Aboriginal name, 'mala'. At one time, there may have been as many as ten million of these little animals across the arid and semi-arid landscape of Australia, but their populations, like those of so many other small endemic species, were devastated when cats and foxes were introduced – indeed, during the 1950s it was thought that the mala was extinct. But in 1964, a small colony was found 450 miles northwest of Alice Springs in the Tanami Desert. And 12 years later, a second small colony was found nearby. Very extensive surveys were made throughout historical mala range – but no other traces were found.","Throughout the 1970s and 1980s, scientists from the Parks and Wildlife Commission of the Northern Territory monitored these two populations. At first it seemed that they were holding their own. Then in late 1987, every one of the individuals of the second and smaller of the wild colonies was killed. From examination of the tracks in the sand, it seemed that just one single fox had been responsible. And then, in October 1991, a wild-fire destroyed the entire area occupied by the remaining colony. Thus the mala was finally pronounced extinct in the wild.","Fortunately, ten years earlier, seven individuals had been captured, and had become the founders of a captive breeding programme at the Arid Zone Research Institute in Alice Springs; and that group had thrived. Part of this success is due to the fact that the female can breed when she is just five months old and can produce up to three young a year. Like other kangaroo species, the mother carries her young – known as a joey – in her pouch for about 15 weeks, and she can have more than one joey at the same time.","In the early 1980s, there were enough mala in the captive population to make it feasible to start a reintroduction programme. But first it was necessary to discuss this with the leaders of the Yapa people. Traditionally, the mala had been an important animal in their culture, with strong medicinal powers for old people. It had also been an important food source, and there were concerns that any mala returned to the wild would be killed for the pot. And so, in 1980, a group of key Yapa men was invited to visit the proposed reintroduction area. The skills and knowledge of the Yapa would play a significant and enduring role in this and all other mala projects.","With the help of the local Yapa, an electric fence was erected around 250 acres of suitable habitat, about 300 miles northwest of Alice Springs so that the mala could adapt while protected from predators. By 1992, there were about 150 mala in their enclosure, which became known as the Mala Paddock. However, all attempts to reintroduce mala from the paddocks into the unfenced wild were unsuccessful, so in the end the reintroduction programme was abandoned. The team now faced a situation where mala could be bred, but not released into the wild again.","Thus, in 1993, a Mala Recovery Team was established to boost mala numbers, and goals for a new programme were set: the team concentrated on finding suitable predator-free or predator-controlled conservation sites within the mala's known range. Finally, in March 1999, twelve adult females, eight adult males, and eight joeys were transferred from the Mala Paddock to Dryandra Woodland in Western Australia. Then, a few months later, a second group was transferred to Trimouille, an island off the coast of western Australia. First, it had been necessary to rid the island of rats and cats – a task that had taken two years of hard work.","Six weeks after their release into this conservation site, a team returned to the island to find out how things were going. Each of the malas had been fitted with a radio collar that transmits for about 14 months, after which it falls off. The team was able to locate 29 out of the 30 transmitters – only one came from the collar of a mala that had died of unknown causes. So far the recovery programme had gone even better than expected.","Today, there are many signs suggesting that the mala population on the island is continuing to do well."]},"page":2,"limit":{"type":"minutes","value":10},"parts":[{"kind":"fill","instruction":"Questions 1–5: Complete the flow chart below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.","options":[],"items":[{"no":1,"text":"Distant past: total population of up to ______ in desert and semi-desert regions."},{"no":2,"text":"Populations of malas were destroyed by ______."},{"no":3,"text":"1964/1976: two surviving colonies were discovered. Scientists ______ the colonies."},{"no":4,"text":"1987: one of the colonies was completely destroyed. 1991: the other colony was destroyed by ______."},{"no":5,"text":"The wild mala was declared ______."}],"flow":true}]}]};
+window.__AUDIO__ = {};
+window.__AUDIOS__ = [];
+(function () {
+  "use strict";
+
+  var QUIZ = window.__QUIZ__;
+  var AUDIO_MAP = window.__AUDIO__ || {};
+  var AUDIO_POOL = window.__AUDIOS__ || [];
+
+  function audioOf(k) {
+    var v = AUDIO_MAP[k];
+    if (typeof v === "number") return AUDIO_POOL[v] || "";
+    return v || "";
+  }
+  var META = QUIZ.meta;
+  var STORE = "quiz:" + META.quizId + ":mobile-v1";
+  var KEY = {};
+  var TOTAL = 0;
+  QUIZ.sections.forEach(function (s) { TOTAL += s.items.length; });
+
+  /* ---------------- state ---------------- */
+  function blank() {
+    return {
+      info: { name: "", cls: "" },
+      answers: {},
+      audio: {}, offsets: {},
+      startedAt: Date.now(),
+      submitted: false,
+      submittedAt: null,
+      synced: null
+    };
+  }
+  // 单页复用这份试卷的作答组件，交卷前不向浏览器发送答案键。
+  var state = blank(), saveTimer = null, storageWarned = false;
+  var session = null, pending = null, busy = false, stopped = false, retryAt = 0;
+  var seq = 0, acknowledged = "", savedAt = 0, timerAnchor = 0;
+  var changeAt = 0, heartbeat = null, opening = false, draft = null;
+  function serverNow() { return timerAnchor ? timerAnchor + performance.now() : Date.now(); }
+  function uuid() {
+    var a = crypto.getRandomValues(new Uint8Array(16));
+    a[6]=(a[6]&15)|64; a[8]=(a[8]&63)|128;
+    return Array.from(a,function(x,i){return ([4,6,8,10].includes(i)?"-":"")+("0"+x.toString(16)).slice(-2);}).join("");
+  }
+  function statusCloud(text, issue) {
+    var el=byId("sync-progress");
+    el.textContent=text; el.hidden=!text;
+    el.classList.toggle("issue",!!issue);
+  }
+  function message(text) {
+    var el=byId("start-message");
+    el.textContent=text; el.hidden=!text;
+    if(text) el.scrollIntoView({block:"nearest"});
+  }
+  function snapshot() {
+    var answers={};
+    var sec=stepSec(state.step);
+    sec.items.forEach(function(it){
+      var k=keyOf(sec,it); answers[k]={text:(state.answers[k]||{}).text||""};
+    });
+    return {step:state.step,answers:answers,hl:(state.hl||{})[sec.id]||[],
+      pos:Math.floor((state.offsets.listen1||0)*1000),ended:!!state.audioEnded.listen1};
+  }
+  function remember() {
+    if(!session || stopped) return;
+    try {
+      sessionStorage.setItem(STORE,JSON.stringify({session:session,soundPassed:soundPassed,seq:seq,dirty:!state.submitted &&
+        JSON.stringify(snapshot())!==acknowledged,local:state.submitted?null:snapshot()}));
+    } catch(e) {
+      if(!storageWarned) toast("本机无法缓存，请保持联网，等待显示已保存后再离开。");
+      storageWarned=true;
+    }
+  }
+  function saveNow() {
+    clearTimeout(saveTimer);saveTimer=null;
+    if(!session || stopped || state.submitted || state.step<2) return;
+    remember();
+    if(JSON.stringify(snapshot())!==acknowledged){
+      if(!changeAt) changeAt=performance.now();
+      if(!retryAt) statusCloud("正在保存…");
+    }
+  }
+  function save() {
+    if(!saveTimer)saveTimer=setTimeout(saveNow,120);
+  }
+  function setLocked(yes) {
+    byId("sections").inert=yes;
+    byId("cta-btn").disabled=yes;
+    byId("sections").classList.toggle("locked",yes);
+    byId("sections").querySelectorAll("input").forEach(function(n){n.readOnly=yes;});
+  }
+  function endSession(text) {
+    stopped=true;
+    clearInterval(heartbeat); clearInterval(pagedTimer); clearTimeout(saveTimer);
+    try { sessionStorage.removeItem(STORE); }catch(e){}
+    stopAllAudio(); hideHighlightMenu(); closeMask("mask-ask"); askAction=null;
+    byId("quiz-root").hidden=true; byId("session-end").hidden=false;
+    byId("session-end-text").textContent=text;
+    byId("cdown").style.display="none";
+    window.scrollTo(0,0);
+  }
+  async function requestCloud(body, keep) {
+    var controller=new AbortController();
+    var timer=setTimeout(function(){controller.abort();},12500);
+    try {
+      var response=await fetch(META.endpoint,{method:"POST",cache:"no-store",credentials:"omit",
+        headers:{"Content-Type":"application/json"},signal:controller.signal,keepalive:!!keep,
+        body:JSON.stringify(Object.assign({quiz:META.quizId},body))});
+      var r=await response.json();
+      if(!response.ok || !["ok","closed","lost","confirm"].includes(r.code))throw Error("cloud");
+      if(r.code==="ok" && (!r.id || !r.now || ![2,3].includes(r.step)))throw Error("response");
+      return r;
+    } finally {clearTimeout(timer);}
+  }
+  function restore(r, local) {
+    timerAnchor=r.now-performance.now(); seq=r.seq;
+    state=blank();
+    state.info={name:session.name,cls:session.cls}; state.startedAt=r.started;
+    state.step=r.step;state.stepDeadline=r.deadline;state.deadlineStep=r.step;
+    state.answers=r.answers;state.hl=r.hl;state.audioEnded={};
+    if(r.ended){
+      state.audio.listen1="done";state.audioEnded.listen1=r.ended;
+    } else if(r.pos>0){
+      state.audio.listen1="paused";state.offsets.listen1=r.pos/1000;
+    }
+    retryAt=0;pending=null;changeAt=0;savedAt=performance.now();
+    closeMask("mask-ask");askAction=null;
+    if(r.finished) {
+      state.submitted=true;state.submittedAt=r.finished;state.synced=true;state.score=r.score;
+      KEY=r.key;clearInterval(heartbeat);stopAllAudio();
+      remember();renderResult();
+      byId("res-sync").textContent=(r.reason==="timeout"?"时间到，已按云端最后保存的答案交卷。":"已交卷。")+"成绩已同步给老师。";
+      return;
+    }
+    acknowledged=JSON.stringify(snapshot());
+    if(local && local.dirty && local.local && local.local.step===state.step && local.seq>=r.seq) {
+      var cache=local.local;
+      seq=Math.max(seq,local.seq);
+      Object.assign(state.answers,cache.answers);
+      state.hl[stepSec(state.step).id]=cache.hl;
+      if(state.step===2 && !r.ended) {
+        if(cache.ended)markAudioEnded("listen1");
+        else if(cache.pos>r.pos)state.offsets.listen1=cache.pos/1000;
+      }
+    }
+    renderSections();updateProgress();showStep(state.step);setLocked(false);
+    byId("in-name").disabled=byId("in-cls").disabled=true;
+    statusCloud(changeAt?"正在补传…":"已保存");
+    if(!heartbeat)heartbeat=setInterval(pump,300);
+    if(state.step===2 && !state.audioEnded.listen1 && !pending) playRecording("listen1");
+  }
+  async function enter(claim, previous, resuming) {
+    if(opening||stopped||session||tonePlayer)return;
+    if(!soundPassed || (!recordingURL && !resuming)){updateStart();return;}
+    if(inWeChat()){showBrowserGuide();return;}
+    var name=byId("in-name").value.normalize("NFKC").replace(/[\s\u200b-\u200f\ufeff]/g,"");
+    var cls=byId("in-cls").value.normalize("NFKC").replace(/[\s\u200b-\u200f\ufeff]/g,"");
+    if(!name||!cls||/[<>&"'\x00-\x1f]/.test(name+cls)){message("请检查姓名和班级号，不能使用特殊符号。");return;}
+    var old=draft && draft.session.name===name && draft.session.cls===cls ? draft:null;
+    var account=previous || {name:name,cls:cls,token:old?old.session.token:uuid()};
+    opening=true;message("");updateStart();
+    byId("in-name").disabled=byId("in-cls").disabled=true;
+    try {
+      var r=await requestCloud(Object.assign({},account,claim?{op:"claim",id:claim.id,epoch:claim.epoch}:{op:resuming?"check":"open"}));
+      if(r.code==="closed"){message("这份答卷已经提交，不能重复开考。如有疑问请联系老师。");return;}
+      if(r.code==="lost"){
+        draft=null;
+        try{sessionStorage.removeItem(STORE);}catch(e){}
+        soundPassed=false;
+        byId("sound-status").textContent="重新开考前请先完成试音。";
+        message("答卷状态已更新。请重新核对姓名、班级号并完成试音。");
+        return;
+      }
+      if(r.code==="confirm") {
+        openAsk({title:"要在这里继续答题吗？",desc:account.name+"（"+account.cls+" 班）已有答题记录。确认后旧页面将停止答题，只恢复已保存到云端的进度，剩余时间不会重置。",
+          okText:"确认续答",cancelText:"取消",onOk:function(){enter(r,account);}});
+        return;
+      }
+      if(!recordingURL && r.step===2 && !r.ended && !r.finished) {
+        // 刷新中的听力答卷等录音就绪后再查一次，避免用下载前的旧进度。
+        resumeAfterLoad=true;
+        return;
+      }
+      session=account;restore(r,claim?null:old);
+    } catch(e){
+      if(session) {endSession("打开答卷失败，请重新进入试卷。");return;}
+      message("暂时无法连接考试服务。请检查网络后重试，若仍无法进入请联系老师。");
+    } finally {
+      opening=false;
+      if(!session){
+        byId("in-name").disabled=byId("in-cls").disabled=false;
+        if(resuming && !recordingURL) {
+          byId("sound-status").textContent=soundPassed?"已完成试音，可再次试音。":"请先试音，确认能听到两声提示音。";
+          loadRecording();
+        }
+        updateStart();
+      }
+    }
+  }
+  function pack(op) {
+    var data=Object.assign({},session,{op:op});
+    if(op!=="check")Object.assign(data,snapshot(),{seq:++seq});
+    return data;
+  }
+  function expired() {return state.stepDeadline && serverNow()>=state.stepDeadline;}
+  function changeStep(op) {
+    if(!session||stopped||state.submitted||pending)return;
+    closeMask("mask-ask");askAction=null;hideHighlightMenu();
+    pending=op;setLocked(true);
+    if(clipPlayer && op==="read")stopAllAudio();
+    statusCloud(op==="submit"?"交卷中…":"正在确认进度…");
+    retryAt=0;saveNow();pump();
+  }
+  async function pump() {
+    if(!session||stopped||state.submitted||busy||performance.now()<retryAt)return;
+    var current=JSON.stringify(snapshot()),dirty=current!==acknowledged;
+    var elapsed=performance.now()-savedAt;
+    var op=pending;
+    if(!op) {
+      if(expired()){changeStep("check");return;}
+      var wait=clipPlayer?2400:500;
+      if(dirty && (elapsed>wait || state.audioEnded.listen1 && state.step===2 && !JSON.parse(acknowledged).ended))op="save";
+      else if(!dirty && elapsed>5500)op="check";
+      else return;
+    }
+    busy=true;
+    var body=pack(op);
+    remember();
+    try {
+      var r=await requestCloud(body);
+      if(stopped)return;
+      if(r.code!=="ok"){
+        endSession(r.code==="closed"?"这份答卷已经提交，不能重复开考。":"这份答卷已在其他页面接手或已由老师重置。本页已停止答题。");
+        return;
+      }
+      retryAt=0;savedAt=performance.now();
+      timerAnchor=r.now-performance.now();
+      if(r.finished || r.step!==state.step){restore(r);return;}
+      if(body.seq && r.seq>seq){endSession("另一个页面正在保存答卷，请在原页面继续。");return;}
+      if(op!=="check" && r.seq===body.seq) acknowledged=current;
+      if(state.step===3 || r.ended)state.stepDeadline=r.deadline;
+      if(r.ended)state.audioEnded.listen1=r.ended;
+      if(pending===op){
+        pending=null;setLocked(false);
+      }
+      if(acknowledged===JSON.stringify(snapshot())){changeAt=0;statusCloud("已保存");}
+      else statusCloud("正在保存…");
+      remember();
+    } catch(e) {
+      retryAt=performance.now()+2400;
+      statusCloud(pending?"连接中断，正在重试，请勿关闭页面":"网络异常，尚未同步，请留在本页",true);
+    } finally {
+      busy=false;
+      if(pending && !retryAt && !stopped && !state.submitted)setTimeout(pump,0);
+    }
+  }
+  function flushProgress() {
+    if(!session||stopped||state.submitted)return;
+    if(clipPlayer && !clipPlayer.ended && !clipPlayer.seeking && clipPlayer.currentTime>0)
+      state.offsets.listen1=Math.max(state.offsets.listen1||0,clipPlayer.currentTime);
+    saveNow();
+    if(JSON.stringify(snapshot())!==acknowledged && !pending && !expired()){
+      var data=pack("save");remember();
+      requestCloud(data,true).catch(function(){});
+    }
+  }
+  window.addEventListener("pagehide",flushProgress);
+  function refreshSession() {if(session&&!stopped&&!state.submitted){retryAt=0;savedAt=-6000;pump();}}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)flushProgress();else refreshSession();});
+  window.addEventListener("pageshow",refreshSession);
+  window.addEventListener("online",refreshSession);
+
+  function keyOf(sec, item) { return sec.id + ":" + item.no; }
+
+  function posLabel(v) {
+    return Array.isArray(v) ? v.join(" / ") : (v || "");
+  }
+  function ans(key) {
+    if (!state.answers[key]) state.answers[key] = {};
+    return state.answers[key];
+  }
+  function secById(id) {
+    return QUIZ.sections.filter(function (s) { return s.id === id; })[0];
+  }
+  function byId(id) { return document.getElementById(id); }
+
+  /* ---------------- helpers ---------------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // 触屏英文键盘也可能产生组合输入事件，按实际增量检查字符。
+  var TOUCH_IME = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function flashEngWarn(el, msg) {
+    if (el && el.classList) {
+      el.classList.add("err");
+      clearTimeout(el.__errTimer);
+      el.__errTimer = setTimeout(function () { el.classList.remove("err"); }, 1800);
+    }
+    var now = Date.now();
+    if (!window.__engHint || now - window.__engHint > 1400) {
+      window.__engHint = now;
+      toast(msg);
+    }
+  }
+
+  function diffInserted(prev, cur) {
+    var p = 0, pl = prev.length, cl = cur.length;
+    while (p < pl && p < cl && prev.charAt(p) === cur.charAt(p)) p++;
+    var s = 0;
+    while (s < pl - p && s < cl - p && prev.charAt(pl - 1 - s) === cur.charAt(cl - 1 - s)) s++;
+    return cur.slice(p, cl - s);
+  }
+
+  function revertEng(el, msg) {
+    var prev = el.__lastVal != null ? el.__lastVal : "";
+    el.value = prev;
+    try { el.setSelectionRange(prev.length, prev.length); } catch (err) {}
+    flashEngWarn(el, msg);
+  }
+
+  function englishOnly(el, ev) {
+    var prev = el.__lastVal != null ? el.__lastVal : "";
+    var v = el.value;
+    // 兼容 iOS 英文键盘弯撇号（如 king’s → king's）
+    if (/[\u2018\u2019]/.test(v)) {
+      v = v.replace(/[\u2018\u2019]/g, "'");
+      el.value = v;
+    }
+    if (ev && (ev.inputType === "insertFromComposition" || ev.inputType === "insertCompositionText") && !TOUCH_IME) {
+      revertEng(el, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+      return false;
+    }
+    if (ev && (ev.inputType === "insertReplacementText" || ev.inputType === "insertFromPaste" || ev.inputType === "insertFromDrop")) {
+      revertEng(el, "已拦截自动纠错/粘贴，请使用纯英文输入法逐字母拼写");
+      return false;
+    }
+    if (/[^\x20-\x7e]/.test(v)) {
+      revertEng(el, "检测到中文或全角字符！请切换为纯英文输入法（Win: Shift / Mac: 中/英键）");
+      return false;
+    }
+    var ins = diffInserted(prev, v);
+    if (ins.length > 1 && (!ev || ev.inputType !== "historyUndo")) {
+      revertEng(el, "已拦截联想上屏/自动补全，请逐字母手动拼写");
+      return false;
+    }
+    el.__lastVal = v;
+    return true;
+  }
+
+  function norm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\s\u3000]+/g, "")
+      .replace(/[\s\u3000…]+/g, "")
+      .replace(/[\u2018\u2019\u02bc]/g, "'")
+      .replace(/[\u201c\u201d]/g, "")
+      .replace(/[,，。.、;；:：!！?？"（）()\[\]【】《》<>~～—_]/g, "")
+      .toLowerCase();
+  }
+  // 中文含义判分：答案用「；/」拆成若干义项，命中任一项即算对
+  var ZH_NEG = "不非无没未别勿";
+
+  function zhNorm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\s\u3000]+/g, "")
+      .replace(/[，,。.、;；:：!！?？"“”‘’（）()\[\]【】<>《》~～\/|]/g, "")
+      .replace(/[的地得]+$/, "")
+      .trim();
+  }
+
+  function cleanHit(hay, needle) {
+    var i = hay.indexOf(needle);
+    while (i >= 0) {
+      var prev = i > 0 ? hay.charAt(i - 1) : "";
+      if (ZH_NEG.indexOf(prev) < 0) return true;
+      i = hay.indexOf(needle, i + 1);
+    }
+    return false;
+  }
+
+  function meaningOK(mine, keyMeaning) {
+    var s = zhNorm(mine);
+    if (!s) return false;
+    var parts = String(keyMeaning || "").split(/[；;\/|、,，]/).map(zhNorm).filter(Boolean);
+    if (!parts.length) return false;
+    return parts.some(function (p) {
+      if (s === p) return true;
+      if (s.length >= 2 && p.length >= 2) {
+        if (s.length > p.length && cleanHit(s, p)) return true;
+        if (p.length > s.length && cleanHit(p, s)) return true;
+      }
+      return false;
+    });
+  }
+
+  function textOK(mine, answers) {
+    // 邮箱域名和小数点不能省略。保留词间边界，邮编和编号允许分组空格。
+    function clean(v) {
+      return String(v == null ? "" : v).trim().toLowerCase()
+        .replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ");
+    }
+    var value = clean(mine);
+    if (!value) return false;
+    return (answers || []).some(function (a) {
+      var target = clean(a);
+      if (target.indexOf(".") >= 0) return value === target;
+      if (/^[a-z]{1,2}\d{1,2} ?\d[a-z]{2}$|^[a-z]{3}\d{2}$/.test(target)) {
+        return value.replace(/ /g, "") === target.replace(/ /g, "");
+      }
+      return value.replace(/[.,!?]$/, "").trim() === target;
+    });
+  }
+
+  function rowNo(text) {
+    var m = String(text || "").match(/\{(\d+)\}/g) || [];
+    return m.length === 1 ? m[0].replace(/[{}]/g, "") : "";
+  }
+
+  function blanksHTML(sec, text, g) {
+    return String(text || "").replace(/\{(\d+)\}/g, function (m, n) {
+      var k = sec.id + ":" + n;
+      var a = state.answers[k] || {};
+      if (!g) {
+        return '<input class="blank" type="text" lang="en"' + (sec.passage ? "" : ' data-eng="1"') + ' data-sec="' + sec.id +
+          '" data-no="' + n + '" data-f="text" value="' + esc(a.text || "") + '" autocomplete="off" spellcheck="false">';
+      }
+      var r = g.items[k] || {};
+      var ans = ((r.key || {}).answers || [])[0] || "";
+      var mine = String(a.text || "").trim();
+      var ok = !!r.spell;
+      return '<span class="rev ' + (ok ? "ok" : "no") + '">' +
+        (mine ? esc(mine) : "（没写）") + (ok ? " ✓" : " ✗") +
+        (ok ? "" : '<i class="rev-key">正确：' + esc(ans) + "</i>") + "</span>";
+    });
+  }
+
+  function fmtClock(sec) {
+    var m = Math.floor(sec / 60), r = Math.floor(sec % 60);
+    return m + ":" + (r < 10 ? "0" + r : r);
+  }
+
+  // 用与正式录音相同的 AAC/M4A 格式试音。沿用试音播放器，试音不写入答卷。
+  var tonePlayer = null;
+  // 正式录音在登记页下载，试音提示音仍内嵌在网页里。
+  var audioFile = "323weekend1-v2.m4a";
+  var audioBytes = 5956863;
+  var audioDigest = "7e1f5689d73ca5fd3def4ad3ef02998823befe57aa18b1be3a3d8e1853bbea2b";
+  var recordingURL = "";
+  var loadingAudio = false, audioAttempts = 0, resumeAfterLoad = false;
+  var localPreview = location.protocol === "file:";
+
+  // 已进入阅读或交卷的答卷不因重新下载听力而耽误计时，成绩页可按需加载。
+  function recording() { return recordingURL || audioFile; }
+
+  function showAudioProgress(n, label, stage) {
+    var box = byId("audio-load");
+    box.dataset.stage = stage;
+    byId("audio-progress").value = n;
+    byId("audio-percent").textContent = n + "%";
+    if (byId("audio-label").textContent !== label) byId("audio-label").textContent = label;
+    byId("audio-retry").hidden = stage !== "error" || localPreview;
+    byId("audio-pick").hidden = !localPreview || stage === "ready" || loadingAudio;
+  }
+  function audioFailed(reason) {
+    loadingAudio = false;
+    showAudioProgress(0,reason,"error");
+    updateStart();
+  }
+  async function acceptRecording(bytes) {
+    if (!bytes || bytes.byteLength !== audioBytes) {
+      audioFailed("录音不完整，请重新加载。");return;
+    }
+    showAudioProgress(99,"正在检查听力录音…","checking");
+    try {
+      if (window.crypto && crypto.subtle) {
+        var digest = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+        var hex = Array.from(digest,function(b){return b.toString(16).padStart(2,"0");}).join("");
+        if (hex !== audioDigest) {audioFailed("录音与试卷不匹配，请重新加载。");return;}
+      } else if (new DataView(bytes).getUint32(4) !== 0x66747970) {
+        audioFailed("录音格式不正确，请重新加载。");return;
+      }
+      recordingURL = URL.createObjectURL(new Blob([bytes],{type:"audio/mp4"}));
+    } catch (err) {audioFailed("无法读取录音，请重新加载。");return;}
+    loadingAudio = false;
+    showAudioProgress(100,"听力录音已加载","ready");
+    updateStart();
+    if (resumeAfterLoad) {resumeAfterLoad=false;enter(null,null,true);}
+  }
+  function loadRecording() {
+    if (recordingURL || loadingAudio || stopped || session) return;
+    if (localPreview) {
+      showAudioProgress(0,"本地预览请选择同目录的 " + audioFile,"local");
+      return;
+    }
+    loadingAudio = true;
+    showAudioProgress(0,"正在加载听力录音","loading");
+    updateStart();
+    var x = new XMLHttpRequest(), stall;
+    function watch() {
+      clearTimeout(stall);
+      stall=setTimeout(function(){ x.abort(); },30000);
+    }
+    function interrupted() {
+      clearTimeout(stall);
+      audioFailed("加载中断，请检查网络后重试。");
+    }
+    try {
+      var url=audioFile + (audioAttempts++ ? "?retry="+Date.now() : "");
+      x.open("GET",url,true);
+      x.responseType="arraybuffer";
+      x.onprogress=function(e){
+        watch();
+        showAudioProgress(Math.min(99,Math.floor(e.loaded*100/audioBytes)),"正在加载听力录音","loading");
+      };
+      x.onerror=x.onabort=x.ontimeout=interrupted;
+      x.onload=function(){
+        clearTimeout(stall);
+        if(x.status===404) {audioFailed("未找到听力录音，请联系老师检查上传文件。");return;}
+        if(x.status!==200) {interrupted();return;}
+        acceptRecording(x.response);
+      };
+      watch();
+      x.send();
+    } catch (err) {interrupted();}
+  }
+  function prepareAudio() {
+    byId("audio-retry").onclick=loadRecording;
+    byId("audio-pick").onchange=function(){
+      var file=this.files[0];this.value="";
+      if(!file || loadingAudio || recordingURL)return;
+      if(file.size!==audioBytes){audioFailed("请选择本卷的 "+audioFile);return;}
+      loadingAudio=true;
+      var reader=new FileReader();
+      reader.onprogress=function(e){showAudioProgress(Math.min(99,Math.floor(e.loaded*100/audioBytes)),"正在读取录音","loading");};
+      reader.onload=function(){acceptRecording(reader.result);};
+      reader.onerror=reader.onabort=function(){audioFailed("读取失败，请重新选择录音。");};
+      reader.readAsArrayBuffer(file);
+    };
+    if(draft && draft.soundPassed) {
+      soundPassed=true;
+      byId("sound-status").textContent="上次试音已完成，正在恢复答卷。";
+      byId("audio-label").textContent="正在核对答卷进度…";
+      enter(null,null,true);
+    } else loadRecording();
+  }
+
+  // 在点击试音时获得媒体播放授权。核对答卷后沿用同一播放器，期间不播放试题。
+  var soundPassed = false;
+  var checkedPlayer = null;
+  function updateStart() {
+    if (state.step !== 1 || stopped || session) return;
+    var btn = byId("cta-btn"), note = byId("cta-note");
+    var hasInfo = byId("in-name").value.trim() && byId("in-cls").value.trim();
+    document.querySelector("[data-sound]").disabled = opening || !!tonePlayer;
+    btn.disabled = opening || !!tonePlayer || !soundPassed || !hasInfo || !recordingURL;
+    btn.textContent = opening ? "正在核对进度…" : "开始测试";
+    note.textContent = opening ? "请稍候，核对成功后将自动进入当前考试部分。" :
+      tonePlayer ? "请等两声提示音播放完毕。" :
+      !soundPassed ? "请先完成试音，再开始测试。" :
+      !recordingURL ? (loadingAudio ? "录音加载完成后才能开始测试。" : "请先完成听力录音加载。") :
+      !hasInfo ? "请填写姓名和班级号。" : "";
+  }
+
+  function testSound(btn) {
+    if (state.step !== 1 || session || opening || tonePlayer || clipPlayer || stopped || btn.disabled) return;
+    resumeAfterLoad = false;
+    var status = byId("sound-status");
+    var a = tonePlayer = checkedPlayer || new Audio();
+    checkedPlayer = null;
+    soundPassed = false;
+    status.className = "sound-status";
+    status.textContent = "请听两声提示音。";
+    btn.textContent = "试音中…";
+    updateStart();
+    function finish(ok) {
+      if (tonePlayer !== a) return;
+      clearTimeout(wait);
+      a.onended = a.onerror = a.onpause = null;
+      a.pause();
+      tonePlayer = null;
+      soundPassed = ok;
+      if (ok) checkedPlayer = a;
+      btn.textContent = ok ? "再次试音" : "重新试音";
+      status.className = "sound-status " + (ok ? "complete" : "failed");
+      status.textContent = ok ? "试音已完成。若没听清，请调好音量后再次试音。" :
+        "试音未完成，请检查音量和播放权限后重试。";
+      updateStart();
+    }
+    var wait = setTimeout(function () { finish(false); }, 7000);
+    a.onended = function () { finish(true); };
+    a.onerror = function () { finish(false); };
+    a.onpause = function () { if (!a.ended) finish(false); };
+    try {
+      a.src = "data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA+Ztb292AAAAbG12aGQAAAAA500hf+dNIX8AAH0AAACgAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACeHRyYWsAAABcdGtoZAAAAAfnTSF/500hfwAAAAEAAAAAAACgAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAhRtZGlhAAAAIG1kaGQAAAAA500hf+dNIX8AAH0AAACgAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABym1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABjnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAAB9AAAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAABSwAABdwAFgICAAhKQBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAACgAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAAQAAAAAQAAAAMAAAAIAAAAAQAAALRzdHN6AAAAAAAAAAAAAAAoAAAABgAAAAYAAAAGAAAAlAAAAGwAAAA3AAAATwAAAEYAAABPAAAAQgAAAFQAAABoAAAAaAAAAF4AAABaAAAATQAAAE4AAABNAAAABgAAAAYAAAChAAAAhwAAAEAAAABIAAAAZwAAAFQAAABWAAAAVgAAAGwAAABXAAAAWwAAAGEAAABKAAAASwAAAEUAAAAGAAAABgAAAAYAAAAGAAAABgAAABxzdGNvAAAAAAAAAAMAABAAAAAUmAAAGdUAAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDFDMCAwMDAwMDAwMDAwMDA5NjAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAL9mZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArVbWRhdCEAA0BoHCEAA0BoHCEAA0BoHCEM1F3BCB8D/HB1H09+XKZllyLvSxEAABEMLqrhszErUtjGIgESEuWYdpaMhuopAnNsA7ES3fcSPmr1cT/vG/4WEl+Lf/CGkP8uL/TtJ/n7/mKE/i7hSe08cEut3iNnXEpVm7a0mVqIpW5Jl2JUSSJAbe59/38D/R0rjqMRlhAsaQwbbbmggwddGH6LkXeliIAACLghDNRgBg9iZaEEgEEIRRuuc5Z8OvN+Z5O+EzCgYaA0khTmMehqQ+zaI5SyMqYnVfZDG0ywpADgMWQzJMsZ7nkwjTlZR5utvV08ue55MI05XpM2IHa5tHlF1yOHA2jMpqt2xqUIAABITCjD9BwhDNR7IsQMMQCEYWMxvvx6f/+ZSlyIwxgRzs7Ozs7Ozs9KGowUiMIejEFIgABSjD9FyIwxgR3AIQzUCAYPYhCCEOYws55ft3vnH/8a1mZYn4k+obmVe0GAYBsMZEDNNnItGBgYGHjx4MPHkh4MmBAxJSPBi62aSyCbOZaPdRANPSDPRh+g4CEM1HQixAtBgIRgYQg98O839u/d//3ZhS5DYYwIQaqpyslqi1RaoiCJFFPgI2FW0lEpXmre47ulSiAAGUESjD9FyGwxgXAhDNP4Bg9iEIGRAkAQhCb5j1+d80/+empo7lQKzPILmT8TXsTwDA20EhK4Af1JZZZZZZZZZZZZZZZUfQ5UdZHKqWVGjeqAlAAAKJgUYfoOIQzUbCLECzGAhCGH7+rz7d/Pc//kpyuRGEMCOCL5fmo0snZZOyRSCktJRn8tUjdlrNOXBB5OV0iAow/RciMIYEdwIQzUKAYPYhCBUQKAQIQUkr19t+D/3u7uSm4Cg+9HiW+Zn9pPtBkFzGsiQ8thVNiaaab0pppppppppppppjk0yT3JpnWjYAUAABYXAAYwLAKMP0HAIQzUXCLEB0SZgKIQa+ld+PXb5//HqTqg5Xu8Ag5WTlbHZbGlcpSRIpSczYJgocLduiQkJCQkJKiQkJ+k/zOqQnXISEhPxkJuhISE3St0Jau1BM2FI92lLDQAEqUxZRQAtdAAJKMP0HAhDNQIBg9jAaJUgCEYGEIMTK39vHaf7au787tGSqYIsbi79Zo9Bz8znkRyJ7oJJNLBm2cLKCWWWWWWWXjMssvyfjKKWWWU3XlllVb7omMRMIRMYi9SQSAmGoXTRW9fwUABcBMCjD9BwCEM1FQixCECoYiCMBCUHvjvr1vv8sf+upqQN2wAEVGkilc6ZGUjKRlLg0+T5cwjXXrw4dw14leJDgYGvAxIGvA2zZP8uRznnUfZlBwo6nwD3ApQZVgAAXAABAow/QchDNQQBo9iRphAQjAQhAYhB65PXz27fD6vU1ehmACiV0qrVTx88h6oXKLurLI13UOhsdUuaZ3mmmmmmmmmm05NNNsiU5NMs5MErmmmm8oC0AAAosACBRh+g4AhDNPwBg9iEIFYRFMICEYIEINHO/47w/9dXDFVQUqNK5utLKsZVipaoZxaTthCzGRkZMR6nnudt7nv5/N55LYeMnywmjAAAJAVUYfoOCEM1CiK0kZhAQQgIQgYQhF51xH57+ZfXWtXdvCg9B15bL6vTr+cec2w+ppSbpmY8qGmrwfKLiiiiiiiiiii5DPU23IAFBbUCgCAUYfoOCEM0/gK0qgPheak9eF3r4YFurlQyH/AQ8KYOxPZyI19D95axzR5uRZCu1jFTqgOi5zioza/q1Xfu82xRYVn4Qxiaow/Rbq5UMh/wEPcIQADQGgcIQADQGgcIQzUXcSKHX19b1pbjh3yzNrFyLvOgERAAEKMssXKvM2cba+ZoYGCqs+LUMTA6JEtAlhRkcEclcyhDwNsSVTy0Q+/PxgJcL/RAQ/uw/46sj/R1/lBE/8rv/j7yf8nDnZHGfcYn9he7k19pJ9qnEZ+qJbGSRngJJj3ZSk6LdkuTl8I7+lHrE0zV7V1NX2TTTTKqqUcjkBVRh+i5F3nQCIgAC4hDNRVtVBEMQCEICEICEICEICEIJfqzJzzy8Dq/LWuEijcmLkVhjAgAhhYtFaahtNKtNKuFTC4qZP0yPFVayYs/CSZZNnYiXAoDo1Uqqx0s6wnM5ZQYvF4DNZQYvCUxXvz4t0dudJm7TOu++eAGoWmv45RUYXMiWAXBbOAsBRh+i5FYYwIALghDNRkKsQNEIDEIVdKvWf13znP/5FyGgQOAQgtMtMtM1VT3Xy918ogiCIIzDnog/BcpHRigTJAow/RchoEDgFwIQzUCAaTYhCBxCBBCBhCElj1816dv/PguRGEMCOWroWraK93jL9Y5e+U5BZC8AtUh/YBLN3ZcS+zheoYwXKgow/RciMIYEdwIQzUVRyHYgQQ0GZAEIQEIQe+uivn+Odvn/9V9FKqgBCYssxzLZeddx9m95/9X+mnnnZzjwMiLLPZhoTzvzzzzzzzz/RuddszeJDga9evXr14G0V2UtaushKW+SqAu7wFKgJgow/QcCEM1FQqxAgQgQwgMQgIQgIQgIQgx9XK3nr57zn/79MFyIwhgRwg1VTttz7Xs+17O63ONuWpogiCMluYhFqdXHRirKg+AYoAVAXAoBRh+i5EYQwI7iEM1DCK1AhgkQxAIwggQgxf0b38/Pbv/81hmBqcD/hkx2Rl+YMLilNpFsQcQc417gJWL/mCuIWsDA8e6KKLl3RRRd0UUQKJMSc738emyXHfAoBRh+g4IQzUAAaMQ7ECEMAxCAhCBRCDGh6/jffL/9GpHKgxZV2vYXDZjmW68ygalPPOay0+uZkYojTL17hrxK9eBr168SBiV68SJDq5IlXssZ5gWAWAkBRh+g4hDNPYBhNiEIFRAkAQhAQhAQhBjuq7zN+M5f+bpoNlA3W5nTZ02dNKJKJKJKJESeWdHELlSWitk8VElmOJZpgkJ0+EhNNLpkJCUoSEpQkJCZkqWo0EpThzcovZGXBaQRCwpECxEIgSkCjD9BwhDNPoBhNiBBFUIDEICEIFEICEIJdU53/G/Dn/2+g2ABPI2fA4fyf34Hd7ThgGAYBoGPdBKXhesE4g4CP33Y97gc0k5iA8xibmkIEdlnkAWARAqBRh+g4hDNPoBo5CsQIYJEMoCEICEIPaN+O/t3vf/5tGDKBq2stmyOdbDwWFyTF6FTTzmoq9uurZIxoObnym2T7OY/N8oebir5QqnRsEg7lUh1QrUgOWM8AJgIgow/QcIQzT6AaOQrEIQKhTOAhCAhCAhCAhCCUrTPX7dj/ytoZgKA0SqWrltWvN7z296jLuqKF67QbsnUOy/LytiaaaaaaZfXzTTTHJppmhZx2Uj2pQ8cALAAygMYCAFAFgKMP0HCEM1CCKikOxAhRgIwgMQgIQgIQg9x7F/P533lf/duYBrTTU1/AafVNnSJ3nnjEdGEm0KeZmG1dX7tUm4ugsA0fQG0BnARBRh+g4IQzT8AYTYgKQ1CBBCAxIBhCCzWqnfz4nz/7WbFQBEERKU2lNqsXXUbYJQRJYlzCRXhvcTxQVVIy1fJBAPLYUwGIAqAAVAIBRh+g4IQzT6JYLYkKAxCHiaF16nq/LptbppUMP8Rj7ISYYsusn5Eawx1ywSgRiY2ERgpBTeP7VYMpUlnq1aseajD9FumlQw/3AIQADQGgcIQADQGgcIQADQGgcIQADQGgcIQADQGgc";
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { finish(false); });
+    } catch (e) { finish(false); }
+  }
+
+  function clipHTML(sec) {
+    var done = !!state.audioEnded[sec.id];
+    return '<div class="tape" data-clip-wrap="' + sec.id + '">' +
+      '<div class="tape-main"><button type="button" class="btn tape-btn" data-clip="' + sec.id + '" disabled>' +
+      (done ? "已播放完毕" : "正在加载…") + '</button>' +
+      '<span class="tape-hint">正式音频只播放一遍，不能暂停或重听。</span></div>' +
+      '<div class="tape-live" data-clip-live="' + sec.id + '">' +
+      (done ? "音频已结束，请检查答案。" : "") + "</div></div>";
+  }
+
+  function playRecording(id) {
+    if (state.submitted || stepSec(state.step) !== secById(id) || state.audioEnded[id] || clipPlayer || tonePlayer) return;
+    var panel = document.querySelector('[data-clip-wrap="' + id + '"]');
+    var btn = panel.querySelector("[data-clip]");
+    var live = panel.querySelector(".tape-live");
+    var offset = Number(state.offsets[id]) || 0;
+    var a = clipPlayer = checkedPlayer || new Audio();
+    checkedPlayer = null;
+    var watch, last = offset;
+    btn.disabled = true;
+    btn.textContent = "正在加载…";
+    live.textContent = offset ? "正在恢复播放进度…" : "正在加载正式音频…";
+    function fail(err) {
+      if (clipPlayer !== a) return;
+      clearTimeout(watch);
+      clipPlayer = null;
+      a.pause();
+      var pos = state.offsets[id];
+      btn.disabled = false;
+      btn.textContent = pos ? "继续播放音频" : "开始播放音频";
+      live.textContent = err && err.name === "NotAllowedError" ?
+        "浏览器限制了自动播放，请点上方按钮播放听力。" :
+        pos ? "播放中断，请点击按钮从 " + fmtClock(pos) + " 继续。" :
+        "音频未能开始，请点上方按钮重试。";
+      saveNow();
+    }
+    function monitor() {
+      clearTimeout(watch);
+      var prev = a.currentTime;
+      watch = setTimeout(function () {
+        if (a !== clipPlayer || a.ended) return;
+        if (a.currentTime > prev && !a.paused) monitor();
+        else fail();
+      }, 18000);
+    }
+    function progress() {
+      if (clipPlayer !== a || a.readyState < 1 || a.seeking || a.currentTime < offset) return;
+      var t = a.currentTime;
+      if (t > last) { last = t; monitor(); }
+      if (t > 0 && !a.ended && t < a.duration && t > (state.offsets[id] || 0)) {
+        state.audio[id] = "running";
+        state.offsets[id] = t;
+        save();
+      }
+      var dur = isFinite(a.duration) ? a.duration : 0;
+      live.innerHTML = '<div class="tape-row"><b>正在播放</b><span class="tape-left">' +
+        fmtClock(t) + (dur ? " / " + fmtClock(dur) : "") + "</span></div>" +
+        '<div class="tape-bar"><i style="width:' + (dur ? Math.round(t / dur * 100) : 0) + '%"></i></div>';
+    }
+    a.onplaying = function () {
+      if (clipPlayer !== a) { a.pause(); return; }
+      btn.textContent = "播放中…";
+      monitor();
+      progress();
+    };
+    a.ontimeupdate = progress;
+    a.onpause = function () {
+      if (clipPlayer === a && !a.ended) { progress(); fail(); }
+    };
+    a.onerror = fail;
+    a.onended = function () {
+      if (clipPlayer !== a) return;
+      clearTimeout(watch);
+      clipPlayer = null;
+      state.audio[id] = "done";
+      delete state.offsets[id];
+      live.textContent = "音频播放完毕，请检查答案。";
+      btn.textContent = "已播放完毕";
+      markAudioEnded(id);
+      pump();
+      updateTimerUI();
+      saveNow();
+    };
+    monitor();
+    try {
+      a.src = recording();
+      // 续答时先定位，再播放。若浏览器拦截，保留原进度并提示手动播放。
+      if (offset) a.currentTime = offset;
+      var p = a.play();
+      if (p && p.catch) p.catch(fail);
+    } catch (e) { fail(e); }
+  }
+
+  function notesBody(sec, g, split) {
+    var out = [];
+    if (split) {
+      out.push('<div class="split"><div class="pane left">');
+      if (sec.passage) {
+        out.push('<div class="passage"><h4>' + esc(sec.passage.title) + "</h4>");
+        (sec.passage.paragraphs || []).forEach(function (x) { out.push("<p>" + esc(x) + "</p>"); });
+        out.push("</div>");
+      }
+      out.push('</div><div class="pane right">');
+      if (sec.instruction) out.push('<div class="note-instr">' + esc(sec.instruction) + "</div>");
+      out.push('<div class="notes-table">');
+      (sec.rows || []).forEach(function (row) {
+        if (row.kind === "group") { out.push('<div class="n-group">' + esc(row.text) + "</div>"); return; }
+        if (row.kind === "bullet") {
+          var bn = rowNo(row.text);
+          out.push('<div class="n-bullet">' + (bn ? '<b class="qno">' + bn + '.</b> ' : "") + blanksHTML(sec, row.text, g) + "</div>");
+          return;
+        }
+        var rn1 = rowNo(row.text);
+        out.push('<div class="n-row' + (row.example ? " example" : "") + '"><div class="n-label">' +
+          (rn1 ? '<b class="qno">' + rn1 + '.</b> ' : "") + esc(row.label || "") + '</div><div class="n-text">' + blanksHTML(sec, row.text, g) + "</div></div>");
+      });
+      out.push("</div></div></div>");
+      return out.join("");
+    }
+    if (sec.audio && !g) {
+      out.push(clipHTML(sec));
+      out.push('<div class="eng-bar">⌨️ 请保持「纯英文输入法」逐字母拼写（中文输入法、联想纠错与粘贴将被自动拦截）</div>');
+    }
+    if (sec.instruction) out.push('<div class="note-instr">' + esc(sec.instruction) + "</div>");
+    if (sec.notice) out.push('<div class="note-notice">' + esc(sec.notice) + "</div>");
+    if (sec.passage) {
+      out.push('<div class="passage"><h4>' + esc(sec.passage.title) + "</h4>");
+      (sec.passage.paragraphs || []).forEach(function (p) { out.push("<p>" + esc(p) + "</p>"); });
+      out.push("</div>");
+    }
+    if (sec.heading) out.push('<div class="notes-title">' + esc(sec.heading) + "</div>");
+    out.push('<div class="notes-table">');
+    (sec.rows || []).forEach(function (row) {
+      if (row.kind === "group") { out.push('<div class="n-group">' + esc(row.text) + "</div>"); return; }
+      if (row.kind === "bullet") { var bn=rowNo(row.text); out.push('<div class="n-bullet">' + (bn ? '<b class="qno">' + bn + '.</b> ' : "") + blanksHTML(sec, row.text, g) + "</div>"); return; }
+      var rn2 = rowNo(row.text);
+      out.push('<div class="n-row' + (row.example ? " example" : "") + '">' +
+        '<div class="n-label">' + (rn2 ? '<b class="qno">' + rn2 + '.</b> ' : "") + esc(row.label || "") + "</div>" +
+        '<div class="n-text">' + blanksHTML(sec, row.text, g) + "</div></div>");
+    });
+    out.push("</div>");
+    return out.join("");
+  }
+
+  function mcqBody(sec, g, split) {
+    var out = ['<div class="' + (split ? "split" : "") + '">'];
+    if (split && sec.passage) {
+      out.push('<div class="passage"><h4>' + esc(sec.passage.title) + "</h4>");
+      (sec.passage.paragraphs || []).forEach(function (p) { out.push("<p>" + esc(p) + "</p>"); });
+      out.push("</div>");
+    }
+    out.push('<div class="pane right">');
+    if (sec.instruction) out.push('<div class="note-instr">' + esc(sec.instruction) + "</div>");
+    if (sec.notice) out.push('<div class="mcq-box">' + esc(sec.notice).replace(/\n/g, "<br>") + "</div>");
+    if (!split && sec.passage) {
+      out.push('<div class="passage"><h4>' + esc(sec.passage.title) + "</h4>");
+      (sec.passage.paragraphs || []).forEach(function (p) { out.push("<p>" + esc(p) + "</p>"); });
+      out.push("</div>");
+    }
+    sec.items.forEach(function (it) {
+      var k = keyOf(sec, it);
+      var a = state.answers[k] || {};
+      var r = g ? (g.items[k] || {}) : null;
+      out.push('<div class="tf-item">');
+      out.push('<div class="tf-q"><span class="no">' + it.no + "</span><span>" + esc(it.statement) + "</span></div>");
+      out.push('<div class="mcq-opts">');
+      (it.opts || []).forEach(function (o, i) {
+        var letter = "ABCD"[i];
+        var on = String(a.choice || "").toUpperCase() === letter;
+        var bad = g && !on && r && !r.choice && String((((r.key || {}).answer) || "")).toUpperCase() === letter;
+        out.push('<button type="button" class="mcq-opt' + (on ? " on" : "") + (bad ? " key" : "") +
+          '" data-mcq="' + k + '" data-v="' + letter + '"><b>' + letter + "</b>" + esc(o) + "</button>");
+      });
+      out.push("</div>");
+      if (g) {
+        var ansL = String((((r && r.key) || {}).answer) || "");
+        out.push('<div class="tf-mark ' + (r && r.choice ? "ok" : "bad") + '">' +
+          (r && r.choice ? "✓ 正确" : "✗ 正确答案：" + ansL) + "</div>");
+      }
+      out.push("</div>");
+    });
+    out.push("</div></div>");
+    return out.join("");
+  }
+
+  function mixedBody(sec, g, split) {
+    var out = ['<div class="' + (split ? "split resizable" : "") + '">'];
+    if (split && sec.passage) {
+      out.push('<div class="passage"><h4>' + esc(sec.passage.title) + "</h4>");
+      (sec.passage.paragraphs || []).forEach(function (p) { out.push("<p>" + esc(p) + "</p>"); });
+      out.push("</div>");
+    }
+    out.push('<div class="gutter" title="拖动调整左右宽度"></div>');
+    out.push('<div class="pane right">');
+    (sec.parts || []).forEach(function (part) {
+      if (part.instruction) out.push('<div class="note-instr">' + esc(part.instruction) + "</div>");
+      if (part.kind === "tfng") {
+        part.items.forEach(function (it) {
+          var k = keyOf(sec, it), a = state.answers[k] || {}, r = g ? (g.items[k] || {}) : null;
+          out.push('<div class="tf-item"><div class="tf-q"><span class="no">' + it.no + "</span><span>" + esc(it.statement) + "</span></div>");
+          out.push('<div class="tf-opts">');
+          ["TRUE", "FALSE", "NOT GIVEN"].forEach(function (v) {
+            var on = String(a.choice || "").toUpperCase() === v;
+            out.push('<button type="button" class="tf-opt' + (on ? " on" : "") + '" data-tf="' + k + '" data-v="' + v + '"' + (g ? " disabled" : "") + ">" + v + "</button>");
+          });
+          out.push("</div>");
+          if (g) out.push('<div class="tf-mark ' + (r && r.choice ? "ok" : "bad") + '">' +
+            (r && r.choice ? "✓ 正确" : "✗ 正确答案：" + String((((r && r.key) || {}).answer) || "")) + "</div>");
+          out.push("</div>");
+        });
+        return;
+      }
+      if (part.kind === "fill") {
+        if (part.image) out.push('<div class="diag-img"><img src="' + part.image + '" alt="diagram"></div>');
+        if (part.flow) out.push('<div class="flow">');
+        part.items.forEach(function (it, idx) {
+          var k = keyOf(sec, it), a = state.answers[k] || {}, r = g ? (g.items[k] || {}) : null;
+          var text = esc(it.text || "").replace(/_+/, function () { return '<input class="blank inline" type="text" lang="en" data-eng="1" data-sec="' + sec.id +
+            '" data-no="' + it.no + '" data-f="text" value="' + esc(a.text || "") + '" autocomplete="off" spellcheck="false"' + (g ? " disabled" : "") + ">"; });
+          var markHtml = "";
+          if (g) {
+            var mine = String(a.text || "").trim();
+            var rightAns = (((r && r.key) || {}).answers || []).join(" / ") || (((r && r.key) || {}).word) || "";
+            markHtml = '<div class="tf-mark ' + (r && r.spell ? "ok" : "bad") + '">' +
+              (r && r.spell ? "✓ 正确" : "✗ " + (mine ? "你写：" + esc(mine) + "，" : "") + "正确答案：" +
+                esc(rightAns)) + "</div>";
+          }
+          if (part.flow) {
+            if (idx > 0) out.push('<div class="flow-arrow">↓</div>');
+            out.push('<div class="flow-box"><span class="no">' + it.no + '</span><div style="flex:1;min-width:0"><div>' + text + "</div>" + markHtml + "</div></div>");
+          } else {
+            out.push('<div class="fill-row"><span class="no">' + it.no + '</span><div style="flex:1;min-width:0"><div>' + text + "</div>" + markHtml + "</div></div>");
+          }
+        });
+        if (part.flow) out.push("</div>");
+        return;
+      }
+      if (part.kind === "match") {
+        var opts = part.options || [];
+        out.push('<table class="match-table"><thead><tr><th class="mh"></th>' +
+          opts.map(function (o, i) { return "<th>" + "ABCD"[i] + "</th>"; }).join("") + "</tr></thead><tbody>");
+        part.items.forEach(function (it) {
+          var k = keyOf(sec, it), a = state.answers[k] || {}, r = g ? (g.items[k] || {}) : null;
+          var ansL = g && r ? String((((r.key || {}).answer) || "")).toUpperCase() : "";
+          var mark = g ? ('<div class="tf-mark ' + (r && r.choice ? "ok" : "bad") + '">' +
+            (r && r.choice ? "✓ 正确" : "✗ 正确答案：" + esc(ansL)) + "</div>") : "";
+          out.push('<tr><td class="mq"><span class="no">' + it.no + "</span>" + esc(it.statement) + mark + "</td>");
+          opts.forEach(function (o, i) {
+            var L = "ABCD"[i];
+            var on = String(a.choice || "").toUpperCase() === L;
+            var keyc = g && ansL === L;
+            var badc = g && on && r && !r.choice;
+            out.push('<td class="mc' + (on ? " on" : "") + (keyc ? " key" : "") + (badc ? " bad" : "") + '">' +
+              '<button type="button" class="radio' + (on ? " on" : "") + '" data-mcq="' + k + '" data-v="' + L + '" aria-label="' + L + '"' + (g ? " disabled" : "") + "></button></td>");
+          });
+          out.push("</tr>");
+        });
+        out.push("</tbody></table>");
+        if (opts.length) {
+          out.push('<div class="people-box"><div class="people-title">List of People</div>' +
+            opts.map(function (o, i) { return '<div class="people-row"><b>' + "ABCD"[i] + "</b>" + esc(o) + "</div>"; }).join("") +
+            "</div>");
+        }
+        return;
+      }
+      // mcq
+      part.items.forEach(function (it) {
+        var k = keyOf(sec, it), a = state.answers[k] || {}, r = g ? (g.items[k] || {}) : null;
+        out.push('<div class="tf-item"><div class="tf-q"><span class="no">' + it.no + "</span><span>" + esc(it.statement) + "</span></div>");
+        out.push('<div class="mcq-opts">');
+        (it.opts || []).forEach(function (o, i) {
+          var L = "ABCD"[i], on = String(a.choice || "").toUpperCase() === L;
+          var bad = g && !on && r && !r.choice && String((((r.key || {}).answer) || "")).toUpperCase() === L;
+          out.push('<button type="button" class="mcq-opt' + (on ? " on" : "") + (bad ? " key" : "") +
+            '" data-mcq="' + k + '" data-v="' + L + '"' + (g ? " disabled" : "") + "><b>" + L + "</b>" + esc(o) + "</button>");
+        });
+        out.push("</div>");
+        if (g) out.push('<div class="tf-mark ' + (r && r.choice ? "ok" : "bad") + '">' +
+          (r && r.choice ? "✓ 正确" : "✗ 正确答案：" + String((((r && r.key) || {}).answer) || "")) + "</div>");
+        out.push("</div>");
+      });
+    });
+    out.push("</div></div>");
+    return out.join("");
+  }
+
+  function itemsDone(sec, item) {
+    var a = state.answers[keyOf(sec, item)] || {};
+    if (sec.type === "pos_word") return !!(a.pos && String(a.meaning || "").trim() && a.choice);
+    if (sec.type === "listen_word") return !!(String(a.meaning || "").trim() && a.choice);
+    if (sec.type === "mixed") {
+      var part = (sec.parts || []).filter(function (p) {
+        return (p.items || []).some(function (i) { return String(i.no) === String(item.no); });
+      })[0] || { kind: "tfng" };
+      if (part.kind === "fill") return !!String(a.text || "").trim();
+      return !!a.choice;
+    }
+    if (sec.type === "tfng" || sec.type === "mcq") return !!a.choice;
+    return !!String(a.text || "").trim();
+  }
+  function sectionDone(sec) {
+    var n = 0;
+    sec.items.forEach(function (i) { if (itemsDone(sec, i)) n++; });
+    return n;
+  }
+  function totalDone() {
+    var n = 0;
+    QUIZ.sections.forEach(function (s) { n += sectionDone(s); });
+    return n;
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function fmtDur(ms) {
+    var m = Math.max(0, Math.round(ms / 60000));
+    if (m < 1) return "不到 1 分钟";
+    return m + " 分钟";
+  }
+
+  /* ---------------- render quiz ---------------- */
+  function chipHTML(sec, item) {
+    var a = state.answers[keyOf(sec, item)] || {};
+    var L = ["A", "B", "C", "D"];
+    return item.opts.map(function (o, idx) {
+      var letter = L[idx];
+      return '<button type="button" class="opt' + (a.choice === letter ? " on" : "") +
+        '" data-sec="' + sec.id + '" data-no="' + item.no + '" data-letter="' + letter + '">' +
+        "<b>" + letter + "</b><span>" + esc(o) + "</span></button>";
+    }).join("");
+  }
+
+  function tapeHTML(sec) {
+    var st = state.audio[sec.id] || "idle";
+    var n = sec.items.length;
+    var gap = sec.gap || 5;
+    var btn = st === "idle"
+      ? '<button type="button" class="btn tape-btn" data-tape="' + sec.id + '">开始播放（' + n + " 个词）</button>"
+      : st === "running"
+        ? '<button type="button" class="btn tape-btn" disabled>播放中…</button>'
+        : st === "paused"
+          ? '<button type="button" class="btn tape-btn" data-tape="' + sec.id + '">继续播放（第 ' + Math.min(n, (state.audioIdx || 0) + 2) + " 个词起）</button>"
+          : '<button type="button" class="btn tape-btn" disabled>已播放完毕</button>';
+    var live = st === "done" || st === "running" || st === "paused"
+      ? '<div class="tape-live" data-tape-live="' + sec.id + '">' +
+        (st === "done" ? "本次音频已播放完毕。" : st === "paused" ? "上次播放中断，可以接着往下放。" : "") + "</div>"
+      : '<div class="tape-live" data-tape-live="' + sec.id + '"><span style="color:#8a9099">音频只播放一遍，不能暂停、不能重听；' +
+        "每个单词间隔 " + gap + " 秒。</span></div>";
+    return '<div class="tape" data-tape-wrap="' + sec.id + '">' +
+      '<div class="tape-main">' + btn + '<span class="tape-hint">点开始后 2 秒开始播放</span></div>' +
+      live + "</div>";
+  }
+
+  function renderSections() {
+    var out = [];
+    QUIZ.sections.forEach(function (sec) {
+      var meta = "共 " + sec.items.length + " 题" + (sec.score ? " · " + sec.score : "");
+      out.push('<section class="sec" id="sec-' + sec.id + '">');
+      out.push('<div class="sec-head"><div class="sec-no">' + sec.no + "</div><div>" +
+        "<h2>" + esc(sec.title) + '</h2><div class="sec-desc">' + esc(sec.desc) + "</div></div>" +
+        '<div class="sec-meta">' + meta + "</div></div>");
+
+      if (sec.type === "notes") {
+        out.push(notesBody(sec, null, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "tfng") {
+        out.push(tfngBody(sec, null, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "mcq") {
+        out.push(mcqBody(sec, null, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "mixed") {
+        out.push(mixedBody(sec, null, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "dictation") {
+        out.push(tapeHTML(sec));
+        out.push('<div class="eng-bar">⌨️ 请保持「纯英文输入法」逐字母拼写（中文输入法、联想纠错与粘贴将被自动拦截）</div>');
+        out.push('<div class="dict-grid">');
+        sec.items.forEach(function (it) {
+          var k = keyOf(sec, it);
+          var a = state.answers[k] || {};
+          out.push('<div class="dict-cell"><div class="dict-head"><span class="no">' + it.no + "</span></div>" +
+            '<input type="text" lang="en" data-eng="1" data-sec="' + sec.id + '" data-no="' + it.no + '" data-f="text" ' +
+            'value="' + esc(a.text || "") + '" placeholder="拼写" autocomplete="off" spellcheck="false"></div>');
+        });
+        out.push("</div>");
+      } else if (sec.type === "translate") {
+        sec.items.forEach(function (it) {
+          var k = keyOf(sec, it);
+          var a = state.answers[k] || {};
+          out.push('<div class="tr"><div class="zh"><span class="no">' + it.no + "</span>" + esc(it.zh) + "</div>" +
+            '<textarea data-sec="' + sec.id + '" data-no="' + it.no + '" data-f="text" ' +
+            'placeholder="用英文写出这句话…" spellcheck="false">' + esc(a.text || "") + "</textarea>" +
+            '<div class="count" data-count="' + k + '">' + String(a.text || "").trim().length + " 字符</div></div>");
+        });
+      } else {
+        if (sec.type === "listen_word") out.push(tapeHTML(sec));
+        sec.items.forEach(function (it) {
+          var a = state.answers[keyOf(sec, it)] || {};
+          var mnInput = '<input class="mn" type="text" data-sec="' + sec.id + '" data-no="' + it.no + '" data-f="meaning" value="' +
+            esc(a.meaning || "") + '" autocomplete="off">';
+          if (sec.type === "pos_word") {
+            out.push('<div class="item"><div class="item-top"><span class="no">' + it.no + "</span>" +
+              '<span class="word">' + esc(it.word) + "</span></div>");
+            out.push('<div class="fields"><div class="f-item"><span>词性</span>' +
+              '<select class="pos" data-sec="' + sec.id + '" data-no="' + it.no + '" data-f="pos">' + posOptions(a.pos) + "</select></div>" +
+              '<div class="f-item"><span>中文含义</span>' +
+              '<input class="mn" type="text" data-sec="' + sec.id + '" data-no="' + it.no + '" data-f="meaning" value="' + esc(a.meaning || "") +
+              '" placeholder="写中文意思，多个义项用分号隔开" autocomplete="off"></div></div>');
+          } else {
+            out.push('<div class="item"><div class="fields f-listen"><span class="no">' + it.no + "</span>" +
+              '<span class="f-label">中文含义</span>' + mnInput + "</div>");
+          }
+          out.push('<div class="opts-label">选择正确的同义替换</div>');
+          out.push('<div class="opts">' + chipHTML(sec, it) + "</div>");
+          out.push("</div>");
+        });
+      }
+      out.push("</section>");
+    });
+    byId("sections").innerHTML = out.join("");
+    Array.prototype.forEach.call(byId("sections").querySelectorAll("input[type=text],textarea"), function (el) {
+      el.setAttribute("autocapitalize", "off");
+      el.setAttribute("autocorrect", "off");
+      el.setAttribute("spellcheck", "false");
+      if (el.dataset && el.dataset.eng === "1") {
+        el.setAttribute("autocomplete", "off");
+        el.setAttribute("data-gramm", "false");
+        el.setAttribute("data-gramm_editor", "false");
+        el.setAttribute("data-ms-editor", "false");
+        el.setAttribute("inputmode", "text");
+        el.maxLength=200;
+        el.setAttribute("aria-label", (el.dataset.sec === "listen1" ? "听力" : "阅读") + "第" + el.dataset.no + "题");
+        el.setAttribute("enterkeyhint", Number(el.dataset.no) === secById(el.dataset.sec).items.length ? "done" : "next");
+        el.__lastVal = el.value || "";
+      }
+    });
+    initSplitters();
+    applyHighlights(byId("sections"));
+  }
+
+  function posOptions(cur) {
+    var list = ["", "v.", "n.", "adj.", "adv.", "prep.", "conj.", "num.", "pron.", "短语"];
+    return list.map(function (p) {
+      var label = p === "" ? "请选择词性" : p;
+      return '<option value="' + p + '"' + (cur === p ? " selected" : "") + ">" + label + "</option>";
+    }).join("");
+  }
+
+  function updateProgress() {
+    var n = totalDone();
+    var el = byId("prog");
+    if (el) el.innerHTML = "已完成 <b>" + n + "</b> / " + TOTAL;
+  }
+
+  /* ---------------- 单次播放 ---------------- */
+  var player = null;
+  function playOnce(uri) {
+    if (!uri) return;
+    if (!player) player = new Audio();
+    try {
+      player.pause();
+      player.currentTime = 0;
+      player.src = uri;
+      var p = player.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function tapeLive(sec, i) {
+    var el = document.querySelector('[data-tape-live="' + sec.id + '"]');
+    if (!el) return;
+    var gap = sec.gap || 5;
+    var n = sec.items.length;
+    var left = Math.max(0, (n - 1 - i) * gap);
+    el.innerHTML = '<div class="tape-row"><b>第 ' + (i + 1) + " / " + n + ' 个</b>' +
+      '<span class="tape-left">约剩 ' + left + " 秒</span></div>" +
+      '<div class="tape-bar"><i style="width:' + Math.round(((i + 1) / n) * 100) + '%"></i></div>';
+  }
+
+  function playUrl(uri, cb) {
+    if (!uri) { cb(); return; }
+    var a = new Audio();
+    player = a;
+    clipPlayer = a;
+    var fired = false;
+    function done() { if (fired) return; fired = true; cb(); }
+    a.addEventListener("ended", done);
+    a.addEventListener("error", done);
+    try { a.src = uri; } catch (e) { done(); return; }
+    var p = a.play();
+    if (p && p.catch) p.catch(done);
+    setTimeout(done, 15000);
+  }
+
+  function startTape(secId) {
+    var mySeq = ++audioSeq;
+    var sec = secById(secId);
+    if (!sec) return;
+    var st = state.audio[secId] || "idle";
+    if (st === "done" || st === "running") return;
+
+    var from = st === "paused" ? Math.min(sec.items.length - 1, (state.audioIdx || 0) + 1) : 0;
+    if (st === "idle" && !window.confirm("点“确定”后 2 秒开始播放，只放一遍，不能暂停、不能重听。\n请先戴好耳机、把音量调开。现在开始吗？")) return;
+
+    state.audio[secId] = "running";
+    state.audioIdx = from;
+    save();
+
+    var btn = document.querySelector('[data-tape="' + secId + '"]');
+    if (btn) { btn.disabled = true; btn.textContent = "播放中…"; }
+    var hint = document.querySelector('[data-tape-wrap="' + secId + '"] .tape-hint');
+    if (hint) hint.style.display = "none";
+    var live2 = document.querySelector('[data-tape-live="' + secId + '"]');
+    if (live2) live2.innerHTML = '<div class="tape-row"><b class="tape-count">2 秒后开始</b><span class="tape-left">请准备好</span></div>';
+
+    var gap = (sec.gap || 5) * 1000;
+
+    function step(idx) {
+      if (mySeq !== audioSeq) return;
+      if (idx >= sec.items.length) {
+        state.audio[secId] = "done";
+        save();
+        var b2 = document.querySelector('[data-tape="' + secId + '"]');
+        if (b2) { b2.disabled = true; b2.textContent = "已播放完毕"; }
+        var l2 = document.querySelector('[data-tape-live="' + secId + '"]');
+        if (l2) l2.innerHTML = '<span style="color:#8a9099">本次音频已播放完毕，开始计时。</span>';
+        if (window.__markAudioEnded) window.__markAudioEnded(secId);
+        return;
+      }
+      state.audioIdx = idx;
+      save();
+      tapeLive(sec, idx);
+      playUrl(audioOf(secId + ":" + sec.items[idx].no), function () {
+        if (mySeq !== audioSeq) return;
+        setTimeout(function () { step(idx + 1); }, gap);
+      });
+    }
+
+    setTimeout(function () { step(from); }, 2000);
+  }
+
+  /* ---------------- interactions ---------------- */
+  document.addEventListener("click", function (e) {
+    var sound = e.target.closest && e.target.closest("[data-sound]");
+    if (sound) { testSound(sound); return; }
+    var cb2 = e.target.closest ? e.target.closest("[data-clip]") : null;
+    if (cb2) {
+      var sc = secById(cb2.dataset.clip);
+      if (sc && sc.audio && session && !pending && !stopped && !cb2.disabled) playRecording(sc.id);
+      return;
+    }
+    var tb = e.target.closest ? e.target.closest("[data-tape]") : null;
+    if (tb) { startTape(tb.dataset.tape); return; }
+
+    var pb = e.target.closest ? e.target.closest("[data-replay]") : null;
+    if (pb) {
+      playOnce(audioOf(pb.dataset.replay));
+      pb.classList.add("playing");
+      setTimeout(function () { pb.classList.remove("playing"); }, 800);
+      return;
+    }
+
+    var mcCell = e.target.closest ? e.target.closest("td.mc") : null;
+    var mc = e.target.closest ? (e.target.closest("[data-mcq]") || (mcCell && mcCell.querySelector("[data-mcq]"))) : null;
+    if (mc) {
+      if (state.submitted) return;
+      var mk = mc.getAttribute("data-mcq"), mv = mc.getAttribute("data-v");
+      ans(mk).choice = mv;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mcq="' + mk + '"]'), function (c) {
+        var on = c.getAttribute("data-v") === mv;
+        c.classList.toggle("on", on);
+        if (c.parentNode && c.parentNode.classList && c.parentNode.classList.contains("mc")) {
+          c.parentNode.classList.toggle("on", on);
+        }
+      });
+      save(); updateProgress();
+      return;
+    }
+
+    var tf = e.target.closest ? e.target.closest("[data-tf]") : null;
+    if (tf) {
+      if (state.submitted) return;
+      var tk = tf.getAttribute("data-tf"), tv = tf.getAttribute("data-v");
+      ans(tk).choice = tv;
+      Array.prototype.forEach.call(tf.parentNode.children, function (c) {
+        c.classList.toggle("on", c.getAttribute("data-v") === tv);
+      });
+      save(); updateProgress();
+      return;
+    }
+
+    var opt = e.target.closest ? e.target.closest(".opt") : null;
+    if (opt) {
+      if (state.submitted) return;
+      var sec = secById(opt.dataset.sec);
+      var item = sec.items.filter(function (i) { return String(i.no) === opt.dataset.no; })[0];
+      var a = ans(keyOf(sec, item));
+      a.choice = a.choice === opt.dataset.letter ? "" : opt.dataset.letter;
+      Array.prototype.forEach.call(opt.parentNode.children, function (c) { c.classList.remove("on"); });
+      if (a.choice) opt.classList.add("on");
+      save(); updateProgress();
+    }
+  });
+
+  function isEngField(el) {
+    return !!(el && el.dataset && el.dataset.eng === "1");
+  }
+
+  document.addEventListener("focusin", function (e) {
+    if (isEngField(e.target) && e.target.__lastVal == null) {
+      e.target.__lastVal = e.target.value || "";
+    }
+  });
+
+  document.addEventListener("compositionstart", function (e) {
+    var t = e.target;
+    if (!isEngField(t) || state.submitted) return;
+    t.__comp = true;
+    t.__compVal = t.__lastVal != null ? t.__lastVal : (t.value || "");
+    if (!TOUCH_IME) {
+      flashEngWarn(t, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+    }
+  });
+
+  document.addEventListener("compositionend", function (e) {
+    var t = e.target;
+    if (!isEngField(t)) return;
+    t.__comp = false;
+    if (state.submitted) return;
+    if (!TOUCH_IME) {
+      var prev = t.__compVal != null ? t.__compVal : (t.__lastVal || "");
+      t.__lastVal = prev;
+      t.value = prev;
+      try { t.setSelectionRange(prev.length, prev.length); } catch (err) {}
+      var ck = t.dataset.sec + ":" + t.dataset.no;
+      ans(ck)[t.dataset.f] = prev;
+      save(); updateProgress();
+      flashEngWarn(t, "已拦截中文输入法上屏！请切换为纯英文输入法（Win: Shift / Mac: 中/英键）");
+    } else {
+      englishOnly(t, e);
+      var ak = t.dataset.sec + ":" + t.dataset.no;
+      ans(ak)[t.dataset.f] = t.value;
+      save(); updateProgress();
+    }
+  });
+
+  document.addEventListener("beforeinput", function (e) {
+    var t = e.target;
+    if (!isEngField(t) || state.submitted) return;
+    var it = e.inputType || "";
+    if (it === "insertReplacementText" || it === "insertFromPaste" || it === "insertFromDrop" || it === "insertFromYank") {
+      e.preventDefault();
+      flashEngWarn(t, "已拦截自动纠错/粘贴，请使用纯英文输入法逐字母拼写");
+      return;
+    }
+    if (!TOUCH_IME && (it === "insertFromComposition" || it === "insertCompositionText")) {
+      if (e.cancelable) e.preventDefault();
+      flashEngWarn(t, "检测到中文输入法！请切换为纯英文输入法再作答（Win: Shift / Mac: 中/英键）");
+      return;
+    }
+    if (e.data && /[^\x20-\x7e\u2018\u2019]/.test(e.data)) {
+      if (e.cancelable) e.preventDefault();
+      flashEngWarn(t, "这里只能用纯英文输入法拼写（Win: Shift / Mac: 中/英键）");
+      return;
+    }
+    if (it === "insertText" && e.data && e.data.length > 1) {
+      if (e.cancelable) e.preventDefault();
+      flashEngWarn(t, "已拦截联想上屏/自动补全，请逐字母手动拼写");
+    }
+  });
+
+  document.addEventListener("paste", function (e) {
+    if (isEngField(e.target)) {
+      e.preventDefault();
+      flashEngWarn(e.target, "听力与拼写填空禁止粘贴，请使用英文输入法手动拼写");
+    }
+  });
+
+  document.addEventListener("drop", function (e) {
+    if (isEngField(e.target)) {
+      e.preventDefault();
+      flashEngWarn(e.target, "听力与拼写填空禁止拖入文本，请手动拼写");
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (state.submitted) return;
+    var t = e.target;
+    if (t.id === "in-name") { state.info.name = t.value; save(); t.classList.remove("err"); return; }
+    if (t.id === "in-cls") { state.info.cls = t.value; save(); t.classList.remove("err"); return; }
+    if (!t.dataset || !t.dataset.f) return;
+    if (isEngField(t)) {
+      if (!TOUCH_IME && (t.__comp || e.isComposing)) return;
+      englishOnly(t, e);
+    }
+    var k = t.dataset.sec + ":" + t.dataset.no;
+    ans(k)[t.dataset.f] = t.value;
+    if (t.dataset.f === "text") {
+      var c = document.querySelector('[data-count="' + k + '"]');
+      if (c) c.textContent = String(t.value).trim().length + " 字符";
+    }
+    save(); updateProgress();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.isComposing || e.target.__comp) return;
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT" || !t.dataset || t.dataset.f !== "text") return;
+    var sec = stepSec(state.step);
+    if (!sec) return;
+    var all = Array.prototype.slice.call(document.querySelectorAll('#sec-' + sec.id + ' input[data-f="text"]'));
+    var idx = all.indexOf(t);
+    if (idx >= 0 && idx + 1 < all.length) { e.preventDefault(); all[idx + 1].focus(); all[idx + 1].select(); }
+    else if (idx >= 0) t.blur();
+  });
+
+  document.addEventListener("change", function (e) {
+    if (state.submitted) return;
+    var t = e.target;
+    if (!t.dataset || !t.dataset.f) return;
+    if (isEngField(t)) englishOnly(t, e);
+    ans(t.dataset.sec + ":" + t.dataset.no)[t.dataset.f] = t.value;
+    save(); updateProgress();
+  });
+
+  /* ---------------- 判分 ---------------- */
+  function grade(answers) {
+    var A = answers || state.answers;
+    var res = { items: {}, secs: {}, total: 0, max: 0 };
+    QUIZ.sections.forEach(function (sec) {
+      var s = { score: 0, max: 0, right: 0, n: sec.items.length };
+      sec.items.forEach(function (it) {
+        var k = keyOf(sec, it);
+        var a = A[k] || {};
+        var key = (KEY[sec.id] || {})[it.no] || {};
+        var r = {};
+        if (sec.type === "pos_word") {
+          var keyPos = Array.isArray(key.pos) ? key.pos : (key.pos ? [key.pos] : []);
+          r.pos = !!(a.pos && keyPos.indexOf(a.pos) >= 0);
+          r.meaning = meaningOK(a.meaning, key.meaning);
+          r.choice = !!(a.choice && a.choice === key.key);
+          r.score = (r.pos && r.meaning ? 1 : 0) + (r.choice ? 1 : 0);
+          s.score += r.score; s.max += 2; s.right += r.score;
+        } else if (sec.type === "listen_word") {
+          r.meaning = meaningOK(a.meaning, key.meaning);
+          r.choice = !!(a.choice && a.choice === key.key);
+          r.score = (r.meaning ? 1 : 0) + (r.choice ? 1 : 0);
+          s.score += r.score; s.max += 2; s.right += r.score;
+        } else if (sec.type === "notes") {
+          r.spell = textOK(a.text, key.answers);
+          r.score = r.spell ? 1 : 0;
+          s.score += r.score; s.max += 1; s.right += r.score;
+        } else if (sec.type === "tfng") {
+          r.choice = !!a.choice && !!key.answer &&
+            String(a.choice).toUpperCase() === String(key.answer).toUpperCase();
+          r.score = r.choice ? 1 : 0;
+          s.score += r.score; s.max += 1; s.right += r.score;
+        } else if (sec.type === "mixed") {
+          var pt = (sec.parts || []).filter(function (p) {
+            return (p.items || []).some(function (i) { return String(i.no) === String(it.no); });
+          })[0] || { kind: "tfng" };
+          if (pt.kind === "fill") {
+            r.spell = textOK(a.text, key.answers);
+            r.score = r.spell ? 1 : 0;
+          } else {
+            r.choice = !!a.choice && !!key.answer &&
+              String(a.choice).toUpperCase() === String(key.answer).toUpperCase();
+            r.score = r.choice ? 1 : 0;
+          }
+          s.score += r.score; s.max += 1; s.right += r.score;
+        } else if (sec.type === "mcq") {
+          r.choice = !!a.choice && !!key.answer &&
+            String(a.choice).toUpperCase() === String(key.answer).toUpperCase();
+          r.score = r.choice ? 1 : 0;
+          s.score += r.score; s.max += 1; s.right += r.score;
+        } else if (sec.type === "dictation") {
+          r.spell = !!norm(a.text) && norm(a.text) === norm(key.word);
+          r.score = r.spell ? 1 : 0;
+          s.score += r.score; s.max += 1; s.right += r.score;
+        } else {
+          r.noscore = true;
+        }
+        r.key = key;
+        res.items[k] = r;
+      });
+      res.secs[sec.id] = s;
+      res.total += s.score; res.max += s.max;
+    });
+    return res;
+  }
+
+  function badge(ok, noScore) {
+    if (noScore) return '<span class="badge neutral">不计分</span>';
+    return ok ? '<span class="badge ok">对</span>' : '<span class="badge no">错</span>';
+  }
+
+  function fieldRow(label, mine, right, ok, showRight) {
+    var m = String(mine || "").trim();
+    var html = '<div class="rfield"><span class="lab">' + label + "</span>";
+    if (!m) html += '<span class="blank">（没作答）</span>';
+    else html += '<span class="' + (ok ? "right" : "wrong") + '">' + esc(m) + "</span>";
+    html += badge(ok);
+    if (showRight && !ok && String(right || "").trim()) html += '<span class="ans">正确：' + esc(right) + "</span>";
+    return html + "</div>";
+  }
+
+  function renderResult() {
+    hideHighlightMenu();
+    var g = grade();
+    if (Number.isInteger(state.score)) g.total=state.score;
+    var p = {
+      name: (state.info.name || "").trim(),
+      cls: (state.info.cls || "").trim(),
+      submittedAt: state.submittedAt || Date.now(),
+      durationMs: (state.submittedAt || Date.now()) - state.startedAt
+    };
+    var L = ["A", "B", "C", "D"];
+    var out = [];
+
+    out.push('<div class="res-head">');
+    out.push('<div class="res-score">' + g.total + '<small> / ' + g.max + ' 分</small></div>');
+    out.push('<div class="res-meta">' + esc(p.name) + " · 班级 " + esc(p.cls) + " · 提交 " + fmtTime(p.submittedAt) + " · 用时 " + fmtDur(p.durationMs) + "</div>");
+    out.push('<div class="res-secs">');
+    QUIZ.sections.forEach(function (sec) {
+      var s = g.secs[sec.id];
+      var v = sec.type === "translate" ? "—" : s.score + " / " + s.max;
+      out.push('<div class="res-sec"><b>' + v + '</b><span>' + sec.no + "、" + esc(String(sec.title).split(" · ")[0]) + "</span></div>");
+    });
+    out.push("</div>");
+    var msg = state.synced === true ? "成绩已同步给老师" :
+      state.synced === false ? "成绩同步失败，请将本页截图发给老师。" :
+      "尚未确认成绩同步，请将本页截图发给老师。";
+    out.push('<div class="res-sync" id="res-sync" role="status">' + msg + "</div>");
+    out.push("</div>");
+
+    QUIZ.sections.forEach(function (sec) {
+      var s = g.secs[sec.id];
+      var head = sec.type === "translate" ? "不计分" : s.score + " / " + s.max;
+      out.push('<section class="rsec" id="result-sec-' + sec.id + '"><div class="rsec-head"><div class="sec-no">' + sec.no + "</div>" +
+        "<h3>" + esc(sec.title) + '</h3><div class="rsec-score">' + head + "</div></div>");
+
+      if (sec.type === "notes") {
+        if (sec.audio) {
+          out.push('<div class="res-audio"><audio controls preload="metadata" src="' + esc(recording()) + '"></audio>' +
+            '<span class="res-audio-note">听力音频（可以自由拖动进度条回听）</span></div>');
+        }
+        out.push(notesBody(sec, g, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "tfng") {
+        out.push(tfngBody(sec, g, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "mcq") {
+        out.push(mcqBody(sec, g, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "mixed") {
+        out.push(mixedBody(sec, g, META.paged && sec.page === 2));
+        out.push("</section>");
+        return;
+      }
+      if (sec.type === "dictation") {
+        out.push('<div class="rdict">');
+        sec.items.forEach(function (it) {
+          var k = keyOf(sec, it);
+          var r = g.items[k], a = state.answers[k] || {};
+          var kk = r.key || {};
+          out.push('<div class="rdict-cell ' + (r.spell ? "ok" : "bad") + '">');
+          out.push('<div class="rdc-top"><span class="no">' + it.no + "</span>" +
+            '<button type="button" class="icon-play" data-replay="' + k + '" aria-label="重听"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' +
+            badge(r.spell) + "</div>");
+          var blankAns = !String(a.text || "").trim();
+          out.push('<div class="rdc-mine' + (blankAns ? " blank" : "") + '">' + (blankAns ? "（没写）" : esc(a.text)) + "</div>");
+          if (!r.spell) out.push('<div class="rdc-key">' + esc(kk.word) + "</div>");
+          out.push("</div>");
+        });
+        out.push("</div>");
+      } else if (sec.type === "translate") {
+        sec.items.forEach(function (it) {
+          var k = keyOf(sec, it);
+          var r = g.items[k], a = state.answers[k] || {};
+          out.push('<div class="ritem"><span class="rno">' + it.no + "</span><div class=\"rbody\">");
+          out.push('<div class="rfield"><span class="lab">题目</span><span class="quiet">' + esc(it.zh) + "</span></div>");
+          out.push('<div class="rfield"><span class="lab">你的</span><span class="mine">' + (String(a.text || "").trim() ? esc(a.text) : "（没写）") + "</span></div>");
+          out.push('<div class="rfield"><span class="lab">参考</span><span class="ans-line">' + esc((r.key || {}).ref || "") + "</span></div>");
+          out.push("</div></div>");
+        });
+      } else {
+        sec.items.forEach(function (it) {
+          var k = keyOf(sec, it);
+          var r = g.items[k], a = state.answers[k] || {};
+          var kk = r.key || {};
+          out.push('<div class="ritem"><span class="rno">' + it.no + "</span><div class=\"rbody\">");
+          if (sec.type === "pos_word") {
+            out.push('<div class="rline"><span class="rword">' + esc(it.word) + '</span><span class="rpts">本题 ' + r.score + " / 2 分</span></div>");
+            out.push(fieldRow("词性", a.pos, posLabel(kk.pos), r.pos, true));
+            out.push(fieldRow("中文", a.meaning, kk.meaning, r.meaning, true));
+            out.push(fieldRow("同替", a.choice ? a.choice + ". " + (it.opts[L.indexOf(a.choice)] || "") : "",
+              kk.key ? kk.key + ". " + (it.opts[L.indexOf(kk.key)] || "") : "", r.choice, true));
+          } else {
+            out.push('<div class="rline"><button type="button" class="icon-play" data-replay="' + k + '" aria-label="重听"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' +
+              (kk.word ? '<span class="rword">' + esc(kk.word) + "</span>" : "") +
+              '<span class="rpts">本题 ' + r.score + " / 2 分</span></div>");
+            out.push(fieldRow("中文", a.meaning, kk.meaning, r.meaning, true));
+            out.push(fieldRow("同替", a.choice ? a.choice + ". " + (it.opts[L.indexOf(a.choice)] || "") : "",
+              kk.key ? kk.key + ". " + (it.opts[L.indexOf(kk.key)] || "") : "", r.choice, true));
+          }
+          out.push("</div></div>");
+        });
+      }
+      out.push("</section>");
+    });
+
+
+
+
+    if (META.paged) document.body.classList.add("wide");
+    var cd0 = byId("cdown"), tm0 = byId("timer");
+    if (cd0) cd0.style.display = "none";
+    if (tm0) tm0.style.display = "none";
+    if (pagedTimer) { clearInterval(pagedTimer); pagedTimer = null; }
+    byId("result").innerHTML = out.join("");
+    initSplitters();
+    applyHighlights(byId("result"));
+    byId("quiz-root").style.display = "none";
+    byId("result-wrap").style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- 音频统一停播 ---------------- */
+  var audioSeq = 0;
+  var clipPlayer = null;
+
+  function stopAllAudio() {
+    audioSeq++;
+    if (tonePlayer) { tonePlayer.pause(); tonePlayer = null; }
+    if (clipPlayer) {
+      var old = clipPlayer;
+      clipPlayer = null;
+      old.pause();
+    }
+    if (player) {
+      try { player.pause(); player.currentTime = 0; } catch (e) {}
+    }
+  }
+
+  /* ---------------- 高亮划词 ---------------- */
+  var HL_SCOPE = ".flow-box, .passage, .notes-table, .tf-q, .fill-row, .mq, .people-row, .mcq-box, .note-instr";
+
+  // 按段落或题目内的字符位置保存，区分重复出现的词。批改时忽略新增的答案文字。
+  var HL_SKIP = "button,input,select,textarea,.no,.qno,.tf-mark,.rev,.tf-opts,.mcq-opts,.mc";
+  function highlightIndex(host) {
+    var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    var nodes = [], text = "", n;
+    while ((n = walker.nextNode())) {
+      if (!n.length || n.parentElement.closest(HL_SKIP)) continue;
+      nodes.push({node:n, start:text.length, end:text.length + n.length});
+      text += n.data;
+    }
+    return {text:text, nodes:nodes};
+  }
+
+  function highlightSection(box) {
+    return box.id.replace(/^(result-)?sec-/, "");
+  }
+
+  function paintHighlights(host, entries) {
+    // 每个文本节点单独包裹，跨行或跨段的一次标注共享同一条记录。
+    host.querySelectorAll("mark.hl").forEach(function (mark) {
+      mark.replaceWith(mark.firstChild);
+    });
+    host.normalize();
+    var index = highlightIndex(host);
+    entries.slice().sort(function (a,b) { return b.start - a.start; }).forEach(function (entry) {
+      var end = entry.start + entry.t.length;
+      if (index.text.slice(entry.start, end) !== entry.t) return;
+      index.nodes.forEach(function (part) {
+        var from = Math.max(part.start, entry.start), to = Math.min(part.end, end);
+        if (from >= to) return;
+        var r = document.createRange();
+        r.setStart(part.node, from - part.start);
+        r.setEnd(part.node, to - part.start);
+        var mark = document.createElement("mark");
+        mark.className = "hl";
+        mark.tabIndex = 0;
+        mark.setAttribute("role", "button");
+        mark.setAttribute("aria-label", r.toString() + "，点击显示取消高亮");
+        mark.hlEntry = entry;
+        r.surroundContents(mark);
+      });
+    });
+  }
+
+  function applyHighlights(scope) {
+    var map = state.hl || {};
+    scope.querySelectorAll(".sec,.rsec").forEach(function (box) {
+      var sid = highlightSection(box), entries = map[sid];
+      if (!entries || !entries.length) return;
+      var hosts = Array.from(box.querySelectorAll(HL_SCOPE));
+      // 旧版只记录文字和区域，首次恢复时补记位置。
+      entries.forEach(function (item,i) {
+        if (!item || typeof item.start === "number") return;
+        var t = typeof item === "string" ? item : item.t;
+        if (!t) return;
+        hosts.some(function (host,h) {
+          if (item.a === "passage" && !host.closest(".passage")) return false;
+          if (item.a === "right" && !host.closest(".pane.right")) return false;
+          var start = highlightIndex(host).text.indexOf(t);
+          if (start < 0) return false;
+          entries[i] = {h:h, start:start, t:t};
+          return true;
+        });
+      });
+      hosts.forEach(function (host,h) {
+        var local = entries.filter(function (e) { return e && e.h === h; });
+        if (local.length) paintHighlights(host, local);
+      });
+    });
+  }
+
+  function selectedHighlight() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+    var range = sel.getRangeAt(0);
+    var start = range.startContainer, end = range.endContainer;
+    function hostOf(node) {
+      var el = node.nodeType === 3 ? node.parentElement : node;
+      return el.closest && el.closest(HL_SCOPE);
+    }
+    var host = hostOf(start);
+    if (!host || host !== hostOf(end) || !host.getClientRects().length) return null;
+    if (range.cloneContents().querySelector(HL_SKIP)) return null;
+    var box = host.closest(".sec,.rsec");
+    if (!box) return null;
+    var index = highlightIndex(host);
+    var from, to;
+    index.nodes.forEach(function (part) {
+      if (!range.intersectsNode(part.node)) return;
+      var a = part.start + (part.node === start ? range.startOffset : 0);
+      var b = part.node === end ? part.start + range.endOffset : part.end;
+      if (a >= b) return;
+      if (from == null) from = a;
+      to = b;
+    });
+    if (from == null) return null;
+    var raw = index.text.slice(from,to), t = raw.trim();
+    if (!t) return null;
+    var h = Array.from(box.querySelectorAll(HL_SCOPE)).indexOf(host);
+    return {host:host, rect:range.getBoundingClientRect(),
+      entry:{h:h, start:from + raw.indexOf(t), t:t}};
+  }
+
+  function editHighlight(host, entry, remove) {
+    var sid = highlightSection(host.closest(".sec,.rsec"));
+    if (!state.hl) state.hl = {};
+    var entries = state.hl[sid] || [];
+    if (remove) {
+      entries = entries.filter(function (e) { return e !== entry; });
+    } else {
+      // 重叠的选区合并，相邻的独立标注仍可分别取消。
+      var start = entry.start, end = start + entry.t.length;
+      entries = entries.filter(function (e) {
+        if (!e || e.h !== entry.h || e.start >= end || e.start + e.t.length <= start) return true;
+        start = Math.min(start, e.start);
+        end = Math.max(end, e.start + e.t.length);
+        return false;
+      });
+      entries.push({h:entry.h, start:start, t:highlightIndex(host).text.slice(start,end)});
+    }
+    state.hl[sid] = entries;
+    paintHighlights(host, entries.filter(function (e) { return e && e.h === entry.h; }));
+    saveNow();
+  }
+
+  var hideHighlightMenu = function () {};
+  function initHighlight() {
+    var btn = document.createElement("button");
+    btn.className = "hl-btn";
+    btn.type = "button";
+    btn.id = "hlbtn";
+    btn.hidden = true;
+    document.body.appendChild(btn);
+    var action = null, frame = 0;
+    hideHighlightMenu = function () {
+      cancelAnimationFrame(frame);
+      action = null;
+      btn.hidden = true;
+    };
+    function scrollPosition(host) {
+      var pane = host.closest(".passage,.pane.right");
+      return [window.scrollX, window.scrollY, pane && pane.scrollTop, pane && pane.scrollLeft].join("/");
+    }
+    function show(item) {
+      item.position = scrollPosition(item.host);
+      cancelAnimationFrame(frame);
+      action = item;
+      btn.textContent = item.remove ? "取消高亮" : "高亮";
+      btn.hidden = false;
+      var r = item.rect, bar = document.querySelector(".sticky");
+      var minY = Math.max(8, bar ? bar.getBoundingClientRect().bottom + 6 : 0);
+      var y = r.top - btn.offsetHeight - 7;
+      if (y < minY) y = r.bottom + 7;
+      btn.style.top = Math.max(minY, Math.min(y, innerHeight - btn.offsetHeight - 8)) + "px";
+      btn.style.left = Math.max(8, Math.min(innerWidth - btn.offsetWidth - 8,
+        r.left + (r.width - btn.offsetWidth) / 2)) + "px";
+    }
+    document.addEventListener("scroll", function () {
+      if (action && action.position !== scrollPosition(action.host)) hideHighlightMenu();
+    }, true);
+    window.addEventListener("resize", function () { if (action) hideHighlightMenu(); });
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target !== btn) hideHighlightMenu();
+    }, true);
+    document.addEventListener("selectionchange", function () {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        var item = selectedHighlight();
+        if (item) show(item);
+        else if (!action || !action.remove) hideHighlightMenu();
+      });
+    });
+    function requestRemoval(mark, rect) {
+      show({host:mark.closest(HL_SCOPE), entry:mark.hlEntry, rect:rect, remove:true});
+    }
+    document.addEventListener("click", function (e) {
+      if (e.target === btn) return;
+      var mark = e.target.closest("mark.hl");
+      if (!mark || !mark.hlEntry || !window.getSelection().isCollapsed) return;
+      var rect = Array.from(mark.getClientRects()).find(function (r) {
+        return e.clientY >= r.top && e.clientY <= r.bottom;
+      });
+      requestRemoval(mark, rect || mark.getBoundingClientRect());
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { hideHighlightMenu(); return; }
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches("mark.hl")) {
+        e.preventDefault();
+        requestRemoval(e.target, e.target.getBoundingClientRect());
+        btn.focus({preventScroll:true});
+      }
+    });
+    btn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+    btn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    btn.addEventListener("click", function () {
+      var current = action;
+      hideHighlightMenu();
+      if (!current || !current.host.getClientRects().length) return;
+      window.getSelection().removeAllRanges();
+      editHighlight(current.host, current.entry, current.remove);
+    });
+  }
+
+  /* ---------------- 分页流程（按段限时） ---------------- */
+  var pagedTimer = null;
+
+  function fmtClock2(ms) {
+    var t = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(t / 60), r = t % 60;
+    return m + ":" + (r < 10 ? "0" + r : r);
+  }
+
+  function stepSec(n) { return QUIZ.sections[n - 2] || null; }
+
+  function setupPaged() {
+    state.step = state.step || 1;
+    if (!state.audioEnded) state.audioEnded = {};
+
+    var sb = document.querySelector(".submit-block");
+    if (sb) sb.style.display = "none";
+    var ob = byId("btn-submit");
+    if (ob) ob.style.display = "none";
+    var nav = document.querySelector(".snav");
+    if (nav) nav.style.display = "none";
+
+    var steps = document.createElement("div");
+    steps.className = "steps";
+    steps.id = "steps";
+    var html = ["<span data-s='1'>填写信息</span>"];
+    QUIZ.sections.forEach(function (sec, i) {
+      html.push("<span data-s='" + (i + 2) + "'>" + esc(sec.no + " " + String(sec.title).split(" · ")[0]) + "</span>");
+    });
+    steps.innerHTML = html.join("");
+    var secs = byId("sections");
+    secs.parentNode.insertBefore(steps, secs);
+
+    var cta = document.createElement("div");
+    cta.className = "cta";
+    cta.id = "cta";
+    cta.innerHTML = '<button class="btn btn-submit" id="cta-btn"></button><div class="cta-note" id="cta-note"></div>';
+    var msg=document.createElement("p");
+    msg.id="start-message";msg.hidden=true;msg.setAttribute("role","alert");
+    cta.prepend(msg);
+    secs.parentNode.appendChild(cta);
+
+    var cd = document.createElement("div");
+    cd.id = "cdown";
+    cd.className = "cdown";
+    cd.style.display = "none";
+    document.body.appendChild(cd);
+
+    var tm = document.createElement("span");
+    tm.id = "timer";
+    tm.className = "timer";
+    var inner = document.querySelector(".sticky .inner");
+    if (inner) {
+      inner.appendChild(tm);
+      var jump = document.createElement("div");
+      jump.className = "read-jump";
+      jump.innerHTML = '<button type="button">看原文</button><button type="button">去答题</button>';
+      [".passage", ".pane.right"].forEach(function (selector, i) {
+        jump.children[i].onclick = function () {
+          var node = document.querySelector("#sections .split " + selector);
+          if (node) node.scrollIntoView({block:"start"});
+        };
+      });
+      inner.appendChild(jump);
+    }
+
+    byId("cta-btn").addEventListener("click", onCta);
+    ["in-name", "in-cls"].forEach(function(id) {
+      byId(id).addEventListener("input",function(){resumeAfterLoad=false;updateStart();});
+      byId(id).addEventListener("change",updateStart);
+    });
+
+    showStep(state.step);
+    if (pagedTimer) clearInterval(pagedTimer);
+    pagedTimer = setInterval(tickTimer, 500);
+    tickTimer();
+  }
+
+  function showStep(n) {
+    hideHighlightMenu();
+    stopAllAudio();
+    state.step = n;
+    save();
+    var list = document.querySelectorAll("#sections .sec");
+    var idx = n - 2;
+    Array.prototype.forEach.call(list, function (el, i) {
+      el.style.display = (i === idx) ? "" : "none";
+    });
+    var sec = stepSec(n);
+    document.body.classList.toggle("wide", !!(sec && sec.page === 2));
+    var info = document.querySelector(".info-card");
+    if (info) info.style.display = n === 1 ? "" : "none";
+
+    document.querySelectorAll("#steps span").forEach(function (sp) {
+      var sn = Number(sp.getAttribute("data-s"));
+      sp.classList.toggle("on", sn === n);
+      sp.classList.toggle("done", sn < n);
+    });
+
+    var btn = byId("cta-btn"), note = byId("cta-note");
+    document.querySelector(".sticky").hidden = n === 1;
+    byId("steps").hidden = n === 1;
+    (n === 1 ? info : byId("sections").parentNode).appendChild(byId("cta"));
+    var lastStep = QUIZ.sections.length + 1;
+    if (n === 1) {
+      updateStart();
+    } else if (n === lastStep) {
+      btn.textContent = "提交答卷";
+      note.textContent = "可以提前交卷；时间到会自动提交。";
+    } else if (sec) {
+      var nx = QUIZ.sections[n - 1];
+      btn.textContent = nx ? ("提前进入「" + String(nx.title).split(" · ")[0] + "」 →") : "下一部分 →";
+      if (sec.limit && sec.limit.type === "audio") {
+        note.textContent = "听力结束后有 " + sec.limit.check + " 分钟检查时间。";
+      } else if (sec.limit) {
+        note.textContent = "本部分限时 " + sec.limit.value + " 分钟，时间到自动进入下一部分。";
+      }
+    }
+
+
+    saveNow();
+    updateTimerUI();
+    window.scrollTo(0, 0);
+  }
+
+  function updateTimerUI() {
+    var n = state.step;
+    var sec = stepSec(n);
+    var cd = byId("cdown"), el = byId("timer");
+    if (el) el.classList.remove("warn");
+    if (n === 1 || !sec) {
+      if (cd) cd.style.display = "none";
+      if (el) el.textContent = "";
+      return;
+    }
+    if (!sec.limit) {
+      if (cd) cd.style.display = "none";
+      if (el) el.textContent = "";
+      return;
+    }
+    var label = sec.limit && sec.limit.type === "audio" ? "检查剩余" : "本部分剩余";
+    if (!state.stepDeadline) {
+      if (cd) {
+        cd.style.display = "block";
+        cd.innerHTML = "<small>" + (sec.limit && sec.limit.type === "audio" ? "先听音频" : label) + "</small>--:--";
+        cd.classList.remove("warn");
+      }
+      if (el) el.textContent = sec.limit && sec.limit.type === "audio" ? "音频结束后开始计时" : "";
+      return;
+    }
+    var left = Math.max(0, state.stepDeadline - serverNow());
+    if (cd) {
+      cd.style.display = "block";
+      cd.innerHTML = "<small>" + label + "</small>" + fmtClock2(left);
+      cd.classList.toggle("warn", left < 60000);
+    }
+    if (el) {
+      el.textContent = label + " " + fmtClock2(left);
+      el.classList.toggle("warn", left < 60000);
+    }
+  }
+
+  function tickTimer() {
+    if (!session || stopped || state.submitted || state.step < 2) return;
+    updateTimerUI();
+    if (expired()) changeStep("check");
+  }
+  function goNext() { changeStep("read"); }
+  function doSubmit() { changeStep("submit"); }
+
+  function onCta() {
+    if (state.step === 1) {
+      // 部分内置浏览器在页面加载后才注入微信接口。
+      if (inWeChat()) { showBrowserGuide(); window.scrollTo(0, 0); return; }
+      var nm = (state.info.name || "").trim();
+      var cl = (state.info.cls || "").trim();
+      if (!nm) { byId("in-name").classList.add("err"); byId("in-name").focus(); return; }
+      if (!cl) { byId("in-cls").classList.add("err"); byId("in-cls").focus(); return; }
+      enter();
+      return;
+    }
+    var sec = stepSec(state.step);
+    var last = state.step - 1 >= QUIZ.sections.length;
+    if (last) { askSubmit(); return; }
+
+    var nx = QUIZ.sections[state.step - 1];
+    var nxName = nx ? String(nx.title).split(" · ")[0] : "下一部分";
+    var miss = missingIn(sec);
+    var secName = sec ? String(sec.title).split(" · ")[0] : "";
+    var warning = sec && sec.audio && !state.audioEnded[sec.id] ?
+      (state.audio[sec.id] ? "听力还没播完，进入下一部分后将停止播放。" : "尚未播放正式听力，进入下一部分后将无法补听。") : "";
+
+    if (miss.length) {
+      openAsk({
+        title: secName + " 还有 " + miss.length + " 题没做完",
+        desc: "进入「" + nxName + "」后，这一部分就回不去了，空着的题按 0 分算。",
+        list: miss, extra: warning,
+        okText: "仍然进入「" + nxName + "」",
+        cancelText: "回去补",
+        onOk: function () { goNext(false); }
+      });
+      return;
+    }
+    openAsk({
+      title: "进入「" + nxName + "」？",
+      desc: "「" + secName + "」已经答完，进入后这一部分不能再回看。",
+      extra: warning, okText: "确认进入",
+      cancelText: "留在这里",
+      onOk: function () { goNext(false); }
+    });
+  }
+
+  function markAudioEnded(secId) {
+    if (!state.audioEnded) state.audioEnded = {};
+    if (state.audioEnded[secId]) return;
+    state.audioEnded[secId] = serverNow();
+    save();
+    var cur = stepSec(state.step);
+    if (cur && cur.id === secId && cur.limit && cur.limit.type === "audio") {
+      state.stepDeadline = state.audioEnded[secId] + Number(cur.limit.check) * 60000;
+      save();
+    }
+  }
+
+  function missingIn(sec) {
+    if (!sec) return [];
+    var out = [];
+    sec.items.forEach(function (it) {
+      if (!itemsDone(sec, it)) out.push("第 " + it.no + " 题");
+    });
+    return out;
+  }
+
+  function missingList() {
+    var out = [];
+    QUIZ.sections.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        if (!itemsDone(sec, it)) out.push(sec.no + "、" + sec.title + " 第 " + it.no + " 题");
+      });
+    });
+    return out;
+  }
+  function initSplitters() {
+    Array.prototype.forEach.call(document.querySelectorAll(".split.resizable"), function (box) {
+      var gutter = box.querySelector(".gutter");
+      var left = box.querySelector(".passage");
+      if (!gutter || !left) return;
+      var saved = null;
+      try { saved = localStorage.getItem("splitW:" + STORE); } catch (e) {}
+      if (saved) left.style.flexBasis = saved;
+
+      var dragging = false;
+      function move(clientX) {
+        var rect = box.getBoundingClientRect();
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(24, Math.min(76, pct));
+        left.style.flexBasis = pct + "%";
+      }
+      function onDown(e) {
+        dragging = true;
+        box.classList.add("dragging");
+        e.preventDefault();
+      }
+      function onMove(e) {
+        if (!dragging) return;
+        var x = e.touches ? e.touches[0].clientX : e.clientX;
+        move(x);
+      }
+      function onUp() {
+        if (!dragging) return;
+        dragging = false;
+        box.classList.remove("dragging");
+        try { localStorage.setItem("splitW:" + STORE, left.style.flexBasis); } catch (err) {}
+      }
+      gutter.addEventListener("mousedown", onDown);
+      gutter.addEventListener("touchstart", onDown, { passive: false });
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("touchmove", onMove, { passive: false });
+      document.addEventListener("mouseup", onUp);
+      document.addEventListener("touchend", onUp);
+      document.addEventListener("touchcancel", onUp);
+    });
+  }
+
+  function toast(msg) {
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add("show"); }, 20);
+    setTimeout(function () {
+      el.classList.remove("show");
+      setTimeout(function () { el.remove(); }, 300);
+    }, 3200);
+  }
+
+  function openMask(id) { byId(id).classList.add("show"); }
+  function closeMask(id) { byId(id).classList.remove("show"); }
+
+  var askAction = null;
+
+  function openAsk(o) {
+    byId("ask-title").textContent = o.title || "确认";
+    byId("ask-desc").textContent = o.desc || "";
+    byId("ask-ok").textContent = o.okText || "确认";
+    byId("ask-cancel").textContent = o.cancelText || "回去检查";
+    var box = byId("miss-box");
+    if (o.list && o.list.length) {
+      box.style.display = "block";
+      box.innerHTML = o.list.map(esc).join("　") +
+        (o.extra ? '<div style="margin-top:8px;color:#8a5a12">' + esc(o.extra) + "</div>" : "");
+    } else if (o.extra) {
+      box.style.display = "block";
+      box.innerHTML = '<span style="color:#8a5a12">' + esc(o.extra) + "</span>";
+    } else {
+      box.style.display = "none";
+      box.innerHTML = "";
+    }
+    askAction = o.onOk || null;
+    openMask("mask-ask");
+  }
+
+  function askSubmit() {
+    var name = (state.info.name || "").trim();
+    var cls = (state.info.cls || "").trim();
+    if (!name) { byId("in-name").classList.add("err"); byId("in-name").focus(); return; }
+    if (!cls) { byId("in-cls").classList.add("err"); byId("in-cls").focus(); return; }
+
+    var cur = stepSec(state.step);
+    var miss = missingIn(cur);
+    var notPlayed = QUIZ.sections.filter(function (s) {
+      return (s.type === "listen_word" || s.type === "dictation" || (s.type === "notes" && s.audio)) && (state.audio[s.id] || "idle") === "idle";
+    }).map(function (s) { return s.no + "、" + s.title; });
+
+    openAsk({
+      title: miss.length ? "这一部分还有 " + miss.length + " 题没做完" : "确认提交答卷？",
+      desc: miss.length
+        ? "提交后这些空着的题就是 0 分，提交后立刻出批改结果："
+        : "姓名 " + name + "，班级 " + cls + "。提交后立刻出成绩，并且可以重听音频。",
+      list: miss,
+      extra: notPlayed.length ? "这些音频还没播放：" + notPlayed.join("、") : "",
+      okText: "确认提交",
+      onOk: doSubmit
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  function inWeChat() {
+    return /MicroMessenger|WeChat(?:Win|Mac)?\b|Weixin(?:Win|Mac)?\b/i.test(navigator.userAgent || "") ||
+      !!window.WeixinJSBridge || window.__wxjs_environment === "miniprogram";
+  }
+
+  function showBrowserGuide() {
+    byId("quiz-root").hidden = true;
+    byId("wx-title").textContent = META.brand + " · " + META.title;
+    byId("wx-guide").hidden = false;
+    document.body.classList.add("ready");
+    var apple = /iPhone|iPod|iPad/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var mobile = apple || /Android|Mobile/i.test(navigator.userAgent);
+    var browser = apple ? "Safari 或其他系统浏览器" : mobile ? "手机的系统浏览器" : "电脑的默认浏览器";
+    var open = byId("wx-open"), next = byId("wx-next");
+    if (!/^https?:$/.test(location.protocol)) {
+      open.textContent = "当前打开的是本地文件。请向老师获取试卷网页链接。";
+      next.textContent = "把网页链接粘贴到" + browser + "的地址栏，再打开试卷。";
+      return;
+    }
+    open.textContent = mobile ? "点微信右上角的「···」，选择「在浏览器中打开」。" :
+      "通过微信右上角的菜单，选择用默认浏览器打开。";
+    next.textContent = "如果找不到该选项，复制下方链接，粘贴到" + browser + "的地址栏打开。";
+    var url = new URL(location.href);
+    // 不把老师的重置指令带到另一个浏览器。
+    Array.from(url.searchParams.keys()).forEach(function (key) {
+      if (/^(reset|resetRead)$/i.test(key)) url.searchParams.delete(key);
+    });
+    var copy = byId("wx-copy"), field = byId("wx-url"), status = byId("wx-feedback");
+    field.value = url.href;
+    copy.hidden = false;
+    copy.onclick = async function () {
+      var ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(field.value);
+          ok = true;
+        }
+      } catch (e) {}
+      if (!ok) {
+        field.hidden = false;
+        field.focus();
+        field.select();
+        field.setSelectionRange(0,field.value.length);
+        try { ok = document.execCommand("copy"); } catch (e) {}
+      }
+      field.hidden = ok;
+      status.textContent = ok ? "已复制，请粘贴到" + browser + "的地址栏打开。" :
+        (mobile ? "请长按下方链接，选择「全选」和「复制」。" : "请选中下方链接并手动复制。");
+    };
+  }
+
+  function boot() {
+    var wechat = inWeChat();
+    if (wechat) {showBrowserGuide();return;}
+    try {draft=JSON.parse(sessionStorage.getItem(STORE));}catch(e){}
+    if(draft && draft.session)state.info={name:draft.session.name,cls:draft.session.cls};
+    else draft=null;
+    byId("h-title").textContent = META.title;
+    byId("h-brand").innerHTML = "<b>" + esc(META.brand) + "</b>" + (META.course ? "·" + esc(META.course) : "");
+    byId("h-sub").textContent = META.subtitle || "";
+    if (!META.subtitle) byId("h-sub").style.display = "none";
+    byId("chips").innerHTML =
+      '<span class="chip">共 <b>' + TOTAL + "</b> 题</span>" +
+      '<span class="chip">听后检查 ' + QUIZ.sections[0].limit.check + ' 分钟</span><span class="chip">阅读 ' + QUIZ.sections[1].limit.value + ' 分钟</span>' +
+      '<span class="chip"><b>' + QUIZ.sections.length + "</b> 个部分</span>";
+    byId("intro").textContent = META.intro;
+    var hasEng = QUIZ.sections.some(function (s) {
+      return s.type === "dictation" || (s.type === "notes" && !s.passage);
+    });
+    var imeAlert = byId("ime-alert");
+    if (imeAlert && hasEng) imeAlert.style.display = "block";
+
+    QUIZ.sections.forEach(function (s) {
+      if (state.audio[s.id] === "running") state.audio[s.id] = "paused";
+    });
+
+    byId("in-name").value = state.info.name || "";
+    byId("in-cls").value = state.info.cls || "";
+
+    updateProgress();
+
+    byId("snav").innerHTML = QUIZ.sections.map(function (s) {
+      var label = String(s.title).split(" · ")[0];
+      return '<a href="#sec-' + s.id + '">' + s.no + "、" + esc(label) + "</a>";
+    }).join("");
+
+    document.querySelectorAll(".snav a").forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var t = document.querySelector(a.getAttribute("href"));
+        if (t) window.scrollTo({ top: t.offsetTop - 56, behavior: "smooth" });
+      });
+    });
+
+    byId("btn-submit").addEventListener("click", askSubmit);
+    byId("btn-top").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      askSubmit();
+    });
+    byId("ask-ok").addEventListener("click", function () {
+      var f = askAction;
+      askAction = null;
+      closeMask("mask-ask");
+      if (expired()) { tickTimer(); return; }
+      if (f) f();
+    });
+    byId("ask-cancel").addEventListener("click", function () {
+      askAction = null;
+      closeMask("mask-ask");
+    });
+    byId("back-login").onclick=function(){location.reload();};
+    if (META.paged) { initHighlight(); window.__markAudioEnded = markAudioEnded; }
+    if (META.paged && !state.submitted) setupPaged();
+    prepareAudio();
+
+    if (META.paged) {
+      document.body.classList.add("ready");
+      setTimeout(function () { document.body.classList.add("ready"); }, 2500);
+    }
+
+
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+<script>setTimeout(function(){document.body.classList.add("ready")},4000);</script>
+</body>
+</html>
